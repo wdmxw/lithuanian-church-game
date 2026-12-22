@@ -22,6 +22,9 @@ export const LEVELS = {
 };
 const ORDER = Object.keys(LEVELS);
 export const isOnLevel = (church, level) => ORDER.indexOf(church.level) <= ORDER.indexOf(level);
+// How many of the five churches in a hard game are hard ones.
+export const HARD_MIN = 1;
+export const HARD_MAX = 4;
 export const TIME_LIMITS = [0, 10, 30, 60, 120, 300]; // seconds, 0 = none
 
 export function distanceKm([lat1, lng1], [lat2, lng2]) {
@@ -37,15 +40,29 @@ export function points(km) {
   return Math.round(MAX_POINTS * Math.exp((-10 * km) / MAP_SIZE_KM));
 }
 
-/** Random churches for one game: avoids recent ones, at most two per town if possible. */
-export function chooseChurches(churches, recent = [], random = Math.random) {
+/**
+ * Random churches for one game: avoids recent ones, at most two per town if possible.
+ * A hard game gets HARD_MIN to HARD_MAX hard churches.
+ */
+export function chooseChurches(churches, level, recent = [], random = Math.random) {
   const order = churches
+    .filter((c) => isOnLevel(c, level))
     .map((c) => ({ c, n: random() + (recent.includes(c.id) ? 1 + recent.indexOf(c.id) : 0) }))
     .sort((a, b) => a.n - b.n)
     .map(({ c }) => c);
   const towns = {};
   const spread = order.filter((c) => (towns[c.town] = (towns[c.town] ?? 0) + 1) <= 2);
-  const picked = [...new Set([...spread, ...order])].slice(0, ROUNDS);
+  const picked = [];
+  let hard = 0;
+  for (const c of new Set([...spread, ...order])) {
+    if (picked.length === ROUNDS) break;
+    const isHard = c.level === 'hard';
+    if (isHard && hard === HARD_MAX) continue;
+    // Keep the last places free for hard churches that are still missing.
+    if (level === 'hard' && !isHard && ROUNDS - picked.length <= HARD_MIN - hard) continue;
+    picked.push(c);
+    hard += isHard;
+  }
   for (let i = picked.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [picked[i], picked[j]] = [picked[j], picked[i]];

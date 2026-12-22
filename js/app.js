@@ -139,7 +139,7 @@ function pickChurches() {
   // Avoid up to about two thirds of the level's churches. The list is oldest first.
   const most = (list, all) => list.slice(-Math.floor(all.length * 0.65));
   const recent = local.get('recent', []);
-  const picked = chooseChurches(pool, most(recent.filter((id) => pool.some((c) => c.id === id)), pool));
+  const picked = chooseChurches(churches, settings.level, most(recent.filter((id) => pool.some((c) => c.id === id)), pool));
   const ids = picked.map((c) => c.id);
   local.set('recent', most([...recent.filter((id) => !ids.includes(id)), ...ids], churches));
   return picked;

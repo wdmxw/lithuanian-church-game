@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { MAX_POINTS, MAX_ENTRIES, HINT_KM, LEVELS, addEntry, buildEntry, chooseChurches, distanceKm, hintCircle, isOnLevel, points, scoreGuess } from '../js/scoring.js';
+import { MAX_POINTS, MAX_ENTRIES, HARD_MAX, HARD_MIN, HINT_KM, LEVELS, addEntry, buildEntry, chooseChurches, distanceKm, hintCircle, isOnLevel, points, scoreGuess } from '../js/scoring.js';
 import { panoLink, panoSrc } from '../js/pano.js';
 import { githubRepo } from '../js/config.js';
 import { parseIssue } from '../scripts/process-scores.mjs';
@@ -72,17 +72,41 @@ test('the hint circle always holds the church, but not in its middle', () => {
 });
 
 test('games have five churches, spread out and not repeated', () => {
-  const make = (n, town) => Array.from({ length: n }, (_, i) => ({ id: town + i, town }));
-  assert.equal(new Set(chooseChurches(make(9, 'Vilnius'))).size, 5); // one town only
+  const make = (n, town) => Array.from({ length: n }, (_, i) => ({ id: town + i, town, level: 'easy' }));
+  assert.equal(new Set(chooseChurches(make(9, 'Vilnius'), 'easy')).size, 5); // one town only
   const pool = [...make(20, 'Vilnius'), ...make(3, 'Kaunas'), ...make(1, 'Nida'), ...make(1, 'Trakai')];
   for (let i = 0; i < 200; i++) {
-    const g = chooseChurches(pool);
+    const g = chooseChurches(pool, 'easy');
     assert.equal(new Set(g).size, 5);
     assert.ok(g.filter((c) => c.town === 'Vilnius').length <= 2);
   }
-  const many = Array.from({ length: 30 }, (_, i) => ({ id: `c${i}`, town: `t${i}` }));
+  const many = Array.from({ length: 30 }, (_, i) => ({ id: `c${i}`, town: `t${i}`, level: 'easy' }));
   const recent = many.slice(0, 20).map((c) => c.id);
-  for (let i = 0; i < 100; i++) assert.ok(chooseChurches(many, recent).every((c) => !recent.includes(c.id)));
+  for (let i = 0; i < 100; i++) assert.ok(chooseChurches(many, 'easy', recent).every((c) => !recent.includes(c.id)));
+});
+
+test('a hard game has one to four hard churches', () => {
+  const hardIn = (g) => g.filter((c) => c.level === 'hard').length;
+  const check = (g) => {
+    assert.equal(new Set(g).size, 5);
+    assert.ok(hardIn(g) >= HARD_MIN && hardIn(g) <= HARD_MAX, String(hardIn(g)));
+  };
+  const seen = new Set();
+  const places = new Set();
+  for (let i = 0; i < 3000; i++) {
+    const g = chooseChurches(churches, 'hard');
+    check(g); seen.add(hardIn(g));
+    if (hardIn(g) === 1) places.add(g.findIndex((c) => c.level === 'hard'));
+  }
+  assert.deepEqual([...seen].sort(), [1, 2, 3, 4]);
+  assert.equal(places.size, 5); // a single hard church can come in any round
+  // Also when all the hard churches, or all the others, were played recently.
+  const ids = (hard) => churches.filter((c) => (c.level === 'hard') === hard).map((c) => c.id);
+  for (let i = 0; i < 100; i++) {
+    const few = chooseChurches(churches, 'hard', ids(true)); check(few); assert.equal(hardIn(few), HARD_MIN);
+    const most = chooseChurches(churches, 'hard', ids(false)); check(most); assert.equal(hardIn(most), HARD_MAX);
+    for (const level of ['easy', 'medium']) assert.ok(chooseChurches(churches, level).every((c) => isOnLevel(c, level)));
+  }
 });
 
 test('results are re-scored and a sent total is ignored', () => {

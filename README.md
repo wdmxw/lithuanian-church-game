@@ -48,7 +48,7 @@ Each level has its own leaderboard. The file keeps the best 500 results of each.
 |---|---|
 | Easy | famous churches, big cities and resorts |
 | Medium | everything in Easy, plus less famous churches in the cities, and mid-size towns |
-| Hard | all churches, down to small towns and villages |
+| Hard | all churches, down to small towns and villages; 1 to 4 of the 5 in a game are hard ones |
 | Points | `5000 × e^(-10 × distance / 466 km)`, where 466 km is the diagonal of Lithuania |
 | Full points | within 100 m |
 | View | turn 360° and zoom; some places also have arrows to walk along |
