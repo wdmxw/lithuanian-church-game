@@ -1,0 +1,3302 @@
+{
+ "churches": [
+  {
+   "id": "c9986c65",
+   "name": "Alytaus Švč. M. Marijos Krikščionių Pagalbos bažnyčia",
+   "town": "Alytus",
+   "lat": 54.39989,
+   "lng": 24.01067,
+   "wiki": "https://lt.wikipedia.org/wiki/Alytaus_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Krik%C5%A1%C4%8Dioni%C5%B3_Pagalbos_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "c9986c65-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Alytus._Marijos_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "d15641d1",
+   "name": "Anykščių Šv. apaštalo evangelisto Mato bažnyčia",
+   "town": "Anykščiai",
+   "lat": 55.52444,
+   "lng": 25.09944,
+   "wiki": "https://lt.wikipedia.org/wiki/Anyk%C5%A1%C4%8Di%C5%B3_%C5%A1v._apa%C5%A1talo_evangelisto_Mato_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "d15641d1-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Anyk%C5%A1%C4%8Di%C5%B3_%C5%A0v._Mato_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "d15641d1-2.webp",
+     "author": "Hugo.arg",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Anyk%C5%A1%C4%8Diai001.JPG"
+    },
+    {
+     "file": "d15641d1-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Anyk%C5%A1%C4%8Di%C5%B3_ba%C5%BEny%C4%8Dia,_Baranausko_biustas.JPG"
+    }
+   ]
+  },
+  {
+   "id": "b64eea52",
+   "name": "Birštono Šv. Antano Paduviečio bažnyčia",
+   "town": "Birštonas",
+   "lat": 54.60167,
+   "lng": 24.03389,
+   "style": "Gothic Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/Bir%C5%A1tono_%C5%A1v._Antano_Paduvie%C4%8Dio_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "b64eea52-1.webp",
+     "author": "Jazas.Tamo",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bir%C5%A1tono_ba%C5%BEny%C4%8Dia_nuo_Vytauto_kalno.jpg"
+    },
+    {
+     "file": "b64eea52-2.webp",
+     "author": "Scotch Mist",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bir%C5%A1tonas_08.jpg"
+    },
+    {
+     "file": "b64eea52-3.webp",
+     "author": "Ziko van Dijk",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2025-07-02_Church_of_St._Anthony_of_Padua_in_Bir%C5%A1tonas_04.jpg"
+    }
+   ]
+  },
+  {
+   "id": "013185a0",
+   "name": "Biržų evangelikų reformatų bažnyčia",
+   "town": "Biržai",
+   "lat": 56.20783,
+   "lng": 24.75846,
+   "wiki": "https://lt.wikipedia.org/wiki/Bir%C5%BE%C5%B3_evangelik%C5%B3_reformat%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "013185a0-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bir%C5%BEai,_reformat%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "013185a0-2.webp",
+     "author": "Rimantas Lazdynas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:2011_04_24Bir%C5%BEai134Reformat%C5%B3.JPG"
+    },
+    {
+     "file": "013185a0-3.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bir%C5%BEai,_Lithuania_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "e031ee2b",
+   "name": "Biržų Šv. Jono Krikštytojo bažnyčia",
+   "town": "Biržai",
+   "lat": 56.20403,
+   "lng": 24.75702,
+   "wiki": "https://lt.wikipedia.org/wiki/Bir%C5%BE%C5%B3_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "e031ee2b-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bir%C5%BE%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "e031ee2b-2.webp",
+     "author": "Ymblanter",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Catholic_church_Birzai.jpg"
+    },
+    {
+     "file": "e031ee2b-3.webp",
+     "author": "Zidikai1",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Exterior_of_Birzai_catholic_church.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ecf83603",
+   "name": "Būtingės evangelikų liuteronų bažnyčia",
+   "town": "Būtingė",
+   "lat": 56.03758,
+   "lng": 21.11983,
+   "wiki": "https://lt.wikipedia.org/wiki/B%C5%ABting%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "ecf83603-1.webp",
+     "author": "CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Butinge_1.jpg"
+    },
+    {
+     "file": "ecf83603-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:B%C5%ABting%C4%97,_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "ecf83603-3.webp",
+     "author": "Ekologas",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Architektura-lietuvoje-52-10.jpg"
+    }
+   ]
+  },
+  {
+   "id": "b51119f7",
+   "name": "Druskininkų Dievo Motinos ikonos „Visų liūdinčiųjų Džiaugsmas“ cerkvė",
+   "town": "Druskininkai",
+   "lat": 54.02111,
+   "lng": 23.97111,
+   "wiki": "https://lt.wikipedia.org/wiki/Druskinink%C5%B3_Dievo_Motinos_ikonos_%E2%80%9EVis%C5%B3_li%C5%ABdin%C4%8Di%C5%B3j%C5%B3_D%C5%BEiaugsmas%E2%80%9C_cerkv%C4%97",
+   "photos": [
+    {
+     "file": "b51119f7-1.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Druskininkai,_Lithuania_-_panoramio_(25).jpg"
+    },
+    {
+     "file": "b51119f7-2.webp",
+     "author": "Artur Malinowski",
+     "licence": "CC BY 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:DQ_3221.jpg"
+    },
+    {
+     "file": "b51119f7-3.webp",
+     "author": "Zairon",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Druskininkai_Dievo_Motinos_Ikonos_%E2%80%9EVisu_Liudinciuju_D%C5%BEiaugsmas%E2%80%9C_Cerkve_Innen_Ikonostase_2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "edb54f58",
+   "name": "Dusetų Švč. Trejybės bažnyčia",
+   "town": "Dusetos",
+   "lat": 55.74373,
+   "lng": 25.83796,
+   "wiki": "https://lt.wikipedia.org/wiki/Duset%C5%B3_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "edb54f58-1.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Dusetos,_Lithuania_-_panoramio_(10).jpg"
+    },
+    {
+     "file": "edb54f58-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Padust%C4%97lis,_Lithuania_-_panoramio_(9).jpg"
+    },
+    {
+     "file": "edb54f58-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Unnamed2_-_panoramio_(1235).jpg"
+    }
+   ]
+  },
+  {
+   "id": "d4cd3db4",
+   "name": "Elektrėnų Švč. Mergelės Marijos Kankinių Karalienės bažnyčia",
+   "town": "Elektrėnai",
+   "lat": 54.78202,
+   "lng": 24.681,
+   "wiki": "https://lt.wikipedia.org/wiki/Elektr%C4%97n%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Kankini%C5%B3_Karalien%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "d4cd3db4-1.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Elektrenai_3.jpg"
+    },
+    {
+     "file": "d4cd3db4-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Elektr%C4%97n%C5%B3_ba%C5%BEny%C4%8Dia,_galinis_fasadas_.JPG"
+    },
+    {
+     "file": "d4cd3db4-3.webp",
+     "author": "Bearas",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Wind_and_Kite_surfings_in_Lithuania.JPG"
+    }
+   ]
+  },
+  {
+   "id": "44a0b7b1",
+   "name": "Gargždų Šv. arkangelo Mykolo bažnyčia",
+   "town": "Gargždai",
+   "lat": 55.71075,
+   "lng": 21.40206,
+   "wiki": "https://lt.wikipedia.org/wiki/Garg%C5%BEd%C5%B3_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "44a0b7b1-1.webp",
+     "author": "Kusurija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:BZNGarg%C5%BEd%C5%B3KostelSvArchMikul%C3%A1%C5%A1e03.JPG"
+    },
+    {
+     "file": "44a0b7b1-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Apsid%C4%97,_Garg%C5%BEd%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "44a0b7b1-3.webp",
+     "author": "Kusurija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Garg%C5%BEHudebn%C3%AD%C5%A0kKostelArMikulRadniceVodotr.JPG"
+    }
+   ]
+  },
+  {
+   "id": "4743482c",
+   "name": "Joniškio Švč. Mergelės Marijos Ėmimo į dangų bažnyčia",
+   "town": "Joniškis",
+   "lat": 56.24144,
+   "lng": 23.61665,
+   "wiki": "https://lt.wikipedia.org/wiki/Joni%C5%A1kio_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "4743482c-1.webp",
+     "author": "Андрей Романенко",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Mato_Slan%C4%8Diausko_gatv%C4%97_(Joni%C5%A1kis)_01.jpg"
+    },
+    {
+     "file": "4743482c-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Joni%C5%A1kis,_katalik%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "4743482c-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Joni%C5%A1kis,_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "2a02a359",
+   "name": "Juodkrantės evangelikų liuteronų bažnyčia",
+   "town": "Juodkrantė",
+   "lat": 55.5319,
+   "lng": 21.1171,
+   "wiki": "https://lt.wikipedia.org/wiki/Juodkrant%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "2a02a359-1.webp",
+     "author": "Alma Pater",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Evangelical-Lutheran_Church_in_Juodkrante1.JPG"
+    },
+    {
+     "file": "2a02a359-2.webp",
+     "author": "DV",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Juodkrante,_Neringa_01.JPG"
+    },
+    {
+     "file": "2a02a359-3.webp",
+     "author": "Derbrauni",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Evangelical_Lutheran_Church_in_Juodkrant%C4%97_01.jpg"
+    }
+   ]
+  },
+  {
+   "id": "61a100f4",
+   "name": "Jurbarko Švč. Trejybės bažnyčia",
+   "town": "Jurbarkas",
+   "lat": 55.0759,
+   "lng": 22.76397,
+   "wiki": "https://lt.wikipedia.org/wiki/Jurbarko_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "61a100f4-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Jurbarko_ba%C5%BEny%C4%8Dia,_apsid%C4%97.jpg"
+    },
+    {
+     "file": "61a100f4-2.webp",
+     "author": "Jurbarkas",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Jurbarkas_i%C5%A1_pauk%C5%A1%C4%8Dio_skryd%C5%BEio.jpg"
+    },
+    {
+     "file": "61a100f4-3.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Jurbarko_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dios_(by_xan)_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "1f45ddc2",
+   "name": "Kaišiadorių Kristaus Atsimainymo katedra",
+   "town": "Kaišiadorys",
+   "lat": 54.86028,
+   "lng": 24.45722,
+   "style": "Gothic Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/Kai%C5%A1iadori%C5%B3_Kristaus_Atsimainymo_katedra",
+   "photos": [
+    {
+     "file": "1f45ddc2-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kai%C5%A1iadorys,_katedra.JPG"
+    },
+    {
+     "file": "1f45ddc2-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:1._Kai%C5%A1iadorys,_vartai.jpg"
+    },
+    {
+     "file": "1f45ddc2-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kai%C5%A1iadorys,_Lithuania_-_panoramio.jpg"
+    },
+    {
+     "file": "1f45ddc2-4.webp",
+     "author": "Juliux",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kai%C5%A1iadorys_cathedal.jpg"
+    }
+   ]
+  },
+  {
+   "id": "d927a7e1",
+   "name": "Kauno Apreiškimo Švč. Dievo Motinai soboras",
+   "town": "Kaunas",
+   "lat": 54.8908,
+   "lng": 23.927,
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_Aprei%C5%A1kimo_%C5%A0v%C4%8D._Dievo_Motinai_soboras",
+   "photos": [
+    {
+     "file": "d927a7e1-1.webp",
+     "author": "Aidas U.",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ortodoks%C5%B3_katedra_-_panoramio.jpg"
+    },
+    {
+     "file": "d927a7e1-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ramyb%C4%97s_parkas._Cerkv%C4%97s.JPG"
+    },
+    {
+     "file": "d927a7e1-3.webp",
+     "author": "Loraine",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Sob%C3%B3r_Kowno.jpg"
+    }
+   ]
+  },
+  {
+   "id": "f3365674",
+   "name": "Kauno Kristaus prisikėlimo bažnyčia",
+   "town": "Kaunas",
+   "lat": 54.90264,
+   "lng": 23.91692,
+   "style": "Modernist",
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_Kristaus_Prisik%C4%97limo_bazilika",
+   "photos": [
+    {
+     "file": "f3365674-1.webp",
+     "author": "Bdx",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_Christ%27s_Resurrection,_Kaunas,_side_view.jpg"
+    },
+    {
+     "file": "f3365674-2.webp",
+     "author": "Rob Oo [OFF]",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Open_air_uploaded_2026-05-25.jpg"
+    },
+    {
+     "file": "f3365674-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%BDaliakalnis,_Kaunas,_Lithuania_-_panoramio_-_VietovesLt_(64).jpg"
+    }
+   ]
+  },
+  {
+   "id": "6b54e618",
+   "name": "Kauno Šv. Gertrūdos (Marijonų) bažnyčia",
+   "town": "Kaunas",
+   "lat": 54.89722,
+   "lng": 23.90139,
+   "style": "Brick Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._Gertr%C5%ABdos_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "6b54e618-1.webp",
+     "author": "Pierre André Leclercq",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Sainte-Gertrude_de_Kaunas-1.jpg"
+    },
+    {
+     "file": "6b54e618-2.webp",
+     "author": "Diliff",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St_Gertrude,_Kaunas_-_Diliff.jpg"
+    },
+    {
+     "file": "6b54e618-3.webp",
+     "author": "Derbrauni",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Gertrude,_Kaunas_01.jpg"
+    }
+   ]
+  },
+  {
+   "id": "e4420033",
+   "name": "Kauno Šv. Jurgio Kankinio bažnyčia",
+   "town": "Kaunas",
+   "lat": 54.89826,
+   "lng": 23.88374,
+   "style": "Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._Jurgio_Kankinio_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "e4420033-1.webp",
+     "author": "Zairon",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_St._Georg_2.JPG"
+    },
+    {
+     "file": "e4420033-2.webp",
+     "author": "Хомелка",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_St._George_church_04.JPG"
+    },
+    {
+     "file": "e4420033-3.webp",
+     "author": "Zairon",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_St._Georg_1.JPG"
+    }
+   ]
+  },
+  {
+   "id": "c7ca6286",
+   "name": "Kauno Šv. Pranciškaus Ksavero (Jėzuitų) bažnyčia",
+   "town": "Kaunas",
+   "lat": 54.89597,
+   "lng": 23.88611,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._Pranci%C5%A1kaus_Ksavero_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "c7ca6286-1.webp",
+     "author": "Scotch Mist",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_Landmarks_09.jpg"
+    },
+    {
+     "file": "c7ca6286-2.webp",
+     "author": "Guillaume Speurt",
+     "licence": "CC BY-SA 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St_Francis_Xavier_and_Kaunas_Town_Hall_(2017).jpg"
+    },
+    {
+     "file": "c7ca6286-3.webp",
+     "author": "Arroww",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_Church.jpg"
+    }
+   ]
+  },
+  {
+   "id": "0c7bb424",
+   "name": "Kauno Šv. apaštalų Petro ir Povilo arkikatedra bazilika",
+   "town": "Kaunas",
+   "lat": 54.897,
+   "lng": 23.889,
+   "style": "Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_arkikatedra_bazilika",
+   "photos": [
+    {
+     "file": "0c7bb424-1.webp",
+     "author": "Zairon",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_Kathedrale_St._Peter_%26_Paul_1.JPG"
+    },
+    {
+     "file": "0c7bb424-2.webp",
+     "author": "Nikater",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas-Peter_und_Paul_Kathedrale01.jpg"
+    },
+    {
+     "file": "0c7bb424-3.webp",
+     "author": "Usien",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_Kathedrale-Basilika_St_Peter_und_Paul.JPG"
+    }
+   ]
+  },
+  {
+   "id": "30cffcbc",
+   "name": "Kauno Šv. arkangelo Mykolo (Įgulos) bažnyčia",
+   "town": "Kaunas",
+   "lat": 54.89667,
+   "lng": 23.92111,
+   "style": "Neo-Byzantine",
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "30cffcbc-1.webp",
+     "author": "Usien",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_Garnisonskirche_im_Winter.jpg"
+    },
+    {
+     "file": "30cffcbc-2.webp",
+     "author": "Хомелка",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Michael_the_Archangel,_Kaunas_02.JPG"
+    },
+    {
+     "file": "30cffcbc-3.webp",
+     "author": "yeowatzup",
+     "licence": "CC BY 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas,_Lithuania_(7182812471).jpg"
+    }
+   ]
+  },
+  {
+   "id": "a712893e",
+   "name": "Kauno Švč. Jėzaus Širdies bažnyčia",
+   "town": "Kaunas",
+   "lat": 54.87161,
+   "lng": 23.9385,
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_%C5%A0v%C4%8D._J%C4%97zaus_%C5%A0irdies_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "a712893e-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2020,_%C5%A0an%C4%8Diai,_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "a712893e-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Interjeras,_%C5%A0an%C4%8Di%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "a712893e-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0an%C4%8Di%C5%B3_ba%C5%BEny%C4%8Dia,_altorius.JPG"
+    }
+   ]
+  },
+  {
+   "id": "aeba42de",
+   "name": "Kauno Švč. Mergelės Marijos Ėmimo į dangų (Vytauto Didžiojo) bažnyčia",
+   "town": "Kaunas",
+   "lat": 54.89502,
+   "lng": 23.88661,
+   "style": "Brick Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/Kauno_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "aeba42de-1.webp",
+     "author": "Katy AM",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Vytautas_the_Great_Church_kaunas_2.jpg"
+    },
+    {
+     "file": "aeba42de-2.webp",
+     "author": "Katy AM",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Vytautas_the_Great_Church_kaunas_1.jpg"
+    },
+    {
+     "file": "aeba42de-3.webp",
+     "author": "PIERRE ANDRE LECLERCQ",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaunas_Vytautas_the_Great_Church.jpg"
+    }
+   ]
+  },
+  {
+   "id": "7e83e3f4",
+   "name": "Kernavės Švč. Mergelės Marijos Škaplierinės bažnyčia",
+   "town": "Kernavė",
+   "lat": 54.88488,
+   "lng": 24.85197,
+   "wiki": "https://lt.wikipedia.org/wiki/Kernav%C4%97s_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C5%A0kaplierin%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "7e83e3f4-1.webp",
+     "author": "Wojsyl",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Lithuania_Kierni%C3%B3w_churches.jpg"
+    },
+    {
+     "file": "7e83e3f4-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kernav%C4%97_19172,_Lithuania_-_panoramio_(1).jpg"
+    },
+    {
+     "file": "7e83e3f4-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kernav%C4%97s_sen.,_Lithuania_-_panoramio_(5).jpg"
+    }
+   ]
+  },
+  {
+   "id": "0bc8ab01",
+   "name": "Klaipėdos Mykolo Apvaizdos cerkvė",
+   "town": "Klaipėda",
+   "lat": 55.66876,
+   "lng": 21.18171,
+   "wiki": "https://lt.wikipedia.org/wiki/Klaip%C4%97dos_Mykolo_Apvaizdos_cerkv%C4%97",
+   "photos": [
+    {
+     "file": "0bc8ab01-1.webp",
+     "author": "АлинаТоман",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BE-%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B0%D0%BC_.jpg"
+    },
+    {
+     "file": "0bc8ab01-2.webp",
+     "author": "Kusurija",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BE-%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B0%D0%BC-Klaip%C4%97da.JPG"
+    },
+    {
+     "file": "0bc8ab01-3.webp",
+     "author": "Kusurija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Jez%C3%ADrkoZaPokrovoNikolsk%C3%BDmChr%C3%A1mem01.JPG"
+    }
+   ]
+  },
+  {
+   "id": "bb7630dc",
+   "name": "Kražių Švč. Mergelės Marijos Nekaltojo Prasidėjimo bažnyčia",
+   "town": "Kražiai",
+   "lat": 55.60028,
+   "lng": 22.69472,
+   "wiki": "https://lt.wikipedia.org/wiki/Kra%C5%BEi%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Nekaltojo_Prasid%C4%97jimo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "bb7630dc-1.webp",
+     "author": "Mind lt",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kraziu_Svc._Mergeles_Marijos_Nekaltojo_Prasidejimo_baznycia_01_(2012).jpg"
+    },
+    {
+     "file": "bb7630dc-2.webp",
+     "author": "Mind lt",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kraziu_Svc._Mergeles_Marijos_Nekaltojo_Prasidejimo_baznycia_02_(2012).jpg"
+    },
+    {
+     "file": "bb7630dc-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Interjeras._Kra%C5%BEiai,_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "2b9c4820",
+   "name": "Krekenavos Švč. Mergelės Marijos Ėmimo į dangų bazilika",
+   "town": "Krekenava",
+   "lat": 55.54576,
+   "lng": 24.09783,
+   "wiki": "https://lt.wikipedia.org/wiki/Krekenavos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_bazilika",
+   "photos": [
+    {
+     "file": "2b9c4820-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Krekenavos_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "2b9c4820-2.webp",
+     "author": "Emastudija at lt.wikipedia",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Krekenavos_baznycia_is_sono.jpg"
+    },
+    {
+     "file": "2b9c4820-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2021_m._Krekenavos_tiltas.JPG"
+    },
+    {
+     "file": "2b9c4820-4.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Krekenava,_ba%C5%BEny%C4%8Dios_priekis.JPG"
+    }
+   ]
+  },
+  {
+   "id": "7f106a5a",
+   "name": "Kretingos Viešpaties Apreiškimo Švč. Mergelei Marijai bažnyčia",
+   "town": "Kretinga",
+   "lat": 55.892,
+   "lng": 21.24277,
+   "wiki": "https://lt.wikipedia.org/wiki/Kretingos_Vie%C5%A1paties_Aprei%C5%A1kimo_%C5%A0v%C4%8D._Mergelei_Marijai_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "7f106a5a-1.webp",
+     "author": "Original uploader was Kvitas at lt.wikipedia",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Kretingos_baznycia_isore.jpg"
+    },
+    {
+     "file": "7f106a5a-2.webp",
+     "author": "Šarūnas Šimkus",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Kretingos_Panos_Marijos_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "427d5ceb",
+   "name": "Kupiškio Kristaus Žengimo į dangų bažnyčia",
+   "town": "Kupiškis",
+   "lat": 55.84198,
+   "lng": 24.97618,
+   "wiki": "https://lt.wikipedia.org/wiki/Kupi%C5%A1kio_Kristaus_%C5%BDengimo_%C4%AF_Dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "427d5ceb-1.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kupi%C5%A1kis,_Lithuania_-_panoramio_(13).jpg"
+    },
+    {
+     "file": "427d5ceb-2.webp",
+     "author": "HimBoo",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kupkiemis.JPG"
+    },
+    {
+     "file": "427d5ceb-3.webp",
+     "author": "HimBoo",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Ascension_of_Christ_in_Kupi%C5%A1kis_from_north-west_side_-_2012.jpg"
+    },
+    {
+     "file": "427d5ceb-4.webp",
+     "author": "KupiskioPaveldas",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:V%C4%97jo_mal%C5%ABnas-2_Kupi%C5%A1kis.jpg"
+    }
+   ]
+  },
+  {
+   "id": "e898ec8e",
+   "name": "Kėdainių evangelikų reformatų bažnyčia",
+   "town": "Kėdainiai",
+   "lat": 55.28556,
+   "lng": 23.98056,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/K%C4%97daini%C5%B3_evangelik%C5%B3_reformat%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "e898ec8e-1.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kedainiai_church_-_panoramio.jpg"
+    },
+    {
+     "file": "e898ec8e-2.webp",
+     "author": "Alma Pater",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Evangelical_Reformed_Church_in_K%C4%97dainiai_1.JPG"
+    },
+    {
+     "file": "e898ec8e-3.webp",
+     "author": "Alma Pater",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Evangelical_Reformed_Church_in_K%C4%97dainiai_facade.JPG"
+    }
+   ]
+  },
+  {
+   "id": "c17e85dc",
+   "name": "Kėdainių Šv. Jurgio bažnyčia",
+   "town": "Kėdainiai",
+   "lat": 55.28693,
+   "lng": 23.98613,
+   "style": "Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/K%C4%97daini%C5%B3_%C5%A1v._Jurgio_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "c17e85dc-1.webp",
+     "author": "Unknown author",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Kiejdany_StGeorge_church.jpg"
+    },
+    {
+     "file": "c17e85dc-2.webp",
+     "author": "Unknown author",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Kedainiai11._2007-05-06.jpg"
+    },
+    {
+     "file": "c17e85dc-3.webp",
+     "author": "Hugo.arg",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:K%C4%97daini%C5%B3_%C5%A0v._Jurgio_ba%C5%BEny%C4%8Dia2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "96597624",
+   "name": "Labanoro Švč. Mergelės Marijos Gimimo bažnyčia",
+   "town": "Labanoras",
+   "lat": 55.26612,
+   "lng": 25.77475,
+   "wiki": "https://lt.wikipedia.org/wiki/Labanoro_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Gimimo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "96597624-1.webp",
+     "author": "Mindaugas Macaitis",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Labanoro_baznycia_2012.jpg"
+    },
+    {
+     "file": "96597624-2.webp",
+     "author": "Juste",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Labanoras_church_1.jpg"
+    },
+    {
+     "file": "96597624-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Labanoras,_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "1ef3b1d0",
+   "name": "Lazdijų Šv. Onos bažnyčia",
+   "town": "Lazdijai",
+   "lat": 54.23578,
+   "lng": 23.51361,
+   "wiki": "https://lt.wikipedia.org/wiki/Lazdij%C5%B3_%C5%A1v._Onos_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "1ef3b1d0-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Lazdijai,_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "1ef3b1d0-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Lazdijai,_Lithuania_-_panoramio_(6).jpg"
+    },
+    {
+     "file": "1ef3b1d0-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Lazdijai,_aik%C5%A1t%C4%97_prie_ba%C5%BEny%C4%8Dios.JPG"
+    }
+   ]
+  },
+  {
+   "id": "87c4f9ff",
+   "name": "Linkuvos Švč. Mergelės Marijos Škaplierinės bažnyčia",
+   "town": "Linkuva",
+   "lat": 56.08475,
+   "lng": 23.97507,
+   "wiki": "https://lt.wikipedia.org/wiki/Linkuvos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C5%A0kaplierin%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "87c4f9ff-1.webp",
+     "author": "Андрей Романенко",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_of_the_Scapular_in_Linkuva.jpg"
+    },
+    {
+     "file": "87c4f9ff-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Linkuva,_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "87c4f9ff-3.webp",
+     "author": "Modris Putns",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Linkuva_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "4a64025b",
+   "name": "Liškiavos Švč. Trejybės bažnyčia",
+   "town": "Liškiava",
+   "lat": 54.08047,
+   "lng": 24.05715,
+   "wiki": "https://lt.wikipedia.org/wiki/Li%C5%A1kiavos_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "4a64025b-1.webp",
+     "author": "Alma Pater",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_Holy_Trinity_in_Li%C5%A1kiava_1.JPG"
+    },
+    {
+     "file": "4a64025b-2.webp",
+     "author": "Alma Pater",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_Holy_Trinity_in_Li%C5%A1kiava_2_South.JPG"
+    },
+    {
+     "file": "4a64025b-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Li%C5%A1kiava_65319,_Lithuania_-_panoramio_(2).jpg"
+    }
+   ]
+  },
+  {
+   "id": "761b6c64",
+   "name": "Marijampolės Šv. arkangelo Mykolo mažoji bazilika",
+   "town": "Marijampolė",
+   "lat": 54.55519,
+   "lng": 23.34426,
+   "wiki": "https://lt.wikipedia.org/wiki/Marijampol%C4%97s_%C5%A1v._arkangelo_Mykolo_ma%C5%BEoji_bazilika",
+   "photos": [
+    {
+     "file": "761b6c64-1.webp",
+     "author": "Sylwpak",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bazylika_w_Mariampolu,_na_zewn%C4%85trz_01.jpg"
+    },
+    {
+     "file": "761b6c64-2.webp",
+     "author": "Sylwpak",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bazylika_w_Mariampolu,_na_zewn%C4%85trz_19.jpg"
+    },
+    {
+     "file": "761b6c64-3.webp",
+     "author": "Sylwpak",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bazylika_w_Mariampolu,_na_zewn%C4%85trz_14.jpg"
+    }
+   ]
+  },
+  {
+   "id": "bae8becb",
+   "name": "Mažeikių Šv. Pranciškaus Asyžiečio bažnyčia",
+   "town": "Mažeikiai",
+   "lat": 56.30384,
+   "lng": 22.33948,
+   "wiki": "https://lt.wikipedia.org/wiki/Ma%C5%BEeiki%C5%B3_%C5%A1v._Pranci%C5%A1kaus_Asy%C5%BEie%C4%8Dio_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "bae8becb-1.webp",
+     "author": "MichalPL",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:New_church_of_Saint_Francis_of_Assisi_in_Ma%C5%BEeikiai,_May_2019_(2).jpg"
+    },
+    {
+     "file": "bae8becb-2.webp",
+     "author": "MichalPL",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:New_church_of_Saint_Francis_of_Assisi_in_Ma%C5%BEeikiai,_May_2019_01.jpg"
+    },
+    {
+     "file": "bae8becb-3.webp",
+     "author": "Modris Putns",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Two_tower_in_Ma%C5%BEeikiai_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "8f83db33",
+   "name": "Merkinės Švč. Mergelės Marijos Ėmimo į dangų bažnyčia",
+   "town": "Merkinė",
+   "lat": 54.16139,
+   "lng": 24.18444,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Merkin%C4%97s_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "8f83db33-1.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Assumption_in_Merkin%C4%97,_Lithuania_in_2014.jpg"
+    },
+    {
+     "file": "8f83db33-2.webp",
+     "author": "Hugo.arg (talk)",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Merkin%C4%97_nuo_piliakalnio.JPG"
+    },
+    {
+     "file": "8f83db33-3.webp",
+     "author": "Juliux",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Assumption_of_the_Blessed_Virgin_Mary_in_Merkin%C4%97,_Lithuania_in_2010.jpg"
+    }
+   ]
+  },
+  {
+   "id": "97a0a69d",
+   "name": "Molėtų Šv. apaštalų Petro ir Povilo bažnyčia",
+   "town": "Molėtai",
+   "lat": 55.23412,
+   "lng": 25.42386,
+   "wiki": "https://lt.wikipedia.org/wiki/Mol%C4%97t%C5%B3_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "97a0a69d-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Mol%C4%97t%C5%B3_ba%C5%BEny%C4%8Dia,_galinis_fasadas.JPG"
+    },
+    {
+     "file": "97a0a69d-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kij%C4%97liai,_Lithuania_-_panoramio_(4).jpg"
+    },
+    {
+     "file": "97a0a69d-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Mol%C4%97tai,_Lithuania_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "bf27899d",
+   "name": "Mosėdžio Šv. arkangelo Mykolo bažnyčia",
+   "town": "Mosėdis",
+   "lat": 56.16556,
+   "lng": 21.57278,
+   "wiki": "https://lt.wikipedia.org/wiki/Mos%C4%97d%C5%BEio_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "bf27899d-1.webp",
+     "author": "Wojsyl",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Michael_the_Archangel_in_Mos%C4%97dis,_Lithuania_in_2005.jpg"
+    },
+    {
+     "file": "bf27899d-2.webp",
+     "author": "Kusurija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Church_of_St._Michael_the_Archangel_and_Mos%C4%97dis,_Lithuania.jpg"
+    },
+    {
+     "file": "bf27899d-3.webp",
+     "author": "Zidikai1",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Mosedis_church.jpg"
+    }
+   ]
+  },
+  {
+   "id": "463d1f9f",
+   "name": "Naujosios Akmenės Šv. Dvasios Atsiuntimo bažnyčia",
+   "town": "Naujoji Akmenė",
+   "lat": 56.3217,
+   "lng": 22.88493,
+   "style": "Modernist",
+   "wiki": "https://lt.wikipedia.org/wiki/Naujosios_Akmen%C4%97s_%C5%A0v._Dvasios_Atsiuntimo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "463d1f9f-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Naujoji_Akmen%C4%97,_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "463d1f9f-2.webp",
+     "author": "Domantas Milevičius",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Naujosios_Akmen%C4%97s_%C5%A0v._Dvasios_Atsiuntimo_ba%C5%BEny%C4%8Dia.jpg"
+    }
+   ]
+  },
+  {
+   "id": "a0942ae4",
+   "name": "Nidos evangelikų liuteronų bažnyčia",
+   "town": "Nida",
+   "lat": 55.30936,
+   "lng": 21.00694,
+   "wiki": "https://lt.wikipedia.org/wiki/Nidos_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "a0942ae4-1.webp",
+     "author": "Derbrauni",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Evangelical_Lutheran_Church_in_Nida_02.jpg"
+    },
+    {
+     "file": "a0942ae4-2.webp",
+     "author": "Doyle of London",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:East_Face_of_the_Evangelical_Lutheran_Church,_Nida_(01).jpg"
+    },
+    {
+     "file": "a0942ae4-3.webp",
+     "author": "Hajotthu",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Nidden_Evangelische_Kirche_Innenraum.JPG"
+    }
+   ]
+  },
+  {
+   "id": "e23fc3db",
+   "name": "Nidos Švč. Mergelės Marijos Krikščionių Pagalbos bažnyčia",
+   "town": "Nida",
+   "lat": 55.30257,
+   "lng": 21.00157,
+   "wiki": "https://lt.wikipedia.org/wiki/Nidos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Krik%C5%A1%C4%8Dioni%C5%B3_Pagalbos_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "e23fc3db-1.webp",
+     "author": "Derbrauni",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Blessed_Virgin_Mary,_Help_of_Christians_in_Nida_01.jpg"
+    },
+    {
+     "file": "e23fc3db-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Neringos_ba%C5%BEny%C4%8Dia._Nida.JPG"
+    },
+    {
+     "file": "e23fc3db-3.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Nidos_Marijos_krikscioniu_pagalbos_baznycia_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "86a55737",
+   "name": "Pakruojo Šv. Jono Krikštytojo bažnyčia",
+   "town": "Pakruojis",
+   "lat": 55.98038,
+   "lng": 23.85389,
+   "style": "Romanesque Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/Pakruojo_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "86a55737-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pakruojis,_ba%C5%BEny%C4%8Dia_2.JPG"
+    },
+    {
+     "file": "86a55737-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pakruojo_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "86a55737-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Interjeras._Pakruojo_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "24c58afd",
+   "name": "Palangos Švč. Mergelės Marijos Ėmimo į dangų bažnyčia",
+   "town": "Palanga",
+   "lat": 55.91778,
+   "lng": 21.06583,
+   "wiki": "https://lt.wikipedia.org/wiki/Palangos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "24c58afd-1.webp",
+     "author": "Andrzej Otrębski",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Palanga_kosciol_1.jpg"
+    },
+    {
+     "file": "24c58afd-2.webp",
+     "author": "Diliff",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Marie_Exterior,_Palanga,_Lithuania_-_Diliff.jpg"
+    },
+    {
+     "file": "24c58afd-3.webp",
+     "author": "GiW",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Palanga_church_1.jpg"
+    }
+   ]
+  },
+  {
+   "id": "25664fc9",
+   "name": "Palūšės Šv. Juozapo bažnyčia",
+   "town": "Palūšė",
+   "lat": 55.32806,
+   "lng": 26.10361,
+   "wiki": "https://lt.wikipedia.org/wiki/Pal%C5%AB%C5%A1%C4%97s_%C5%A1v._Juozapo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "25664fc9-1.webp",
+     "author": "Hugo.arg",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Paluse001.JPG"
+    },
+    {
+     "file": "25664fc9-2.webp",
+     "author": "Šarūnas Šimkus",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Pal%C5%AB%C5%A1%C4%97s_ba%C5%BEny%C4%8Dia_2015.JPG"
+    },
+    {
+     "file": "25664fc9-3.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pal%C5%AB%C5%A1%C4%97s_ba%C5%BEny%C4%8Dia_2026a.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ee636c1d",
+   "name": "Panevėžio Kristaus Karaliaus katedra",
+   "town": "Panevėžys",
+   "lat": 55.7228,
+   "lng": 24.35624,
+   "style": "Baroque Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/Panev%C4%97%C5%BEio_Kristaus_Karaliaus_katedra",
+   "photos": [
+    {
+     "file": "ee636c1d-1.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Paneve%C5%BEio_Kristaus_Karaliaus_katedra_-_Cathedral_-_panoramio_(1).jpg"
+    },
+    {
+     "file": "ee636c1d-2.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Paneve%C5%BEio_Kristaus_Karaliaus_katedra_-_Cathedral_-_panoramio.jpg"
+    },
+    {
+     "file": "ee636c1d-3.webp",
+     "author": "Zidikai1",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Panevezys_cathedral.jpg"
+    }
+   ]
+  },
+  {
+   "id": "4b064fe4",
+   "name": "Pasvalio Šv. Jono Krikštytojo bažnyčia",
+   "town": "Pasvalys",
+   "lat": 56.06171,
+   "lng": 24.3978,
+   "wiki": "https://lt.wikipedia.org/wiki/Pasvalio_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "4b064fe4-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pasvalio_ba%C5%BEny%C4%8Dia_2.JPG"
+    },
+    {
+     "file": "4b064fe4-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pasvalio_ba%C5%BEny%C4%8Dia,_3.JPG"
+    },
+    {
+     "file": "4b064fe4-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pasvalio_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "a3ce60fa",
+   "name": "Pažaislio Švč. Mergelės Marijos Apsilankymo bažnyčia",
+   "town": "Kaunas",
+   "lat": 54.8762,
+   "lng": 24.0217,
+   "wiki": "https://lt.wikipedia.org/wiki/Pažaislio_vienuolynas",
+   "photos": [
+    {
+     "file": "a3ce60fa-1.webp",
+     "author": "Ymblanter",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pa%C5%BEaislis_monastery_from_the_east.jpg"
+    },
+    {
+     "file": "a3ce60fa-2.webp",
+     "author": "Stanislovas01",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pa%C5%BEaislis_monastery.jpg"
+    },
+    {
+     "file": "a3ce60fa-3.webp",
+     "author": "Ymblanter",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pa%C5%BEaislis_monastery_main_gate.jpg"
+    }
+   ]
+  },
+  {
+   "id": "5071ffe2",
+   "name": "Pikelių Švč. Trejybės bažnyčia",
+   "town": "Pikeliai",
+   "lat": 56.41841,
+   "lng": 22.10918,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Pikeli%C5%B3_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "5071ffe2-1.webp",
+     "author": "Algirdas at Lithuanian Wikipedia",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Pikeliu_baznycia_1a.JPG"
+    },
+    {
+     "file": "5071ffe2-2.webp",
+     "author": "Algirdas at Lithuanian Wikipedia",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Pikeliu_baznycia_1b.JPG"
+    },
+    {
+     "file": "5071ffe2-3.webp",
+     "author": "Zidikai1",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pikeliai_church_2017.jpg"
+    },
+    {
+     "file": "5071ffe2-4.webp",
+     "author": "Zidikai1",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pikeliai_church_interior.jpg"
+    }
+   ]
+  },
+  {
+   "id": "d4ca23a4",
+   "name": "Pivašiūnų Švč. Mergelės Marijos Ėmimo į dangų bažnyčia",
+   "town": "Pivašiūnai",
+   "lat": 54.46075,
+   "lng": 24.37222,
+   "wiki": "https://lt.wikipedia.org/wiki/Piva%C5%A1i%C5%ABn%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "d4ca23a4-1.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Piva%C5%A1i%C5%ABnai,_Lithuania_-_panoramio_(15).jpg"
+    },
+    {
+     "file": "d4ca23a4-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Piva%C5%A1i%C5%ABnai,_Lithuania_-_panoramio_(17).jpg"
+    },
+    {
+     "file": "d4ca23a4-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Piva%C5%A1i%C5%ABnai,_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "5e7e4ad0",
+   "name": "Platelių Šv. apaštalų Petro ir Pauliaus bažnyčia",
+   "town": "Plateliai",
+   "lat": 56.0406,
+   "lng": 21.81608,
+   "wiki": "https://lt.wikipedia.org/wiki/Plateli%C5%B3_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "5e7e4ad0-1.webp",
+     "author": "Original uploader was Algėrds at bat-smg.wikipedia",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Plateliu_baznycia.Zem.2007-07-23.jpg"
+    },
+    {
+     "file": "5e7e4ad0-2.webp",
+     "author": "Kvitas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:BZN_Plateliai_church_sideview_right.jpg"
+    },
+    {
+     "file": "5e7e4ad0-3.webp",
+     "author": "Žemaitijos kelias",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_ba%C5%BEny%C4%8Dios_altorius.jpg"
+    }
+   ]
+  },
+  {
+   "id": "54835e24",
+   "name": "Plungės Šv. Jono Krikštytojo bažnyčia",
+   "town": "Plungė",
+   "lat": 55.9137,
+   "lng": 21.8386,
+   "style": "Romanesque Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/Plung%C4%97s_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "54835e24-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_the_Church_of_St._John_the_Baptist_in_Plung%C4%97,_Lithuania_in_2018.jpg"
+    },
+    {
+     "file": "54835e24-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._John_the_Baptist_in_Plung%C4%97,_Lithuania_in_2018.jpg"
+    },
+    {
+     "file": "54835e24-3.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Plu%C5%86%C4%A3e_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "0ea705a7",
+   "name": "Prienų Kristaus Apsireiškimo bažnyčia",
+   "town": "Prienai",
+   "lat": 54.63472,
+   "lng": 23.94889,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Prien%C5%B3_Kristaus_Apsirei%C5%A1kimo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "0ea705a7-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Prien%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "0ea705a7-2.webp",
+     "author": "Juste",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Prienai_church2.jpg"
+    },
+    {
+     "file": "0ea705a7-3.webp",
+     "author": "Juste",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Prienai_church.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ec436a3f",
+   "name": "Raseinių Švč. Mergelės Marijos Ėmimo į dangų bažnyčia",
+   "town": "Raseiniai",
+   "lat": 55.37842,
+   "lng": 23.12285,
+   "wiki": "https://lt.wikipedia.org/wiki/Raseini%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "ec436a3f-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Raseiniai,_vartai_%C4%AF_ba%C5%BEny%C4%8Di%C4%85.JPG"
+    },
+    {
+     "file": "ec436a3f-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Raseiniai,_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "ec436a3f-3.webp",
+     "author": "B.gliwa",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Raseiniubaznycia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "2f71eb84",
+   "name": "Rietavo Šv. arkangelo Mykolo bažnyčia",
+   "town": "Rietavas",
+   "lat": 55.72281,
+   "lng": 21.93315,
+   "style": "Romanesque Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/Rietavo_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "2f71eb84-1.webp",
+     "author": "AntanasKvietkauskas",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Rietavo_ba%C5%BEny%C4%8Dia.jpg"
+    },
+    {
+     "file": "2f71eb84-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Rietavas,_ba%C5%BEny%C4%8Dios_interjeras.JPG"
+    }
+   ]
+  },
+  {
+   "id": "aec53680",
+   "name": "Rokiškio Šv. apaštalo evangelisto Mato bažnyčia",
+   "town": "Rokiškis",
+   "lat": 55.96406,
+   "lng": 25.58355,
+   "wiki": "https://lt.wikipedia.org/wiki/Roki%C5%A1kio_%C5%A1v._apa%C5%A1talo_evangelisto_Mato_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "aec53680-1.webp",
+     "author": "Renata3",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Rokiskis_church_-_full_frontal.JPG"
+    },
+    {
+     "file": "aec53680-2.webp",
+     "author": "Renata3",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Roki%C5%A1kis_Church_2024-06-30_(1).jpg"
+    },
+    {
+     "file": "aec53680-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Roki%C5%A1kis,_Lithuania_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "1fefc768",
+   "name": "Rusnės evangelikų liuteronų bažnyčia",
+   "town": "Rusnė",
+   "lat": 55.29764,
+   "lng": 21.37583,
+   "wiki": "https://lt.wikipedia.org/wiki/Rusn%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "1fefc768-1.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Rusn%C4%97_-_panoramio_(1).jpg"
+    },
+    {
+     "file": "1fefc768-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:1.Rusn%C4%97._Liuteron%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "1fefc768-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Interjeras_3._Rusn%C4%97s_ev._liuteron%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "769838d5",
+   "name": "Salantų Švč. Mergelės Marijos Ėmimo į dangų bažnyčia",
+   "town": "Salantai",
+   "lat": 56.05874,
+   "lng": 21.56908,
+   "wiki": "https://lt.wikipedia.org/wiki/Salant%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "769838d5-1.webp",
+     "author": "Juste",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Salantai_church2.JPG"
+    }
+   ]
+  },
+  {
+   "id": "8103aec0",
+   "name": "Stelmužės Viešpaties Jėzaus Kryžiaus bažnyčia",
+   "town": "Stelmužė",
+   "lat": 55.82944,
+   "lng": 26.21722,
+   "wiki": "https://lt.wikipedia.org/wiki/Stelmu%C5%BE%C4%97s_Vie%C5%A1paties_J%C4%97zaus_Kry%C5%BEiaus_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "8103aec0-1.webp",
+     "author": "CD",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:StelmuzeB2.jpg"
+    },
+    {
+     "file": "8103aec0-2.webp",
+     "author": "Aleksandrs Timofejev…",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Stelmu%C5%BE%C4%97s_ba%C5%BEny%C4%8Dia_(2)_-_panoramio.jpg"
+    },
+    {
+     "file": "8103aec0-3.webp",
+     "author": "Hugo.arg",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Stelmu%C5%BE%C4%97002.JPG"
+    }
+   ]
+  },
+  {
+   "id": "07aa4243",
+   "name": "Sudervės Švč. Trejybės bažnyčia",
+   "town": "Sudervė",
+   "lat": 54.78028,
+   "lng": 25.08472,
+   "style": "Neoclassical",
+   "wiki": "https://lt.wikipedia.org/wiki/Suderv%C4%97s_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "07aa4243-1.webp",
+     "author": "Alma Pater",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Holy_Trinity_in_Suderve_01.jpg"
+    },
+    {
+     "file": "07aa4243-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Suderv%C4%97s_ba%C5%BEny%C4%8Dia_1.JPG"
+    },
+    {
+     "file": "07aa4243-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Suderv%C4%97,_Lithuania_-_panoramio_(2).jpg"
+    }
+   ]
+  },
+  {
+   "id": "87d0fc56",
+   "name": "Tauragės evangelikų liuteronų bažnyčia",
+   "town": "Tauragė",
+   "lat": 55.2522,
+   "lng": 22.2906,
+   "wiki": "https://lt.wikipedia.org/wiki/Taurag%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "87d0fc56-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2020._Taurag%C4%97,_evangelik%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "87d0fc56-2.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Taurag%C4%97s_liuteron%C5%B3_ba%C5%BEny%C4%8Dia_2026.jpg"
+    },
+    {
+     "file": "87d0fc56-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Taurag%C4%97,_liuteron%C5%B3_ba%C5%BEny%C4%8Dia_3.JPG"
+    }
+   ]
+  },
+  {
+   "id": "7a60c1c5",
+   "name": "Telšių Šv. Antano Paduviečio katedra",
+   "town": "Telšiai",
+   "lat": 55.98235,
+   "lng": 22.24621,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Tel%C5%A1i%C5%B3_%C5%A1v._Antano_Paduvie%C4%8Dio_katedra",
+   "photos": [
+    {
+     "file": "7a60c1c5-1.webp",
+     "author": "Diliff",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tel%C5%A1iai_Cathedral_Exterior,_Tel%C5%A1iai,_Lithuania_-_Diliff.jpg"
+    },
+    {
+     "file": "7a60c1c5-2.webp",
+     "author": "MichalPL",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tel%C5%A1iai_Cathedral,_April_2019.jpg"
+    },
+    {
+     "file": "7a60c1c5-3.webp",
+     "author": "Žemaitijos kelias",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tel%C5%A1i%C5%B3_bernardin%C5%B3_vienuolyno_ir_kunig%C5%B3_seminarijos_statini%C5%B3_kompleksas_i%C5%A1_pauk%C5%A1%C4%8Dio_skryd%C5%BEio.jpg"
+    },
+    {
+     "file": "7a60c1c5-4.webp",
+     "author": "Kvitas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:BZN_Telsiai_church_1_sideview_left_2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "5ca93d3a",
+   "name": "Trakų Švč. Mergelės Marijos Apsilankymo bažnyčia",
+   "town": "Trakai",
+   "lat": 54.6429,
+   "lng": 24.9344,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Trak%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Apsilankymo_bazilika",
+   "photos": [
+    {
+     "file": "5ca93d3a-1.webp",
+     "author": "Mojmir Churavy",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Basilica_Visitation_Blessed_Virgin_Mary_Trakai_A.jpg"
+    },
+    {
+     "file": "5ca93d3a-2.webp",
+     "author": "Juliux",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Trakai_church_full.jpg"
+    },
+    {
+     "file": "5ca93d3a-3.webp",
+     "author": "HaSt",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Trakai_-_Maria_Heimsuchung.jpg"
+    },
+    {
+     "file": "5ca93d3a-4.webp",
+     "author": "Андрей Романенко",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Visitation_in_Trakai.jpg"
+    }
+   ]
+  },
+  {
+   "id": "e8cabca4",
+   "name": "Tytuvėnų Švč. Mergelės Marijos bažnyčia",
+   "town": "Tytuvėnai",
+   "lat": 55.59673,
+   "lng": 23.20058,
+   "style": "Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/Tytuv%C4%97n%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Angel%C5%B3_Karalien%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "e8cabca4-1.webp",
+     "author": "Aidas U.",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tytuv%C4%97n%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_ba%C5%BEny%C4%8Dios_ir_bernardin%C5%B3_vienuolyno_ansamblio_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos,_%C5%A0v%C4%8D._M._Marijos_Angel%C5%B3_Karalien%C4%97s_ba%C5%BEny%C4%8Dia_ir_vienuolyno_namas_-_panoramio.jpg"
+    },
+    {
+     "file": "e8cabca4-2.webp",
+     "author": "Algirdas at Lithuanian Wikipedia",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Tytuvenai,_2007-04-21.jpg"
+    },
+    {
+     "file": "e8cabca4-3.webp",
+     "author": "Modris Putns",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tytuvenai_convent_-_panoramio_(2).jpg"
+    }
+   ]
+  },
+  {
+   "id": "7e630cc9",
+   "name": "Ukmergės Viešpaties Prisikėlimo cerkvė",
+   "town": "Ukmergė",
+   "lat": 55.25379,
+   "lng": 24.7842,
+   "wiki": "https://lt.wikipedia.org/wiki/Ukmerg%C4%97s_Vie%C5%A1paties_Prisik%C4%97limo_cerkv%C4%97",
+   "photos": [
+    {
+     "file": "7e630cc9-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2020._Ukmerg%C4%97,_sta%C4%8Diatiki%C5%B3_cerkv%C4%97.JPG"
+    },
+    {
+     "file": "7e630cc9-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2020._Ukmerg%C4%97,_sta%C4%8Diatiki%C5%B3_cerkv%C4%97._2.JPG"
+    },
+    {
+     "file": "7e630cc9-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ukmerg%C4%97s_Vie%C5%A1paties_Prisik%C4%97limo_cerkv%C4%97.JPG"
+    }
+   ]
+  },
+  {
+   "id": "b8cb8631",
+   "name": "Ukmergės Šv. apaštalų Petro ir Povilo bažnyčia",
+   "town": "Ukmergė",
+   "lat": 55.25333,
+   "lng": 24.76667,
+   "wiki": "https://lt.wikipedia.org/wiki/Ukmerg%C4%97s_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "b8cb8631-1.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ukmerg%C4%97s_ba%C5%BEny%C4%8Dia_2026.jpg"
+    },
+    {
+     "file": "b8cb8631-2.webp",
+     "author": "Tocekas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ukmerges_Sv._apastalu_Petro_ir_Povilo_baznycia.jpg"
+    },
+    {
+     "file": "b8cb8631-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ukmerg%C4%97s_%C5%A0v._Petro_ir_Povilo_ba%C5%BEny%C4%8Dia.JPG"
+    }
+   ]
+  },
+  {
+   "id": "d12b8f27",
+   "name": "Utenos Kristaus Žengimo į dangų bažnyčia",
+   "town": "Utena",
+   "lat": 55.49374,
+   "lng": 25.60491,
+   "wiki": "https://lt.wikipedia.org/wiki/Utenos_Kristaus_%C5%BDengimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "d12b8f27-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Utena,_Kristaus_%C5%BDengimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "d12b8f27-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Utena,_Kristaus_%C5%BDengimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia,_%C5%A1oninis_fasadas.JPG"
+    },
+    {
+     "file": "d12b8f27-3.webp",
+     "author": "Aleksandrs Timofejev…",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Utena,_Lithuania_-_panoramio_(17).jpg"
+    }
+   ]
+  },
+  {
+   "id": "ee7104df",
+   "name": "Varnių Šv. apaštalų Petro ir Pauliaus bažnyčia",
+   "town": "Varniai",
+   "lat": 55.74377,
+   "lng": 22.37005,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Varni%C5%B3_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "ee7104df-1.webp",
+     "author": "Ralf Lotys (Sicherlich)",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2015-09_Varniai_31_%C5%A0v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_ba%C5%BEny%C4%8Dia.jpg"
+    },
+    {
+     "file": "ee7104df-2.webp",
+     "author": "Žemaitijos kelias",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Varni%C5%B3_%C5%A0v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_ba%C5%BEny%C4%8Dia.jpg"
+    },
+    {
+     "file": "ee7104df-3.webp",
+     "author": "Ralf Lotys (Sicherlich)",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2015-09_Varniai_27_%C5%A0v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_ba%C5%BEny%C4%8Dia.jpg"
+    }
+   ]
+  },
+  {
+   "id": "45c442ca",
+   "name": "Varėnos Šv. arkangelo Mykolo bažnyčia",
+   "town": "Varėna",
+   "lat": 54.20986,
+   "lng": 24.57225,
+   "wiki": "https://lt.wikipedia.org/wiki/Var%C4%97nos_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "45c442ca-1.webp",
+     "author": "Rimantas Lazdynas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Var%C4%97nosba%C5%BEn.JPG"
+    },
+    {
+     "file": "45c442ca-2.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Var%C4%97nos_ba%C5%BEny%C4%8Dia_2025b.jpg"
+    }
+   ]
+  },
+  {
+   "id": "8af328fd",
+   "name": "Veisiejų Šv. Jurgio bažnyčia",
+   "town": "Veisiejai",
+   "lat": 54.10164,
+   "lng": 23.69496,
+   "wiki": "https://lt.wikipedia.org/wiki/Veisiej%C5%B3_%C5%A1v._Jurgio_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "8af328fd-1.webp",
+     "author": "Lilly M",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kosciol_w_Wiejsiejach_Litwa_01.jpg"
+    },
+    {
+     "file": "8af328fd-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Veisiej%C5%B3_ba%C5%BEny%C4%8Dia_i%C5%A1_vakar%C5%B3.jpg"
+    },
+    {
+     "file": "8af328fd-3.webp",
+     "author": "Lilly M",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kosciol_w_Wiejsiejach_Litwa_03.jpg"
+    }
+   ]
+  },
+  {
+   "id": "6278648a",
+   "name": "Vilkaviškio Švč. Mergelės Marijos Apsilankymo katedra",
+   "town": "Vilkaviškis",
+   "lat": 54.64811,
+   "lng": 23.03697,
+   "style": "Romanesque Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilkavi%C5%A1kio_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Apsilankymo_katedra",
+   "photos": [
+    {
+     "file": "6278648a-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Vilkavi%C5%A1kio_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "6278648a-2.webp",
+     "author": "Kusurija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Soutok%C5%A0eimenyVlevoS_VilkaujouVilkavi%C5%A1kis.JPG"
+    },
+    {
+     "file": "6278648a-3.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Greenery_near_the_Vilkavi%C5%A1kis_Cathedral_in_Vilkavi%C5%A1kis,_Lithuania_in_2024_(2).jpg"
+    }
+   ]
+  },
+  {
+   "id": "cd3bf214",
+   "name": "Vilniaus Dievo Apvaizdos, Švč. Jėzaus Širdies parapijos bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.66958,
+   "lng": 25.24458,
+   "style": "Gothic Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_Dievo_Apvaizdos_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "cd3bf214-1.webp",
+     "author": "ViršuLF",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Providence_of_God,_Vilnius.JPG"
+    },
+    {
+     "file": "cd3bf214-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Vilkp%C4%97d%C4%97,_Vilnius,_Lithuania_-_panoramio_(5).jpg"
+    },
+    {
+     "file": "cd3bf214-3.webp",
+     "author": "Alma Pater",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Providence_of_God_in_Vilnius1.JPG"
+    }
+   ]
+  },
+  {
+   "id": "5ba7cfc7",
+   "name": "Vilniaus Dievo Motinos ikonos „Ženklas iš dangaus“ cerkvė",
+   "town": "Vilnius",
+   "lat": 54.69083,
+   "lng": 25.25722,
+   "style": "Neo-Byzantine",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_Dievo_Motinos_ikonos_%E2%80%9E%C5%BDenklas_i%C5%A1_dangaus%E2%80%9C_cerkv%C4%97",
+   "photos": [
+    {
+     "file": "5ba7cfc7-1.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_the_Sign_Church_in_%C5%BDverynas_-_panoramio.jpg"
+    },
+    {
+     "file": "5ba7cfc7-2.webp",
+     "author": "Diliff",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Orthodox_Church_of_Revelation_of_the_Holy_Mother_of_God_Domes,_Vilnius,_Lithuania_-_Diliff.jpg"
+    },
+    {
+     "file": "5ba7cfc7-3.webp",
+     "author": "Scotch Mist",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Vilnius_Landmarks_87.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cc46c6cc",
+   "name": "Vilniaus Dievo Motinos Ėmimo į Dangų katedra",
+   "town": "Vilnius",
+   "lat": 54.68111,
+   "lng": 25.29222,
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_Dievo_Motinos_%C4%96mimo_%C4%AF_Dang%C5%B3_soboras",
+   "photos": [
+    {
+     "file": "cc46c6cc-1.webp",
+     "author": "Suicasmo",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Orthodox_Cathedral_of_the_Dormition_of_the_Theotokos_in_Vilnius_20180810.jpg"
+    },
+    {
+     "file": "cc46c6cc-2.webp",
+     "author": "Averater",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Orthodox_Cathedral_in_Vilnius.jpg"
+    },
+    {
+     "file": "cc46c6cc-3.webp",
+     "author": "BigHead",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Theotokos_by_Augustas_Didzgalvis.jpg"
+    },
+    {
+     "file": "cc46c6cc-4.webp",
+     "author": "Simonas stuopys",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tymo,_Vilnius,_Lithuania_-_panoramio_(2).jpg"
+    }
+   ]
+  },
+  {
+   "id": "e1a51e7c",
+   "name": "Vilniaus evangelikų liuteronų bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.67917,
+   "lng": 25.28278,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "e1a51e7c-1.webp",
+     "author": "Alma Pater",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Evangelical_Lutheran_Church_in_Vilnius.jpg"
+    },
+    {
+     "file": "e1a51e7c-2.webp",
+     "author": "Guillaume Speurt from Vilnius, Lithuania",
+     "licence": "CC BY-SA 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Lutheran_church_in_Vilnius_(8123248258).jpg"
+    },
+    {
+     "file": "e1a51e7c-3.webp",
+     "author": "Guillaume Speurt from Vilnius, Lithuania",
+     "licence": "CC BY-SA 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Evangeliku_Liuteronu_Bazyncia_church_in_Vilnius_(8123227771).jpg"
+    }
+   ]
+  },
+  {
+   "id": "caf2e2a7",
+   "name": "Vilniaus Šv. Jono Krikštytojo ir Šv. Jono apaštalo ir evangelisto bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.68278,
+   "lng": 25.28833,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Jono_Krik%C5%A1tytojo_ir_%C5%A1v._Jono_apa%C5%A1talo_ir_evangelisto_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "caf2e2a7-1.webp",
+     "author": "Olga1969",
+     "licence": "CC BY 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Church_of_St._Johns.jpg"
+    },
+    {
+     "file": "caf2e2a7-2.webp",
+     "author": "Edelmauswaldgeist",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Vilnius_5.jpg"
+    },
+    {
+     "file": "caf2e2a7-3.webp",
+     "author": "Pofka",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:View_of_the_Vilnius_Old_Town_from_the_Observation_Tower_of_the_Palace_of_the_Grand_Dukes_of_Lithuania_(6).jpg"
+    }
+   ]
+  },
+  {
+   "id": "c91ad319",
+   "name": "Vilniaus Šv. Kazimiero bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.67765,
+   "lng": 25.28854,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Kazimiero_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "c91ad319-1.webp",
+     "author": "calflier001",
+     "licence": "CC BY-SA 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Did%C5%BEioji_Street_and_main_facade_of_the_Church_of_St._Casimir_in_Vilnius,_Lithuania_(10_September_2013).jpg"
+    },
+    {
+     "file": "c91ad319-2.webp",
+     "author": "Erko",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Casimir_in_Vilnius,_Lithuania_(21_June_2017).jpg"
+    },
+    {
+     "file": "c91ad319-3.webp",
+     "author": "Bearas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Did%C5%BEioji_gatv%C4%97_ir_Kazimiero_ba%C5%BEny%C4%8Dia.jpg"
+    },
+    {
+     "file": "c91ad319-4.webp",
+     "author": "DV",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Casimir,_Vilnius,_Lithuania.JPG"
+    }
+   ]
+  },
+  {
+   "id": "d3ecb5e2",
+   "name": "Vilniaus Šv. Konstantino ir Michailo cerkvė",
+   "town": "Vilnius",
+   "lat": 54.68205,
+   "lng": 25.26854,
+   "style": "Historicist",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Konstantino_ir_Mykolo_cerkv%C4%97",
+   "photos": [
+    {
+     "file": "d3ecb5e2-1.webp",
+     "author": "Felix Winkelnkemper",
+     "licence": "CC BY 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Constantine_and_Michael,_Vilnius.jpg"
+    },
+    {
+     "file": "d3ecb5e2-2.webp",
+     "author": "CAPTAIN RAJU",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Constantine_and_St._Michael_in_2019.01.jpg"
+    },
+    {
+     "file": "d3ecb5e2-3.webp",
+     "author": "Felix Winkelnkemper",
+     "licence": "CC BY 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Constantine_and_Michael,_Vilnius_-_52576760675.jpg"
+    }
+   ]
+  },
+  {
+   "id": "b6cdb383",
+   "name": "Vilniaus Šv. Onos bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.68306,
+   "lng": 25.29333,
+   "style": "Brick Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Onos_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "b6cdb383-1.webp",
+     "author": "Guillaume Speurt from Vilnius, Lithuania",
+     "licence": "CC BY-SA 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pearl_of_Vilnius,_the_churches_of_Saint_Anne_and_Bernardin_(8123183908).jpg"
+    },
+    {
+     "file": "b6cdb383-2.webp",
+     "author": "Jakas",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pomnik_Adama_Mickiewicza_w_Wilnie_1.jpg"
+    },
+    {
+     "file": "b6cdb383-3.webp",
+     "author": "Adam Jones from Kelowna, BC, Canada",
+     "licence": "CC BY-SA 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Facade_of_St._Anne%27s_Cathedral_-_Vilnius_-_Lithuania_-_01_(27739330272).jpg"
+    },
+    {
+     "file": "b6cdb383-4.webp",
+     "author": "Scotch Mist",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Adam_Mickiewicz_Vilnius_12.jpg"
+    }
+   ]
+  },
+  {
+   "id": "7714ba55",
+   "name": "Vilniaus Šv. Pranciškaus Asyžiečio ir Šv. Bernardino bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.68306,
+   "lng": 25.29389,
+   "style": "Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Pranci%C5%A1kaus_Asy%C5%BEie%C4%8Dio_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "7714ba55-1.webp",
+     "author": "Juliux",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Francis_and_St._Bernardino_(Bernardine_Church)_in_Vilnius,_Lithuania_(7_March_2008).jpg"
+    },
+    {
+     "file": "7714ba55-2.webp",
+     "author": "Andreeew2k",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Churches1.jpg"
+    },
+    {
+     "file": "7714ba55-3.webp",
+     "author": "Alexey Komarov",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Francis_and_St._Bernard_2019-08-17.jpg"
+    }
+   ]
+  },
+  {
+   "id": "15640f7a",
+   "name": "Vilniaus Šv. Teresės bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.67495,
+   "lng": 25.28964,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Teres%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "15640f7a-1.webp",
+     "author": "Scotch Mist",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Theresa_and_Gate_of_Dawn_in_Vilnius_in_June_2018.jpg"
+    },
+    {
+     "file": "15640f7a-2.webp",
+     "author": "Elisa.rolle",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:St._Theresa_Church_in_Vilnius.jpg"
+    },
+    {
+     "file": "15640f7a-3.webp",
+     "author": "Scotch Mist",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Hotel_Domus_Maria_and_main_entrance_to_the_Church_of_St._Theresa_in_Vilnius,_2018.jpg"
+    }
+   ]
+  },
+  {
+   "id": "6e98306a",
+   "name": "Vilniaus Šv. apaštalų Petro ir Povilo bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.69417,
+   "lng": 25.30639,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "6e98306a-1.webp",
+     "author": "Michal Gorski",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Antakalnis,_Vilnius,_Lithuania_-_panoramio_(22).jpg"
+    },
+    {
+     "file": "6e98306a-2.webp",
+     "author": "Hans Brian Brandsberg Berg from Kalmar, SWEDEN",
+     "licence": "CC BY 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Peter_and_St._Paul,_Vilnius_(53668635855).jpg"
+    },
+    {
+     "file": "6e98306a-3.webp",
+     "author": "Kazys",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Peter_and_St._Paul_in_Vilnius,_Lithuania,_February_2016_view_from_the_distance.jpg"
+    }
+   ]
+  },
+  {
+   "id": "43a1fac3",
+   "name": "Vilniaus Šv. apaštalų Pilypo ir Jokūbo bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.69074,
+   "lng": 25.27227,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._apa%C5%A1tal%C5%B3_Pilypo_ir_Jok%C5%ABbo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "43a1fac3-1.webp",
+     "author": "Alma Pater",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:JacobPhilip1.jpg"
+    },
+    {
+     "file": "43a1fac3-2.webp",
+     "author": "John Samuel",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Skyline_In_Vilnius.jpg"
+    },
+    {
+     "file": "43a1fac3-3.webp",
+     "author": "Guillaume Speurt from Vilnius, Lithuania",
+     "licence": "CC BY-SA 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Philip_and_Saint_Jacob_(8123142821).jpg"
+    }
+   ]
+  },
+  {
+   "id": "8d1dec24",
+   "name": "Vilniaus Šv. arkangelo Mykolo bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.68278,
+   "lng": 25.29222,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "8d1dec24-1.webp",
+     "author": "John Samuel",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St_Michael,_Vilnius,_Lithuania.jpg"
+    },
+    {
+     "file": "8d1dec24-2.webp",
+     "author": "Jerzy Strzelecki",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Michael_in_Vilnius02(js).jpg"
+    },
+    {
+     "file": "8d1dec24-3.webp",
+     "author": "geo573",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Aw._Miko%C5%82aja_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "25fe1a54",
+   "name": "Vilniaus Šventosios Dvasios bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.6812,
+   "lng": 25.28458,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A0v._Dvasios_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "25fe1a54-1.webp",
+     "author": "Umnik",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Dominikon%C5%B3_Street_in_Vilnius,_Lithuania_in_2007.jpg"
+    },
+    {
+     "file": "25fe1a54-2.webp",
+     "author": "Ardfern",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Dominikon%C5%B3_Street,_Vilnius,_April_2015_(02).JPG"
+    },
+    {
+     "file": "25fe1a54-3.webp",
+     "author": "Michael Bliefert from Rotenburg/W, Deutschland",
+     "licence": "CC BY 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Abseits_der_Touristenrouten_-_Nebenstra%C3%9Fe_in_Vilnius_(54240521167).jpg"
+    }
+   ]
+  },
+  {
+   "id": "e310f98d",
+   "name": "Vilniaus Švč. M. Marijos Ėmimo į dangų bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.67953,
+   "lng": 25.28067,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "e310f98d-1.webp",
+     "author": "Juliux",
+     "licence": "CC BY 2.5",
+     "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Assumption_of_the_Blessed_Virgin_Mary_in_Vilnius,_Lithuania_in_2007.jpg"
+    },
+    {
+     "file": "e310f98d-2.webp",
+     "author": "Radosław Botev",
+     "licence": "CC BY 3.0 pl",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Assumption_in_Vilnius_(2).jpg"
+    },
+    {
+     "file": "e310f98d-3.webp",
+     "author": "Augustas Didžgalvis",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pranciskonu_by_Augustas_Didzgalvis.jpg"
+    },
+    {
+     "file": "e310f98d-4.webp",
+     "author": "Alma Pater",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Franciscan_Church_of_Assumption_of_the_Blessed_Virgin_Mary_in_Vilnius.jpg"
+    }
+   ]
+  },
+  {
+   "id": "42efcf38",
+   "name": "Vilniaus Švč. Mergelės Marijos Nekaltojo Prasidėjimo bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.69837,
+   "lng": 25.25276,
+   "style": "Historicist",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Nekaltojo_Prasid%C4%97jimo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "42efcf38-1.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Vilniaus_Marijos_Nekaltojo_Prasid%C4%97jimo_ba%C5%BEny%C4%8Dia_2026a.jpg"
+    },
+    {
+     "file": "42efcf38-2.webp",
+     "author": "Juliux",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Zverynas_church.jpg"
+    },
+    {
+     "file": "42efcf38-3.webp",
+     "author": "Alma Pater",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Immaculate_Conception_of_Blessed_Virgin_Mary_in_Vilnius43.JPG"
+    }
+   ]
+  },
+  {
+   "id": "b541d29c",
+   "name": "Vilniaus Švč. Trejybės bažnyčia",
+   "town": "Vilnius",
+   "lat": 54.73111,
+   "lng": 25.29111,
+   "style": "Baroque",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "b541d29c-1.webp",
+     "author": "Juliux",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Trinapolis.jpg"
+    },
+    {
+     "file": "b541d29c-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Trinity_(Trinapolis)_in_Vilnius,_Lithuania_in_2014.jpg"
+    },
+    {
+     "file": "b541d29c-3.webp",
+     "author": "Rartat",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Trinapolis1.jpg"
+    },
+    {
+     "file": "b541d29c-4.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Baltupiai,_Vilnius,_Lithuania_-_panoramio_(49).jpg"
+    }
+   ]
+  },
+  {
+   "id": "3da66ba0",
+   "name": "Vilniaus šv. Stanislovo ir šv. Vladislovo arkikatedra bazilika",
+   "town": "Vilnius",
+   "lat": 54.68589,
+   "lng": 25.28788,
+   "style": "Neoclassical",
+   "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._vyskupo_Stanislovo_ir_%C5%A1v._Vladislovo_arkikatedra_bazilika",
+   "photos": [
+    {
+     "file": "3da66ba0-1.webp",
+     "author": "Erko",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Vilnius_009.jpg"
+    },
+    {
+     "file": "3da66ba0-2.webp",
+     "author": "Keith Ruffles",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Vilnius_Cathedral_-_panoramio_(2).jpg"
+    },
+    {
+     "file": "3da66ba0-3.webp",
+     "author": "Guillaume Speurt from Vilnius, Lithuania",
+     "licence": "CC BY-SA 2.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Cathedral_(7932194096).jpg"
+    },
+    {
+     "file": "3da66ba0-4.webp",
+     "author": "Simonas stuopys",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Senamiestis,_Vilnius,_Lithuania_-_panoramio_(120).jpg"
+    }
+   ]
+  },
+  {
+   "id": "9ee6d31c",
+   "name": "Visagino Šv. kankinio Panteleimono cerkvė",
+   "town": "Visaginas",
+   "lat": 55.6054,
+   "lng": 26.42901,
+   "wiki": "https://lt.wikipedia.org/wiki/Visagino_%C5%A1v._kankinio_Panteleimono_cerkv%C4%97",
+   "photos": [
+    {
+     "file": "9ee6d31c-1.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Panteleimono_cerkv%C4%97_2026b.jpg"
+    },
+    {
+     "file": "9ee6d31c-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Visaginas,_Lithuania_-_panoramio_(72).jpg"
+    },
+    {
+     "file": "9ee6d31c-3.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Visagino_%C5%A0v._Panteleimono_cerkv%C4%97_2.JPG"
+    }
+   ]
+  },
+  {
+   "id": "24cffafc",
+   "name": "Zapyškio Šv. Jono Krikštytojo bažnyčia",
+   "town": "Zapyškis",
+   "lat": 54.92881,
+   "lng": 23.65407,
+   "style": "Gothic",
+   "wiki": "https://lt.wikipedia.org/wiki/Senoji_Zapy%C5%A1kio_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "24cffafc-1.webp",
+     "author": "Kazys",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Zapyshkis_church,_Lithuania_2013-08-30_-_from_SW.jpg"
+    },
+    {
+     "file": "24cffafc-2.webp",
+     "author": "Modris Putns",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Church_in_Zapy%C5%A1kis_(Zapy%C5%A1kio_ba%C5%BEny%C4%8Dia)_-_panoramio.jpg"
+    },
+    {
+     "file": "24cffafc-3.webp",
+     "author": "Kazys",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Zapyshkis_church,_Lithuania_2013-08-30_-_from_NE_in_distance.jpg"
+    }
+   ]
+  },
+  {
+   "id": "eee469bb",
+   "name": "Zarasų Švč. Mergelės Marijos Ėmimo į dangų bažnyčia",
+   "town": "Zarasai",
+   "lat": 55.73041,
+   "lng": 26.24549,
+   "wiki": "https://lt.wikipedia.org/wiki/Zaras%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "eee469bb-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Zarasai,_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "eee469bb-2.webp",
+     "author": "Juste",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Zarasai_church.jpg"
+    },
+    {
+     "file": "eee469bb-3.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Zarasai,_Lithuania_-_panoramio_(220).jpg"
+    }
+   ]
+  },
+  {
+   "id": "73cbf0eb",
+   "name": "Šalčininkų Šv. apaštalo Petro bažnyčia",
+   "town": "Šalčininkai",
+   "lat": 54.30342,
+   "lng": 25.39747,
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0al%C4%8Dinink%C5%B3_%C5%A1v._apa%C5%A1talo_Petro_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "73cbf0eb-1.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0al%C4%8Dininkai,_Lithuania_-_panoramio_(81).jpg"
+    },
+    {
+     "file": "73cbf0eb-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ba%C5%BEny%C4%8Dia._%C5%A0al%C4%8Dininkai.JPG"
+    },
+    {
+     "file": "73cbf0eb-3.webp",
+     "author": "Juste",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Salcininkai_church.jpg"
+    }
+   ]
+  },
+  {
+   "id": "7fdc4d92",
+   "name": "Šeduvos Šv. Kryžiaus Atradimo bažnyčia",
+   "town": "Šeduva",
+   "lat": 55.75618,
+   "lng": 23.75664,
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0eduvos_%C5%A0v._Kry%C5%BEiaus_Atradimo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "7fdc4d92-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2._%C5%A0eduvos_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "7fdc4d92-2.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0eduva_church_-_panoramio_(1).jpg"
+    },
+    {
+     "file": "7fdc4d92-3.webp",
+     "author": "Kvitas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:BZN_Seduva_church_front_1.JPG"
+    }
+   ]
+  },
+  {
+   "id": "7426b88c",
+   "name": "Šiaulių Šv. Jurgio bažnyčia",
+   "town": "Šiauliai",
+   "lat": 55.92512,
+   "lng": 23.31282,
+   "style": "Byzantine Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0iauli%C5%B3_%C5%A1v._Jurgio_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "7426b88c-1.webp",
+     "author": "Syrio",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0iauliai,_chiesa_di_San_Giorgio_01.jpg"
+    },
+    {
+     "file": "7426b88c-2.webp",
+     "author": "user:CD",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0iauli%C5%B3_%C5%A1v._Jurgio_ba%C5%BEny%C4%8Dia_2025.jpg"
+    },
+    {
+     "file": "7426b88c-3.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0iauliai_St._George%27s_church_-_panoramio.jpg"
+    }
+   ]
+  },
+  {
+   "id": "2cdd24d2",
+   "name": "Šiaulių Šv. apaštalų Petro ir Pauliaus katedra",
+   "town": "Šiauliai",
+   "lat": 55.93271,
+   "lng": 23.31997,
+   "style": "Renaissance",
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0iauli%C5%B3_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_katedra",
+   "photos": [
+    {
+     "file": "2cdd24d2-1.webp",
+     "author": "Rimantas Lazdynas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:2010_05_22_126Katedra.JPG"
+    },
+    {
+     "file": "2cdd24d2-2.webp",
+     "author": "Diego Delso",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Siauliai,_Lituania,_2012-08-09,_DD_09.JPG"
+    },
+    {
+     "file": "2cdd24d2-3.webp",
+     "author": "Diego Delso",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Siauliai,_Lituania,_2012-08-09,_DD_03.JPG"
+    },
+    {
+     "file": "2cdd24d2-4.webp",
+     "author": "Zairon",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Siauliai_Kathedrale_St._Antonius_5.JPG"
+    }
+   ]
+  },
+  {
+   "id": "3a3eb5d3",
+   "name": "Šilalės Šv. Pranciškaus Asyžiečio bažnyčia",
+   "town": "Šilalė",
+   "lat": 55.49397,
+   "lng": 22.18023,
+   "style": "Gothic Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0ilal%C4%97s_%C5%A1v._Pranci%C5%A1kaus_Asy%C5%BEie%C4%8Dio_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "3a3eb5d3-1.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2._%C5%A0ilal%C4%97s_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "3a3eb5d3-2.webp",
+     "author": "Kusurija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:B%C5%BEnPrAsy%C5%BEie%C4%8DioOdH%C5%99bit.jpg"
+    },
+    {
+     "file": "3a3eb5d3-3.webp",
+     "author": "Juste",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Silale_church.jpg"
+    }
+   ]
+  },
+  {
+   "id": "30f48f7f",
+   "name": "Šilutės evangelikų liuteronų bažnyčia",
+   "town": "Šilutė",
+   "lat": 55.34269,
+   "lng": 21.46694,
+   "style": "Gothic Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0ilut%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "30f48f7f-1.webp",
+     "author": "Petriukas at Lithuanian Wikipedia",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0ilut%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia_ir_pa%C5%A1tas.JPG"
+    },
+    {
+     "file": "30f48f7f-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2._%C5%A0ilut%C4%97s_evangelik%C5%B3_ba%C5%BEny%C4%8Dia.JPG"
+    },
+    {
+     "file": "30f48f7f-3.webp",
+     "author": "Pegasas",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0ilut%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia.jpg"
+    },
+    {
+     "file": "30f48f7f-4.webp",
+     "author": "Pegasas at Lithuanian Wikipedia",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia.jpg"
+    }
+   ]
+  },
+  {
+   "id": "f0e98632",
+   "name": "Šiluvos Švč. Mergelės Marijos Gimimo bazilika",
+   "town": "Šiluva",
+   "lat": 55.53028,
+   "lng": 23.22472,
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0iluvos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Gimimo_bazilika",
+   "photos": [
+    {
+     "file": "f0e98632-1.webp",
+     "author": "Zairon",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Siluva_Basilika_Mari%C3%A4_Geburt_1.JPG"
+    },
+    {
+     "file": "f0e98632-2.webp",
+     "author": "Zairon",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Siluva_Basilika_Mari%C3%A4_Geburt_4.JPG"
+    },
+    {
+     "file": "f0e98632-3.webp",
+     "author": "Aidas U.",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0iluvos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Gimimo_bazilika_-_panoramio.jpg"
+    },
+    {
+     "file": "f0e98632-4.webp",
+     "author": "Ulbaidas",
+     "licence": "CC0",
+     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0iluvos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Gimimo_bazilika.jpg"
+    }
+   ]
+  },
+  {
+   "id": "12ab2a1f",
+   "name": "Švenčionių Visų Šventųjų bažnyčia",
+   "town": "Švenčionys",
+   "lat": 55.13551,
+   "lng": 26.15974,
+   "style": "Gothic Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0ven%C4%8Dioni%C5%B3_Vis%C5%B3_%C5%A0vent%C5%B3j%C5%B3_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "12ab2a1f-1.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0ven%C4%8Dionys,_Lithuania_-_panoramio_(4).jpg"
+    },
+    {
+     "file": "12ab2a1f-2.webp",
+     "author": "VietovesLt",
+     "licence": "CC BY 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Zadvarninkai,_Lithuania_-_panoramio.jpg"
+    },
+    {
+     "file": "12ab2a1f-3.webp",
+     "author": "Juste",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Svencionys_church_2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "569d20c5",
+   "name": "Švėkšnos Šv. apaštalo Jokūbo bažnyčia",
+   "town": "Švėkšna",
+   "lat": 55.51707,
+   "lng": 21.61935,
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%A0v%C4%97k%C5%A1nos_%C5%A1v._apa%C5%A1talo_Jok%C5%ABbo_ba%C5%BEny%C4%8Dia",
+   "photos": [
+    {
+     "file": "569d20c5-1.webp",
+     "author": "Laima Gūtmane (simka…",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0vek%C5%A1na_-_panoramio_(5).jpg"
+    },
+    {
+     "file": "569d20c5-2.webp",
+     "author": "Vilensija",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0v%C4%97k%C5%A1nos_ba%C5%BEny%C4%8Dia_vasar%C4%85,_church_in_summer_-D_-_panoramio.jpg"
+    },
+    {
+     "file": "569d20c5-3.webp",
+     "author": "Lamata at Lithuanian Wikipedia",
+     "licence": "Public domain",
+     "licenceUrl": "",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%A0v%C4%97k%C5%A1nos_ba%C5%BEny%C4%8Dia.jpg"
+    }
+   ]
+  },
+  {
+   "id": "25411318",
+   "name": "Žemaičių Kalvarijos Švč. Mergelės Marijos Apsilankymo mažoji bazilika",
+   "town": "Žemaičių Kalvarija",
+   "lat": 56.11,
+   "lng": 22.01111,
+   "style": "Baroque Revival",
+   "wiki": "https://lt.wikipedia.org/wiki/%C5%BDemai%C4%8Di%C5%B3_Kalvarijos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Apsilankymo_bazilika",
+   "photos": [
+    {
+     "file": "25411318-1.webp",
+     "author": "Rimantas Lazdynas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%BDemai%C4%8Di%C5%B3_Kalvarija1.JPG"
+    },
+    {
+     "file": "25411318-2.webp",
+     "author": "Diliff",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%C5%BDemai%C4%8Di%C5%B3_Kalvarija_Church_2,_Lithuania_-_Diliff.jpg"
+    },
+    {
+     "file": "25411318-3.webp",
+     "author": "Kvitas",
+     "licence": "CC BY-SA 3.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:BZN_Zemaiciu_Kalvarija_church_front_sideview_left.jpg"
+    },
+    {
+     "file": "25411318-4.webp",
+     "author": "Žemaitijos kelias",
+     "licence": "CC BY-SA 4.0",
+     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Minor_Basilica_of_the_Visitation_of_the_Holy_Virgin_Mary_6b.jpg"
+    }
+   ]
+  }
+ ]
+}

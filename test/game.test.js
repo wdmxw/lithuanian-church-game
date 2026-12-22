@@ -1,0 +1,127 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { MAX_POINTS, MAX_ENTRIES, addEntry, buildEntry, chooseChurches, distanceKm, points, scoreGuess } from '../js/scoring.js';
+import { githubRepo } from '../js/config.js';
+import { parseIssue } from '../scripts/process-scores.mjs';
+import { createServer } from '../server.mjs';
+
+const { churches } = JSON.parse(fs.readFileSync(new URL('../data/churches.json', import.meta.url)));
+const result = (over = {}) => ({
+  id: 'abcdef0123456789', name: 'Ona', mode: 'moving', limit: 0,
+  rounds: churches.slice(0, 5).map((c) => ({ church: c.id, guess: [c.lat, c.lng], ms: 1000 })), ...over,
+});
+
+test('distance and points', () => {
+  const km = distanceKm([54.6872, 25.2797], [54.8985, 23.9036]); // Vilnius to Kaunas
+  assert.ok(km > 88 && km < 95, String(km));
+  assert.equal(points(0), MAX_POINTS);
+  assert.equal(points(0.1), MAX_POINTS);
+  assert.equal(points(46.6), Math.round(5000 / Math.E));
+  assert.ok(points(10) > points(11));
+  assert.equal(points(5000), 0);
+  assert.equal(scoreGuess(null, churches[0]).points, 0);
+});
+
+test('church data is complete', () => {
+  const ids = new Set();
+  const files = new Set();
+  for (const c of churches) {
+    assert.ok(c.id && !ids.has(c.id), c.name); ids.add(c.id);
+    assert.ok(c.lat > 53.88 && c.lat < 56.46 && c.lng > 20.9 && c.lng < 26.9, `${c.name} is outside Lithuania`);
+    assert.ok(c.name && c.town && /^https:\/\//.test(c.wiki), c.name);
+    assert.ok(c.photos.length >= 1, c.name);
+    for (const p of c.photos) {
+      assert.ok(!files.has(p.file)); files.add(p.file);
+      assert.ok(fs.statSync(new URL(`../photos/${p.file}`, import.meta.url)).size > 20_000, p.file);
+      assert.ok(p.author && p.licence && /^https:\/\/commons\.wikimedia\.org\//.test(p.page), p.file);
+    }
+  }
+  assert.ok(churches.length >= 60);
+  assert.deepEqual(fs.readdirSync(new URL('../photos/', import.meta.url)).filter((f) => !files.has(f)), []);
+});
+
+test('games have five churches, spread out and not repeated', () => {
+  const make = (n, town) => Array.from({ length: n }, (_, i) => ({ id: town + i, town }));
+  assert.equal(new Set(chooseChurches(make(9, 'Vilnius'))).size, 5); // one town only
+  const pool = [...make(20, 'Vilnius'), ...make(3, 'Kaunas'), ...make(1, 'Nida'), ...make(1, 'Trakai')];
+  for (let i = 0; i < 200; i++) {
+    const g = chooseChurches(pool);
+    assert.equal(new Set(g).size, 5);
+    assert.ok(g.filter((c) => c.town === 'Vilnius').length <= 2);
+  }
+  const many = Array.from({ length: 30 }, (_, i) => ({ id: `c${i}`, town: `t${i}` }));
+  const recent = many.slice(0, 20).map((c) => c.id);
+  for (let i = 0; i < 100; i++) assert.ok(chooseChurches(many, recent).every((c) => !recent.includes(c.id)));
+});
+
+test('results are re-scored and a sent total is ignored', () => {
+  const e = buildEntry(result({ score: 999999, name: '  Ona\u0000  \u202eB ' }), churches);
+  assert.equal(e.score, 25000);
+  assert.equal(e.name, 'Ona B');
+  assert.equal(e.timeMs, 5000);
+  const far = result(); far.rounds[0].guess = null;
+  assert.equal(buildEntry(far, churches).score, 20000);
+});
+
+test('bad results are refused', () => {
+  const bad = (over, re) => assert.throws(() => buildEntry(result(over), churches), re);
+  bad({ name: '' }, /Name/); bad({ name: 'x'.repeat(21) }, /Name/);
+  bad({ mode: 'constructor' }, /mode/); bad({ limit: 7 }, /limit/); bad({ id: '../x' }, /id/);
+  bad({ rounds: result().rounds.slice(1) }, /5 rounds/);
+  bad({ rounds: Array(5).fill(result().rounds[0]) }, /twice/);
+  bad({ rounds: result().rounds.map((r) => ({ ...r, guess: ['1', 2] })) }, /guess/);
+  bad({ rounds: result().rounds.map((r) => ({ ...r, ms: -1 })) }, /time/);
+  bad({ limit: 10, rounds: result().rounds.map((r) => ({ ...r, ms: 11000 })) }, /time/);
+  for (const v of [null, [], 'x', 3]) assert.throws(() => buildEntry(v, churches));
+});
+
+test('leaderboard order, duplicates and size', () => {
+  const board = { entries: [] };
+  const mk = (i, score, timeMs) => ({ id: `id${i}`, score, timeMs, date: '2026-01-01' });
+  addEntry(board, mk(1, 100, 9)); addEntry(board, mk(2, 200, 9)); addEntry(board, mk(3, 200, 5));
+  assert.equal(addEntry(board, mk(3, 900, 1)), false);
+  assert.deepEqual(board.entries.map((e) => e.id), ['id3', 'id2', 'id1']);
+  for (let i = 10; i < MAX_ENTRIES + 50; i++) addEntry(board, mk(i, 50, i));
+  assert.equal(board.entries.length, MAX_ENTRIES);
+});
+
+test('GitHub issue text', () => {
+  const body = `Hello\r\n\r\n\`\`\`json\r\n${JSON.stringify(result())}\r\n\`\`\`\r\n`;
+  assert.equal(parseIssue(body, churches).score, 25000);
+  for (const b of [null, '', 'hi', '```json\n{oops\n```', 'x'.repeat(30000)]) assert.throws(() => parseIssue(b, churches));
+});
+
+test('repository is worked out from the address', () => {
+  const at = (hostname, pathname) => githubRepo({ hostname, pathname });
+  assert.equal(at('ona.github.io', '/churches/'), 'ona/churches');
+  assert.equal(at('ona.github.io', '/churches/index.html'), 'ona/churches');
+  assert.equal(at('ona.github.io', '/'), 'ona/ona.github.io');
+  assert.equal(at('localhost', '/'), null);
+});
+
+test('local server saves results and protects files', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'church-'));
+  const boardFile = path.join(dir, 'leaderboard.json');
+  fs.writeFileSync(boardFile, '{"entries":[]}');
+  const server = createServer({ boardFile });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => { server.close(); server.closeAllConnections(); fs.rmSync(dir, { recursive: true }); });
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const post = (body, type = 'application/json') => fetch(`${url}/api/scores`, { method: 'POST', headers: { 'Content-Type': type }, body });
+
+  assert.equal((await fetch(url)).status, 200);
+  assert.equal((await fetch(`${url}/data/churches.json`)).status, 200);
+  for (const p of ['/..%2f..%2fpackage.json', '/%2e%2e%5cx', '/.gitignore', '/.github/workflows/leaderboard.yml', '/nope']) {
+    assert.equal((await fetch(url + p)).status, 404, p);
+  }
+  const many = await Promise.all(Array.from({ length: 12 }, (_, i) => post(JSON.stringify(result({ id: `player${String(i).padStart(8, '0')}` })))));
+  assert.ok(many.every((r) => r.status === 200));
+  assert.equal(JSON.parse(fs.readFileSync(boardFile)).entries.length, 12);
+  assert.equal((await post('{}')).status, 400);
+  assert.equal((await post('nonsense')).status, 400);
+  assert.equal((await post(JSON.stringify(result()), 'text/plain')).status, 415);
+  assert.equal(JSON.parse(fs.readFileSync(boardFile)).entries.length, 12);
+});

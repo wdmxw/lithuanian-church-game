@@ -1,0 +1,13 @@
+{
+  "name": "kur-baznycia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guess where in Lithuania the church is. A static browser game.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "phone": "node server.mjs --lan",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

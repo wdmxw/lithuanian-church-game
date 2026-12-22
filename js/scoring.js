@@ -1,0 +1,118 @@
+// Game rules. Shared by the browser, the local server and the GitHub Action,
+// so an uploaded result is always re-scored with exactly the same code.
+
+export const ROUNDS = 5;
+export const MAX_POINTS = 5000;
+export const MAX_TOTAL = ROUNDS * MAX_POINTS;
+
+// Diagonal of the box around Lithuania. The bigger the map, the more
+// forgiving the score, as in GeoGuessr.
+export const MAP_SIZE_KM = 466;
+// Guesses this close get full points.
+export const PERFECT_KM = 0.1;
+
+export const MODES = {
+  moving: { name: 'Moving', hint: 'All photos, look around and zoom' },
+  nomove: { name: 'No move', hint: 'One photo, look around and zoom' },
+  nmpz: { name: 'NMPZ', hint: 'One photo, no moving, panning or zooming' },
+};
+export const TIME_LIMITS = [0, 10, 30, 60, 120, 300]; // seconds, 0 = none
+
+export function distanceKm([lat1, lng1], [lat2, lng2]) {
+  const rad = Math.PI / 180;
+  const a =
+    Math.sin(((lat2 - lat1) * rad) / 2) ** 2 +
+    Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lng2 - lng1) * rad) / 2) ** 2;
+  return 2 * 6371.0088 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+export function points(km) {
+  if (km <= PERFECT_KM) return MAX_POINTS;
+  return Math.round(MAX_POINTS * Math.exp((-10 * km) / MAP_SIZE_KM));
+}
+
+/** Random churches for one game: avoids recent ones, at most two per town if possible. */
+export function chooseChurches(churches, recent = [], random = Math.random) {
+  const order = churches
+    .map((c) => ({ c, n: random() + (recent.includes(c.id) ? 1 + recent.indexOf(c.id) : 0) }))
+    .sort((a, b) => a.n - b.n)
+    .map(({ c }) => c);
+  const towns = {};
+  const spread = order.filter((c) => (towns[c.town] = (towns[c.town] ?? 0) + 1) <= 2);
+  const picked = [...new Set([...spread, ...order])].slice(0, ROUNDS);
+  for (let i = picked.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
+  }
+  return picked;
+}
+
+export function scoreGuess(guess, church) {
+  if (!guess) return { km: null, points: 0 };
+  const km = distanceKm(guess, [church.lat, church.lng]);
+  return { km, points: points(km) };
+}
+
+export function cleanName(name) {
+  return String(name ?? '')
+    .normalize('NFC')
+    .replace(/[\p{C}\p{Zl}\p{Zp}]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Checks an uploaded result and returns the leaderboard entry for it.
+ * The points are worked out here from the guesses; a total sent by the
+ * player is never used. Throws an Error with a readable message if invalid.
+ */
+export function buildEntry(raw, churches, date = new Date()) {
+  const fail = (m) => { throw new Error(m); };
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) fail('Result is not readable.');
+  if (typeof raw.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id)) fail('Result id is invalid.');
+  const name = cleanName(raw.name);
+  if (!name || [...name].length > 20) fail('Name must be 1 to 20 characters.');
+  if (!Object.hasOwn(MODES, raw.mode)) fail('Unknown game mode.');
+  if (!TIME_LIMITS.includes(raw.limit)) fail('Unknown time limit.');
+  if (!Array.isArray(raw.rounds) || raw.rounds.length !== ROUNDS) fail(`A game has ${ROUNDS} rounds.`);
+
+  const byId = new Map(churches.map((c) => [c.id, c]));
+  const seen = new Set();
+  let score = 0;
+  let timeMs = 0;
+  const rounds = raw.rounds.map((r) => {
+    const church = byId.get(r?.church);
+    if (!church) fail('Unknown church in result.');
+    if (seen.has(church.id)) fail('The same church appears twice.');
+    seen.add(church.id);
+    let guess = null;
+    if (r.guess !== null) {
+      if (!Array.isArray(r.guess) || r.guess.length !== 2 || !r.guess.every(Number.isFinite)) fail('Invalid guess.');
+      const [lat, lng] = r.guess;
+      if (Math.abs(lat) > 90 || Math.abs(lng) > 180) fail('Invalid guess.');
+      guess = [+lat.toFixed(5), +lng.toFixed(5)];
+    }
+    const maxMs = raw.limit ? raw.limit * 1000 : 86_400_000;
+    if (!Number.isInteger(r.ms) || r.ms < 0 || r.ms > maxMs) fail('Invalid round time.');
+    const pts = scoreGuess(guess, church).points;
+    score += pts;
+    timeMs += r.ms;
+    return { church: church.id, guess, points: pts, ms: r.ms };
+  });
+  return { id: raw.id, name, score, timeMs, mode: raw.mode, limit: raw.limit, date: date.toISOString(), rounds };
+}
+
+export function rank(a, b) {
+  return b.score - a.score || a.timeMs - b.timeMs || a.date.localeCompare(b.date);
+}
+
+export const MAX_ENTRIES = 1000;
+
+/** Adds an entry to the leaderboard. Returns false if it is already there. */
+export function addEntry(board, entry) {
+  if (board.entries.some((e) => e.id === entry.id)) return false;
+  board.entries.push(entry);
+  board.entries.sort(rank);
+  board.entries.length = Math.min(board.entries.length, MAX_ENTRIES);
+  return true;
+}

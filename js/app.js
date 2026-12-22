@@ -1,0 +1,426 @@
+import { MAX_POINTS, MAX_TOTAL, MODES, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, scoreGuess } from './scoring.js';
+import { PhotoViewer } from './viewer.js';
+import { ResultMap, createMap, marker, showLithuania } from './maps.js';
+import { issueUrl, loadLeaderboard, local, postToServer, rememberUpload, uploadMethod } from './store.js';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const num = (n) => n.toLocaleString('en-US');
+const photoSrc = (p) => `photos/${p.file}`;
+const phone = matchMedia('(max-width: 760px), (max-height: 480px)');
+
+function fmtDistance(km) {
+  if (km < 1) return `${Math.round(km * 1000)} m`;
+  return `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
+}
+function fmtTime(ms) {
+  const s = Math.round(ms / 1000);
+  return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
+}
+const fmtLimit = (s) => (!s ? 'None' : s < 60 ? `${s} s` : `${s / 60} min`);
+
+let churches = [];
+let byId = new Map();
+const settings = { mode: 'moving', limit: 0, ...local.get('settings', {}) };
+if (!Object.hasOwn(MODES, settings.mode)) settings.mode = 'moving';
+if (!TIME_LIMITS.includes(settings.limit)) settings.limit = 0;
+
+/* ---------- Screens ---------- */
+
+function show(screen) {
+  document.body.dataset.screen = screen;
+  if (screen !== 'game') scrollTo(0, 0);
+}
+function route() {
+  const name = location.hash.replace(/^#\/?/, '');
+  if (name === 'game') return game ? show('game') : void (location.hash = '#/');
+  if (name === 'leaderboard') { show('leaderboard'); return drawBoard(); }
+  if (name === 'credits') { show('credits'); return drawCredits(); }
+  show('home');
+  $('resume').hidden = !savedGame();
+  drawTopScores();
+}
+
+function segments(box, name, options, value, onChange) {
+  box.replaceChildren(...options.map(([v, text]) => {
+    const input = el('input', { type: 'radio', name, checked: v === value });
+    input.addEventListener('change', () => onChange(v));
+    return el('label', {}, input, el('span', { textContent: text }));
+  }));
+}
+
+function drawSetup() {
+  $('church-count').textContent = churches.length;
+  const hint = () => { $('mode-hint').textContent = MODES[settings.mode].hint; };
+  segments($('modes'), 'mode', Object.entries(MODES).map(([k, m]) => [k, m.name]), settings.mode, (v) => { settings.mode = v; hint(); local.set('settings', settings); });
+  segments($('limits'), 'limit', TIME_LIMITS.map((s) => [s, fmtLimit(s)]), settings.limit, (v) => { settings.limit = v; local.set('settings', settings); });
+  hint();
+}
+
+/* ---------- Leaderboard ---------- */
+
+let boardMode = 'all';
+function boardTable(entries, compact) {
+  if (!entries.length) return el('p', { className: 'empty', textContent: 'No scores yet. Play a game and upload yours.' });
+  const table = el('table', { className: compact ? 'compact' : '' });
+  if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', 'Player', 'Score', 'Mode', 'Round time', 'Time taken', 'Date'].map((t) => el('th', { textContent: t })))));
+  table.append(el('tbody', {}, ...entries.map((e, i) => {
+    const name = el('td', { className: 'name', textContent: e.name });
+    if (e.waiting) name.append(el('small', { textContent: 'waiting to be added', title: 'Only you can see this until the upload is processed.' }));
+    const row = el('tr', { className: `place-${i + 1}` }, el('td', { className: 'place', textContent: i + 1 }), name, el('td', { className: 'score', textContent: num(e.score) }));
+    if (!compact) row.append(
+      el('td', { textContent: MODES[e.mode]?.name ?? e.mode }), el('td', { textContent: fmtLimit(e.limit) }),
+      el('td', { textContent: fmtTime(e.timeMs) }), el('td', { textContent: e.date.slice(0, 10) }));
+    return row;
+  })));
+  return table;
+}
+const boardError = () => el('p', { className: 'empty', textContent: 'The leaderboard could not be loaded. Check your connection and reload.' });
+
+async function drawTopScores() {
+  try { $('top-scores').replaceChildren(boardTable((await loadLeaderboard()).slice(0, 5), true)); } catch { $('top-scores').replaceChildren(boardError()); }
+}
+async function drawBoard() {
+  segments($('board-filter'), 'board', [['all', 'All'], ...Object.entries(MODES).map(([k, m]) => [k, m.name])], boardMode, (v) => { boardMode = v; drawBoard(); });
+  try {
+    const all = await loadLeaderboard();
+    $('board').replaceChildren(boardTable(all.filter((e) => boardMode === 'all' || e.mode === boardMode).slice(0, 100)));
+  } catch { $('board').replaceChildren(boardError()); }
+}
+
+function creditNodes(p) {
+  return ['Photo: ', el('a', { href: p.page, target: '_blank', rel: 'noopener', textContent: p.author }), ', ',
+    p.licenceUrl ? el('a', { href: p.licenceUrl, target: '_blank', rel: 'noopener', textContent: p.licence }) : p.licence];
+}
+function drawCredits() {
+  if ($('credit-list').childElementCount) return;
+  $('credit-list').append(...churches.map((c) => el('div', {}, el('h3', { textContent: c.name }), ...c.photos.map((p) => el('p', {}, ...creditNodes(p))))));
+}
+
+/* ---------- Game ---------- */
+
+let game = null;
+let mapTouched = false;
+let viewer, guessMap, resultMap, results, pin, ticker;
+
+function savedGame() {
+  const g = local.get('game', null);
+  const ok = g && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && g.rounds.some((r) => !r.done) && Object.hasOwn(MODES, g.mode);
+  return ok ? g : null;
+}
+const saveGame = () => local.set('game', game);
+const current = () => game.rounds[game.index];
+
+function pickChurches() {
+  const recent = local.get('recent', []);
+  const picked = chooseChurches(churches, recent);
+  // Remember about two thirds of the churches, oldest first.
+  const ids = picked.map((c) => c.id);
+  local.set('recent', [...recent.filter((id) => !ids.includes(id)), ...ids].slice(-Math.floor(churches.length * 0.65)));
+  return picked;
+}
+
+function newId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function newGame() {
+  game = {
+    id: newId(), mode: settings.mode, limit: settings.limit, index: 0,
+    rounds: pickChurches().map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
+  };
+  saveGame();
+  openGame();
+}
+
+async function openGame() {
+  location.hash = '#/game';
+  show('game');
+  try {
+    viewer ??= new PhotoViewer($('photo'));
+    if (!guessMap) {
+      guessMap = await createMap($('guess-map'));
+      guessMap.on('click', (e) => placePin([e.lngLat.lat, e.lngLat.lng]));
+      guessMap.on('movestart', (e) => { if (e.originalEvent) mapTouched = true; });
+      // Until the player moves the map, keep all of Lithuania in view as it grows.
+      new ResizeObserver(() => { guessMap.resize(); if (!mapTouched) showLithuania(guessMap); }).observe($('guess-map'));
+      resultMap = await createMap($('result-map'));
+      results = new ResultMap(resultMap);
+    }
+  } catch (e) {
+    console.error(e);
+    return fatal('The map could not start. Turn on hardware acceleration (WebGL) in your browser, or try another browser.');
+  }
+  startRound();
+}
+
+function startRound() {
+  clearInterval(ticker);
+  const r = current();
+  const church = byId.get(r.church);
+  $('result').hidden = true;
+  results.clear();
+  pin?.remove(); pin = null;
+  closeMap();
+  $('guess-btn').disabled = true;
+  $('guess-btn').textContent = 'Place your pin on the map';
+  $('open-map').textContent = 'Open map';
+  $('st-round').textContent = `${game.index + 1} / ${ROUNDS}`;
+  $('st-score').textContent = num(total());
+  $('photo-nav').hidden = game.mode !== 'moving' || church.photos.length < 2;
+  $('tools').hidden = game.mode === 'nmpz';
+  $('timer').hidden = !game.limit;
+  $('timer').textContent = '';
+  mapTouched = false;
+  showLithuania(guessMap);
+  if (r.guess) placePin(r.guess);
+  showPhoto(0);
+  const next = game.rounds[game.index + 1];
+  if (next) new Image().src = photoSrc(byId.get(next.church).photos[0]);
+}
+
+let photoIndex = 0;
+async function showPhoto(i) {
+  const g = game, index = game.index;
+  const { photos } = byId.get(current().church);
+  photoIndex = (i + photos.length) % photos.length;
+  $('photo-count').textContent = `${photoIndex + 1} / ${photos.length}`;
+  $('photo').querySelector('.photo-error').hidden = true;
+  try {
+    if (!(await viewer.show(photoSrc(photos[photoIndex]), { locked: game.mode === 'nmpz' }))) return;
+  } catch {
+    if (game === g && game.index === index) $('photo').querySelector('.photo-error').hidden = false;
+    return;
+  }
+  if (game !== g || game.index !== index) return;
+  // The clock starts when the first photo is visible.
+  const r = current();
+  if (!r.startedAt) { r.startedAt = Date.now(); saveGame(); }
+  startClock();
+  if (viewer.canPan && !local.get('hinted', false)) { toast('Drag to look around'); local.set('hinted', true); }
+}
+
+function startClock() {
+  clearInterval(ticker);
+  if (!game.limit) return;
+  const tick = () => {
+    if (!game || current().done) return clearInterval(ticker);
+    const left = Math.max(0, game.limit * 1000 - (Date.now() - current().startedAt));
+    const s = Math.ceil(left / 1000);
+    $('timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    $('timer').classList.toggle('low', s <= 10);
+    if (!left) finishRound();
+  };
+  tick();
+  ticker = setInterval(tick, 200);
+}
+
+function placePin(guess) {
+  const r = current();
+  if (r.done) return;
+  r.guess = guess;
+  mapTouched = true;
+  saveGame();
+  if (pin) pin.setLngLat([guess[1], guess[0]]); else pin = marker(guessMap, 'guess', guess);
+  $('guess-btn').disabled = false;
+  $('guess-btn').textContent = 'Guess';
+  $('open-map').textContent = 'Change pin';
+}
+
+const total = () => game.rounds.reduce((sum, r) => sum + (r.done ? scoreGuess(r.guess, byId.get(r.church)).points : 0), 0);
+
+function finishRound() {
+  const r = current();
+  if (r.done || !r.startedAt) return;
+  r.done = true;
+  r.ms = Date.now() - r.startedAt;
+  if (game.limit) r.ms = Math.min(r.ms, game.limit * 1000);
+  clearInterval(ticker);
+  saveGame();
+  closeMap();
+  showRoundResult();
+}
+
+function animateNumber(node, to, suffix = '') {
+  const start = performance.now();
+  const token = (node.token = Symbol());
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) { node.textContent = num(to) + suffix; return; }
+  const step = (t) => {
+    if (node.token !== token) return;
+    const k = Math.min(1, Math.max(0, t - start) / 900);
+    node.textContent = num(Math.round(to * (1 - (1 - k) ** 3))) + suffix;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function animateBar(bar, share) {
+  bar.style.transition = 'none'; bar.style.width = '0';
+  bar.getBoundingClientRect();
+  bar.style.transition = ''; bar.style.width = `${share * 100}%`;
+}
+
+function showRoundResult() {
+  const r = current();
+  const church = byId.get(r.church);
+  const { km, points } = scoreGuess(r.guess, church);
+  const last = game.index === ROUNDS - 1;
+  $('result').hidden = false;
+  $('result').dataset.view = 'round';
+  $('r-photo').src = photoSrc(church.photos[0]);
+  $('r-name').textContent = church.name;
+  const facts = [church.town, church.style, church.year && `since ${church.year}`].filter(Boolean).join(', ');
+  $('r-facts').replaceChildren(facts, ' ', el('a', { href: church.wiki, target: '_blank', rel: 'noopener', textContent: 'Read more' }));
+  $('r-credit').replaceChildren(...creditNodes(church.photos[0]));
+  animateNumber($('r-points'), points, ' points');
+  animateBar($('r-bar'), points / MAX_POINTS);
+  $('r-distance').textContent = km === null ? 'Time ran out before you placed a pin.' : `Your guess was ${fmtDistance(km)} from the church.`;
+  $('st-score').textContent = num(total());
+  $('next').textContent = last ? 'See results' : 'Next round';
+  results.show([{ church, guess: r.guess }], { padding: phone.matches ? 40 : 80 });
+  $('next').focus({ preventScroll: true });
+}
+
+function nextRound() {
+  if (!current().done) return;
+  if (game.index === ROUNDS - 1) return showFinal();
+  game.index++;
+  saveGame();
+  startRound();
+}
+
+function showFinal() {
+  const score = total();
+  const rounds = game.rounds.map((r) => ({ church: byId.get(r.church), guess: r.guess, ms: r.ms }));
+  $('result').hidden = false;
+  $('result').dataset.view = 'final';
+  animateNumber($('f-points'), score);
+  animateBar($('f-bar'), score / MAX_TOTAL);
+  $('f-sub').textContent = `out of ${num(MAX_TOTAL)}, in ${fmtTime(rounds.reduce((s, r) => s + r.ms, 0))}`;
+  const padding = phone.matches ? 30 : 70;
+  $('f-rounds').replaceChildren(...rounds.map((r) => {
+    const { km, points } = scoreGuess(r.guess, r.church);
+    const b = el('button', { type: 'button', title: 'Show on the map' }, el('span', { textContent: r.church.name }), el('b', { textContent: num(points) }), el('small', { textContent: km === null ? 'no pin' : fmtDistance(km) }));
+    b.addEventListener('click', () => results.show([r], { padding }));
+    return el('li', {}, b);
+  }));
+  results.show(rounds, { padding, numbered: true });
+  $('player').value = local.get('name', '');
+  setSaved(false);
+}
+
+function setSaved(done, ...note) {
+  for (const n of $('save').querySelectorAll('input, button')) n.disabled = done;
+  $('save-note').classList.remove('error');
+  $('save-note').replaceChildren(...note);
+}
+function saveError(message) {
+  setSaved(false, message);
+  $('save-note').classList.add('error');
+}
+
+let method = 'none';
+async function upload(e) {
+  e.preventDefault();
+  const name = cleanName($('player').value);
+  const raw = {
+    id: game.id, name, mode: game.mode, limit: game.limit,
+    rounds: game.rounds.map((r) => ({ church: r.church, guess: r.guess && r.guess.map((x) => +x.toFixed(5)), ms: r.ms })),
+  };
+  let entry;
+  try { entry = buildEntry(raw, churches); } catch (err) { return saveError(err.message); }
+  local.set('name', name);
+
+  if (method === 'github') {
+    const url = issueUrl(raw, entry);
+    window.open(url, '_blank', 'noopener');
+    rememberUpload(entry);
+    return setSaved(true, 'Last step: create the issue in the GitHub tab (you need a GitHub account). ', el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Open it again' }));
+  }
+  if (method === 'server') {
+    setSaved(true, 'Saving…');
+    try { await postToServer(raw); } catch (err) { return saveError(err.message); }
+    return setSaved(true, 'Saved. ', el('a', { href: '#/leaderboard', textContent: 'See the leaderboard' }));
+  }
+  saveError('Uploading is not set up on this site. See the README.');
+}
+
+/* ---------- Controls ---------- */
+
+function openMap() { $('guess').classList.add('open'); $('game').classList.add('map-open'); }
+function closeMap() { $('guess').classList.remove('open'); $('game').classList.remove('map-open'); }
+let toastTimer;
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3000);
+}
+function fatal(text) {
+  $('fatal').textContent = text;
+  $('fatal').hidden = false;
+}
+
+function setMapSize(step) {
+  const size = Math.min(4, Math.max(1, Number($('guess').dataset.size) + step));
+  $('guess').dataset.size = size;
+  $('map-bigger').disabled = size === 4;
+  $('map-smaller').disabled = size === 1;
+  local.set('mapSize', size);
+}
+
+function bind() {
+  $('setup').addEventListener('submit', (e) => { e.preventDefault(); newGame(); });
+  $('resume').addEventListener('click', async () => {
+    game = savedGame();
+    if (!game) return;
+    // If the page was closed on a result, carry on with the next round.
+    if (current().done) { game.index = game.rounds.findIndex((r) => !r.done); saveGame(); }
+    openGame();
+  });
+  $('guess-btn').addEventListener('click', () => current().guess && finishRound());
+  $('next').addEventListener('click', nextRound);
+  $('again').addEventListener('click', newGame);
+  $('save').addEventListener('submit', upload);
+  $('quit').addEventListener('click', () => { location.hash = '#/'; });
+  $('open-map').addEventListener('click', openMap);
+  $('map-close').addEventListener('click', closeMap);
+  $('map-bigger').addEventListener('click', () => setMapSize(1));
+  $('map-smaller').addEventListener('click', () => setMapSize(-1));
+  $('photo-prev').addEventListener('click', () => showPhoto(photoIndex - 1));
+  $('photo-next').addEventListener('click', () => showPhoto(photoIndex + 1));
+  $('photo-retry').addEventListener('click', () => showPhoto(photoIndex));
+  $('z-in').addEventListener('click', () => viewer.zoom(1.5, undefined, undefined, true));
+  $('z-out').addEventListener('click', () => viewer.zoom(1 / 1.5, undefined, undefined, true));
+  $('z-reset').addEventListener('click', () => viewer.reset(true));
+  addEventListener('hashchange', route);
+  addEventListener('keydown', (e) => {
+    if (document.body.dataset.screen !== 'game' || !game || e.target.closest('input') || e.repeat) return;
+    const playing = $('result').hidden;
+    if (e.code === 'Space' || e.key === 'Enter') {
+      if (e.target.closest('button, a') && e.target.id !== 'next' && e.target.id !== 'guess-btn') return;
+      if (!playing && $('result').dataset.view === 'final') return;
+      e.preventDefault();
+      if (!playing) nextRound(); else if (current().guess) finishRound();
+    } else if (playing && !$('photo-nav').hidden && e.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+    else if (playing && !$('photo-nav').hidden && e.key === 'ArrowRight') showPhoto(photoIndex + 1);
+  });
+  $('guess').dataset.size = local.get('mapSize', 2);
+  setMapSize(0);
+}
+
+async function start() {
+  try {
+    const r = await fetch('data/churches.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(String(r.status));
+    churches = (await r.json()).churches;
+  } catch (e) {
+    console.error(e);
+    return fatal(location.protocol === 'file:' ? 'Start the game with "npm start" and open http://localhost:8080. It cannot run by opening the file directly.' : 'The church list could not be loaded. Check your connection and reload.');
+  }
+  byId = new Map(churches.map((c) => [c.id, c]));
+  bind();
+  drawSetup();
+  route();
+  method = await uploadMethod();
+}
+start();

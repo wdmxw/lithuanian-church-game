@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kur Bažnyčia? Guess the Lithuanian church</title>
+<meta name="description" content="See a church, drop a pin on the map of Lithuania. Five rounds, 25,000 points.">
+<meta name="theme-color" content="#10101c">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ns-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/maplibre/maplibre-gl.js" defer></script>
+<script src="js/app.js" type="module"></script>
+</head>
+<body data-screen="home">
+
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 9V4M4 9h5M4.6 9A8 8 0 1 1 4 14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bigger" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-smaller" viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#/" aria-label="Kur Bažnyčia? home"><img src="icon.svg" alt="" width="34" height="34"><span>Kur Bažnyčia?</span></a>
+  <nav>
+    <a href="#/leaderboard">Leaderboard</a>
+    <a href="#/credits">Credits</a>
+  </nav>
+</header>
+
+<main id="home" class="screen">
+  <div class="hero">
+    <h1>Where in Lithuania is this church?</h1>
+    <p>Look at the photos, drop your pin, score up to 25,000.</p>
+  </div>
+  <div class="home-grid">
+    <form id="setup" class="card">
+      <h2>Lithuanian churches</h2>
+      <p class="sub"><span id="church-count"></span> churches, 5 rounds</p>
+      <fieldset>
+        <legend>Mode</legend>
+        <div class="segments" id="modes"></div>
+        <p class="hint" id="mode-hint"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Round time</legend>
+        <div class="segments" id="limits"></div>
+      </fieldset>
+      <button class="btn green big" type="submit">Play</button>
+      <button class="btn purple" type="button" id="resume" hidden>Continue last game</button>
+    </form>
+    <section class="card">
+      <div class="card-head"><h2>Top scores</h2><a href="#/leaderboard">See all</a></div>
+      <div id="top-scores"></div>
+    </section>
+  </div>
+</main>
+
+<main id="leaderboard" class="screen">
+  <div class="page">
+    <h1>Leaderboard</h1>
+    <div class="segments" id="board-filter"></div>
+    <section class="card" id="board"></section>
+  </div>
+</main>
+
+<main id="credits" class="screen">
+  <div class="page">
+    <h1>Credits</h1>
+    <section class="card">
+      <p>Photos come from Wikimedia Commons and are used under the licences below. They were resized for the game.</p>
+      <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, drawn with <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a>. Church locations from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Font: Nunito Sans.</p>
+      <p>A fan-made game inspired by GeoGuessr. Not connected to GeoGuessr AB.</p>
+      <details><summary>Photo list (shows the answers)</summary><div id="credit-list"></div></details>
+    </section>
+  </div>
+</main>
+
+<main id="game" class="screen" aria-label="Game">
+  <div id="photo" class="photo">
+    <div class="photo-back"></div>
+    <img class="photo-img" alt="Church to find" draggable="false">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="photo-error" hidden><p>The photo didn't load.</p><button class="btn purple" type="button" id="photo-retry">Try again</button></div>
+  </div>
+
+  <button class="round-btn quit" id="quit" type="button" aria-label="Leave game"><svg><use href="#i-close"/></svg></button>
+  <div class="timer" id="timer" role="timer" hidden></div>
+  <dl class="status">
+    <div class="status-map"><dt>Map</dt><dd>Lithuania</dd></div>
+    <div><dt>Round</dt><dd id="st-round"></dd></div>
+    <div><dt>Score</dt><dd id="st-score"></dd></div>
+  </dl>
+
+  <div class="photo-nav" id="photo-nav">
+    <button class="round-btn" id="photo-prev" type="button" aria-label="Previous photo"><svg><use href="#i-left"/></svg></button>
+    <span id="photo-count"></span>
+    <button class="round-btn" id="photo-next" type="button" aria-label="Next photo"><svg><use href="#i-right"/></svg></button>
+  </div>
+  <div class="tools" id="tools">
+    <button class="round-btn" id="z-reset" type="button" aria-label="Reset view" title="Reset view"><svg><use href="#i-reset"/></svg></button>
+    <button class="round-btn" id="z-in" type="button" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
+    <button class="round-btn" id="z-out" type="button" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <button class="btn green big open-map" id="open-map" type="button">Open map</button>
+  <div class="guess" id="guess" data-size="2">
+    <div class="guess-tools">
+      <button type="button" id="map-bigger" aria-label="Bigger map"><svg><use href="#i-bigger"/></svg></button>
+      <button type="button" id="map-smaller" aria-label="Smaller map"><svg><use href="#i-smaller"/></svg></button>
+      <button type="button" id="map-close" aria-label="Close map"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="guess-map" id="guess-map"></div>
+    <button class="btn green" id="guess-btn" type="button" disabled>Place your pin on the map</button>
+  </div>
+
+  <section class="result" id="result" hidden aria-label="Result">
+    <div class="result-map" id="result-map"></div>
+
+    <div class="panel" id="round-panel">
+      <div class="p-church">
+        <img id="r-photo" alt="">
+        <div><h2 id="r-name"></h2><p id="r-facts"></p><p class="tiny" id="r-credit"></p></div>
+      </div>
+      <div class="p-score">
+        <p class="points" id="r-points"></p>
+        <div class="bar"><i id="r-bar"></i></div>
+        <p id="r-distance"></p>
+      </div>
+      <button class="btn green big" id="next" type="button"></button>
+    </div>
+
+    <div class="panel final" id="final-panel">
+      <div class="p-total">
+        <p class="points" id="f-points"></p>
+        <div class="bar"><i id="f-bar"></i></div>
+        <p id="f-sub"></p>
+      </div>
+      <ol class="f-rounds" id="f-rounds"></ol>
+      <div class="f-side">
+        <form id="save">
+          <label for="player">Save to the leaderboard</label>
+          <div class="save-row"><input id="player" maxlength="20" autocomplete="nickname" placeholder="Your name" required><button class="btn purple" type="submit">Upload</button></div>
+          <p class="hint" id="save-note" role="status"></p>
+        </form>
+        <div class="f-actions"><button class="btn green" id="again" type="button">Play again</button><a class="btn dark" href="#/">Home</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="fatal" id="fatal" hidden></div>
+<noscript><p class="fatal">This game needs JavaScript.</p></noscript>
+</body>
+</html>
