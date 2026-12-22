@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { MAX_POINTS, MAX_ENTRIES, HINT_KM, LEVELS, addEntry, buildEntry, chooseChurches, distanceKm, hintCircle, points, scoreGuess } from '../js/scoring.js';
+import { MAX_POINTS, MAX_ENTRIES, HINT_KM, LEVELS, addEntry, buildEntry, chooseChurches, distanceKm, hintCircle, isOnLevel, points, scoreGuess } from '../js/scoring.js';
 import { panoLink, panoSrc } from '../js/pano.js';
 import { githubRepo } from '../js/config.js';
 import { parseIssue } from '../scripts/process-scores.mjs';
@@ -98,7 +98,13 @@ test('bad results are refused', () => {
   const bad = (over, re) => assert.throws(() => buildEntry(result(over), churches), re);
   bad({ name: '' }, /Name/); bad({ name: 'x'.repeat(21) }, /Name/);
   for (const level of [undefined, 'constructor', ['easy']]) bad({ level }, /Unknown level/);
-  bad({ level: 'hard' }, /this level/); // easy churches on the hard leaderboard
+  // Each level takes its own churches and the easier ones, never harder ones.
+  const from = (own, level) => ({ level, rounds: onLevel(own).slice(0, 5).map((c) => ({ church: c.id, guess: null, ms: 1 })) });
+  const levels = Object.keys(LEVELS);
+  levels.forEach((own, i) => levels.forEach((level, j) => {
+    if (i <= j) assert.equal(buildEntry(result(from(own, level)), churches).level, level); else bad(from(own, level), /this level/);
+  }));
+  assert.deepEqual(levels.map((l) => churches.filter((c) => isOnLevel(c, l)).length), [onLevel('easy').length, churches.length - onLevel('hard').length, churches.length]);
   bad({ limit: 7 }, /limit/); bad({ id: '../x' }, /id/);
   bad({ rounds: result().rounds.slice(1) }, /5 rounds/);
   bad({ rounds: Array(5).fill(result().rounds[0]) }, /twice/);

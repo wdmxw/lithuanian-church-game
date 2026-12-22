@@ -13,12 +13,15 @@ export const PERFECT_KM = 0.1;
 
 // The hint, once per game: a circle on the map with the church somewhere inside.
 export const HINT_KM = 40;
-// Each church has one of these levels in data/churches.json, and each level has its own leaderboard.
+// Each church has one of these levels in data/churches.json. A level also has all the
+// churches of the easier ones. Each level has its own leaderboard.
 export const LEVELS = {
   easy: { name: 'Easy', about: 'Famous churches, big cities and resorts' },
-  medium: { name: 'Medium', about: 'Less famous churches in the cities, and mid-size towns' },
-  hard: { name: 'Hard', about: 'Small towns and villages' },
+  medium: { name: 'Medium', about: 'Everything in Easy, plus less famous city churches and mid-size towns' },
+  hard: { name: 'Hard', about: 'All churches, down to small towns and villages' },
 };
+const ORDER = Object.keys(LEVELS);
+export const isOnLevel = (church, level) => ORDER.indexOf(church.level) <= ORDER.indexOf(level);
 export const TIME_LIMITS = [0, 10, 30, 60, 120, 300]; // seconds, 0 = none
 
 export function distanceKm([lat1, lng1], [lat2, lng2]) {
@@ -97,7 +100,7 @@ export function buildEntry(raw, churches, date = new Date()) {
   const rounds = raw.rounds.map((r) => {
     const church = byId.get(r?.church);
     if (!church) fail('Unknown church in result.');
-    if (church.level !== raw.level) fail('A church does not belong to this level.');
+    if (!isOnLevel(church, raw.level)) fail('A church does not belong to this level.');
     if (seen.has(church.id)) fail('The same church appears twice.');
     seen.add(church.id);
     let guess = null;

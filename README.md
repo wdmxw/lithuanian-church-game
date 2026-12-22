@@ -47,8 +47,8 @@ Each level has its own leaderboard. The file keeps the best 500 results of each.
 | | |
 |---|---|
 | Easy | famous churches, big cities and resorts |
-| Medium | less famous churches in the cities, and mid-size towns |
-| Hard | small towns and villages |
+| Medium | everything in Easy, plus less famous churches in the cities, and mid-size towns |
+| Hard | all churches, down to small towns and villages |
 | Points | `5000 × e^(-10 × distance / 466 km)`, where 466 km is the diagonal of Lithuania |
 | Full points | within 100 m |
 | View | turn 360° and zoom; some places also have arrows to walk along |
@@ -93,7 +93,7 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
 }
 ```
 
-`level` is `easy`, `medium` or `hard`. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
+`level` is `easy`, `medium` or `hard`: the easiest level the church appears on. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
 
 ## Files
 

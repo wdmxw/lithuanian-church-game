@@ -1,4 +1,4 @@
-import { LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, hintCircle, scoreGuess } from './scoring.js';
+import { LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, hintCircle, isOnLevel, scoreGuess } from './scoring.js';
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
@@ -56,7 +56,7 @@ function segments(box, name, options, value, onChange) {
 
 function drawSetup() {
   const about = () => {
-    $('church-count').textContent = churches.filter((c) => c.level === settings.level).length;
+    $('church-count').textContent = churches.filter((c) => isOnLevel(c, settings.level)).length;
     $('level-about').textContent = LEVELS[settings.level].about;
   };
   about();
@@ -135,14 +135,13 @@ const saveGame = () => local.set('game', game);
 const current = () => game.rounds[game.index];
 
 function pickChurches() {
-  const pool = churches.filter((c) => c.level === settings.level);
-  const all = local.get('recent', []);
-  const recent = all.filter((id) => byId.get(id)?.level === settings.level);
-  const picked = chooseChurches(pool, recent);
-  // Remember about two thirds of the churches on each level, oldest first.
+  const pool = churches.filter((c) => isOnLevel(c, settings.level));
+  // Avoid up to about two thirds of the level's churches. The list is oldest first.
+  const most = (list, all) => list.slice(-Math.floor(all.length * 0.65));
+  const recent = local.get('recent', []);
+  const picked = chooseChurches(pool, most(recent.filter((id) => pool.some((c) => c.id === id)), pool));
   const ids = picked.map((c) => c.id);
-  local.set('recent', [...all.filter((id) => !recent.includes(id)),
-    ...[...recent.filter((id) => !ids.includes(id)), ...ids].slice(-Math.floor(pool.length * 0.65))]);
+  local.set('recent', most([...recent.filter((id) => !ids.includes(id)), ...ids], churches));
   return picked;
 }
 
