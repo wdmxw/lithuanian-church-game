@@ -22,7 +22,7 @@ Opening `index.html` by double-clicking does not work, because browsers block lo
 
 1. Create a **public** repository on GitHub and push this folder to it.
 2. **Settings > Pages**: choose *Deploy from a branch*, `main`, `/ (root)`.
-3. **Settings > General > Features**: check that *Issues* is on. In a fork, also turn on the **Actions** tab.
+3. In a fork, turn on the **Actions** tab. For uploads, also set up the script [below](#how-the-online-leaderboard-works).
 4. After a minute or two the game is at `https://YOUR-NAME.github.io/YOUR-REPO/`.
 
 On a custom domain, also put `your-name/your-repo` in `js/config.js`.
@@ -31,14 +31,23 @@ If the *Leaderboard* action fails with a permission error, go to **Settings > Ac
 
 ## How the online leaderboard works
 
-There is no database. A web page cannot write to a repository by itself, and a password hidden in the page could be stolen, so uploads go through GitHub:
+The player enters a name and presses **Upload**. That is all: no account and no other page.
 
-1. The player enters a name and presses **Upload**. GitHub opens with a filled-in issue.
-2. They press **Create** (a free GitHub account is needed).
-3. An action checks the result, works out the points again from the guesses, adds it to `data/leaderboard.json`, commits, and closes the issue.
-4. Other players see it when they next open the leaderboard, usually within about 5 minutes.
+There is no database. A web page cannot write to a repository by itself, and a password hidden in the page could be stolen, so this happens behind the button:
 
-Changing the total does nothing, because points are always recalculated. Someone who looks up the answers in the code can still submit a perfect game. To remove a score, delete it from `data/leaderboard.json` and commit. Names and results are public.
+1. The game sends the result to a small Google Apps Script (`scripts/upload-inbox.gs`), which keeps it for three days.
+2. Everyone who opens the leaderboard sees it straight away, because the game reads the newest results from there too.
+3. About once an hour a GitHub action checks the new results, works out the points again from the guesses, adds them to `data/leaderboard.json` and commits. That file is the permanent leaderboard.
+
+To set up the script for your own copy of the game:
+
+1. Open <https://script.google.com>, make a new project and paste in `scripts/upload-inbox.gs`.
+2. **Deploy > New deployment > Web app**. Execute as: *Me*. Who has access: *Anyone*.
+3. Copy the address that ends in `/exec` into `uploadUrl` in `js/config.js` and commit.
+
+After changing the script, use **Deploy > Manage deployments > Edit > New version**, so that the address stays the same.
+
+Changing the total does nothing, because points are always recalculated. Someone who looks up the answers in the code can still submit a perfect game. To remove a score, wait until it is in `data/leaderboard.json`, delete it there and commit. Names and results are public.
 
 Each level has its own leaderboard. The file keeps the best 500 results of each.
 
@@ -101,7 +110,7 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
 - `data/churches.json`, `photos/`: the churches
 - `data/leaderboard.json`: the results
 - `server.mjs`: local server
-- `.github/workflows/leaderboard.yml`, `scripts/process-scores.mjs`: online uploads
+- `.github/workflows/leaderboard.yml`, `scripts/process-scores.mjs`, `scripts/upload-inbox.gs`: online uploads
 - `test/`: run with `npm test`
 
 ## Credits

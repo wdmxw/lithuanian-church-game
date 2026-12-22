@@ -1,6 +1,6 @@
 // Leaderboard reading and uploading, plus things kept in this browser.
-import { githubRepo } from './config.js';
-import { rank } from './scoring.js';
+import { CONFIG, githubRepo } from './config.js';
+import { newResults, rank } from './scoring.js';
 
 const KEY = 'kur-baznycia:';
 export const local = {
@@ -11,37 +11,51 @@ export const local = {
 
 const repo = githubRepo();
 let backend;
-/** How results are uploaded here: 'github', 'server' (npm start) or 'none'. */
+/** Where results are uploaded: 'online', 'server' (npm start) or 'none'. */
 export function uploadMethod() {
-  return (backend ??= repo ? Promise.resolve('github')
+  return (backend ??= repo ? Promise.resolve(CONFIG.uploadUrl ? 'online' : 'none')
     : fetch('api/status', { cache: 'no-store' }).then((r) => r.json()).then((j) => (j.app === 'kur-baznycia' ? 'server' : 'none')).catch(() => 'none'));
 }
 
+/** The shared file, plus this player's uploads that have not reached it yet. */
 export async function loadLeaderboard() {
   const read = async (url) => {
     const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error(`Leaderboard: ${r.status}`);
-    return (await r.json()).entries;
+    return r.json();
   };
-  let entries;
+  let board;
   // Read straight from the repository: newer than the published site.
-  if (repo) entries = await read(`https://raw.githubusercontent.com/${repo}/HEAD/data/leaderboard.json`).catch(() => null);
-  entries ??= await read('data/leaderboard.json');
+  if (repo) board = await read(`https://raw.githubusercontent.com/${repo}/HEAD/data/leaderboard.json`).catch(() => null);
+  board ??= await read('data/leaderboard.json');
 
-  // This player's uploads that have not reached the shared file yet.
-  const known = new Set(entries.map((e) => e.id));
+  const known = new Set(board.entries.map((e) => e.id));
   const waiting = local.get('uploads', []).filter((e) => !known.has(e.id) && Date.now() - Date.parse(e.date) < 86_400_000);
   local.set('uploads', waiting);
-  return [...entries, ...waiting.map((e) => ({ ...e, waiting: true }))].sort(rank);
+  return { ...board, entries: [...board.entries, ...waiting].sort(rank) };
+}
+
+/** Adds everyone's newest uploads, which the shared file gets about once an hour. */
+export async function addNewest(board, churches) {
+  if (!repo || !CONFIG.uploadUrl) return board;
+  const r = await fetch(CONFIG.uploadUrl, { signal: AbortSignal.timeout(20_000) });
+  const known = new Set(board.entries.map((e) => e.id));
+  const fresh = newResults((await r.json()).results, board, churches).filter((e) => !known.has(e.id));
+  return { ...board, entries: [...board.entries, ...fresh].sort(rank) };
 }
 
 export function rememberUpload(entry) {
   local.set('uploads', [...local.get('uploads', []).filter((e) => e.id !== entry.id), entry].slice(-20));
 }
 
-export function issueUrl(raw, entry) {
-  const body = `Press the green button below to add this result to the leaderboard. Please don't edit the text.\n\n\`\`\`json\n${JSON.stringify(raw)}\n\`\`\`\n`;
-  return `https://github.com/${repo}/issues/new?${new URLSearchParams({ title: `[score] ${entry.name}: ${entry.score} (${entry.level})`, body })}`;
+export async function sendOnline(raw) {
+  let j;
+  try {
+    // Sent as plain text: Google's scripts do not answer the check browsers make before sending JSON.
+    const r = await fetch(CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify(raw), signal: AbortSignal.timeout(30_000) });
+    j = await r.json();
+  } catch { throw new Error('The upload did not go through. Check your connection and press Upload again.'); }
+  if (!j.ok) throw new Error(j.error || 'The result could not be saved. Press Upload again.');
 }
 
 export async function postToServer(raw) {

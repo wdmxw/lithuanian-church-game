@@ -1,6 +1,8 @@
 name: Leaderboard
 
 on:
+  schedule:
+    - cron: '17 * * * *'
   issues:
     types: [opened]
   workflow_dispatch:
@@ -8,6 +10,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: leaderboard
@@ -15,7 +18,7 @@ concurrency:
 
 jobs:
   update:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, '[score]')
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[score]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -30,3 +33,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/process-scores.mjs
+      # GitHub switches off timed runs after 60 days without commits. This keeps them on.
+      - name: Stay switched on
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/leaderboard.yml/enable"

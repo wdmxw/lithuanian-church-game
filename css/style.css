@@ -89,7 +89,6 @@ th { text-align: left; font-size: .85rem; color: var(--soft); font-weight: 700; 
 td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap; }
 .compact tr:first-child td { border-top: 0; }
 .name { width: 100%; max-width: 0; min-width: 130px; overflow: hidden; text-overflow: ellipsis; font-weight: 800; }
-.name small { display: block; font-weight: 400; color: var(--soft); }
 .place { color: var(--soft); font-weight: 800; }
 .place-1 .place { color: var(--yellow); }
 .score { font-weight: 900; font-style: italic; text-align: right; }

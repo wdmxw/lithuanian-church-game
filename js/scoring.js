@@ -141,6 +141,14 @@ export function rank(a, b) {
   return b.score - a.score || a.timeMs - b.timeMs || a.date.localeCompare(b.date);
 }
 
+/** Checks results from the upload inbox and returns entries for the ones the board has not handled yet. */
+export function newResults(results, board, churches) {
+  return (Array.isArray(results) ? results : []).flatMap((r) => {
+    if (!Number.isSafeInteger(r?.time) || r.time <= (board.lastUpload ?? 0)) return [];
+    try { return [buildEntry(r.raw, churches, new Date(r.time))]; } catch { return []; }
+  });
+}
+
 export const MAX_ENTRIES = 500; // on each level
 
 /** Adds an entry to the leaderboard. Returns false if it is already there. */

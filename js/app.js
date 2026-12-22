@@ -2,7 +2,7 @@ import { LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseC
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
-import { issueUrl, loadLeaderboard, local, postToServer, rememberUpload, uploadMethod } from './store.js';
+import { addNewest, loadLeaderboard, local, postToServer, rememberUpload, sendOnline, uploadMethod } from './store.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -77,7 +77,6 @@ function boardTable(entries, compact) {
   if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', 'Player', 'Score', 'Round time', 'Time taken', 'Date'].map((t) => el('th', { textContent: t })))));
   table.append(el('tbody', {}, ...entries.map((e, i) => {
     const name = el('td', { className: 'name', textContent: e.name });
-    if (e.waiting) name.append(el('small', { textContent: 'waiting to be added', title: 'Only you can see this until the upload is processed.' }));
     const row = el('tr', { className: `place-${i + 1}` }, el('td', { className: 'place', textContent: i + 1 }), name, el('td', { className: 'score', textContent: num(e.score) }));
     if (!compact) row.append(
       el('td', { textContent: fmtLimit(e.limit) }),
@@ -92,9 +91,15 @@ const boardError = () => el('p', { className: 'empty', textContent: 'The leaderb
 let entries = null;
 let boardLevel = settings.level;
 const onLevel = (level, count) => entries.filter((e) => e.level === level).slice(0, count);
-async function readBoard() {
-  try { entries = await loadLeaderboard(); } catch { entries = null; return false; }
-  return true;
+/** Draws the shared file first, then again with the newest uploads, which take a little longer. */
+async function readBoard(draw, fail) {
+  let board;
+  try { board = await loadLeaderboard(); } catch { entries = null; return fail(); }
+  entries ??= board.entries;
+  draw();
+  board = await addNewest(board, churches).catch(() => board);
+  entries = board.entries;
+  draw();
 }
 function drawTopScores() {
   $('top-level').textContent = LEVELS[settings.level].name;
@@ -102,13 +107,13 @@ function drawTopScores() {
 }
 async function loadTopScores() {
   drawTopScores();
-  if (await readBoard()) drawTopScores(); else $('top-scores').replaceChildren(boardError());
+  await readBoard(drawTopScores, () => $('top-scores').replaceChildren(boardError()));
 }
 async function drawBoard() {
   const draw = () => { if (entries) $('board').replaceChildren(boardTable(onLevel(boardLevel, 100))); };
   segments($('board-levels'), 'board-level', LEVEL_NAMES, boardLevel, (v) => { boardLevel = v; draw(); });
   draw();
-  if (await readBoard()) draw(); else $('board').replaceChildren(boardError());
+  await readBoard(draw, () => $('board').replaceChildren(boardError()));
 }
 
 function creditNodes(p) {
@@ -413,16 +418,14 @@ async function upload(e) {
   try { entry = buildEntry(raw, churches); } catch (err) { return saveError(err.message); }
   local.set('name', name);
 
-  if (method === 'github') {
-    const url = issueUrl(raw, entry);
-    window.open(url, '_blank', 'noopener');
-    rememberUpload(entry);
-    return setSaved(true, 'Last step: create the issue in the GitHub tab (you need a GitHub account). ', el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Open it again' }));
-  }
-  if (method === 'server') {
-    setSaved(true, 'Saving…');
-    try { await postToServer(raw); } catch (err) { return saveError(err.message); }
-    return setSaved(true, 'Saved. ', el('a', { href: '#/leaderboard', textContent: 'See the leaderboard' }));
+  if (method !== 'none') {
+    setSaved(true, 'Uploading…');
+    try {
+      if (method === 'server') await postToServer(raw);
+      else { await sendOnline(raw); rememberUpload(entry); }
+    } catch (err) { return saveError(err.message); }
+    entries = null;
+    return setSaved(true, 'Uploaded. ', el('a', { href: '#/leaderboard', textContent: 'See the leaderboard' }));
   }
   saveError('Uploading is not set up on this site. See the README.');
 }

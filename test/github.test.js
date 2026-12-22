@@ -8,22 +8,47 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { buildEntry } from '../js/scoring.js';
+import vm from 'node:vm';
+import { CONFIG } from '../js/config.js';
+
+/** Runs the Google script here, with stand-ins for Google's services. */
+function inbox() {
+  const props = new Map();
+  const store = { getProperties: () => Object.fromEntries(props), getProperty: (k) => props.get(k) ?? null, setProperties: (o) => Object.entries(o).forEach(([k, v]) => props.set(k, v)), deleteProperty: (k) => props.delete(k) };
+  const context = vm.createContext({
+    PropertiesService: { getScriptProperties: () => store },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text) => ({ setMimeType: () => text }) },
+  });
+  vm.runInContext(fs.readFileSync(path.join(root, 'scripts/upload-inbox.gs'), 'utf8'), context);
+  return { props, post: (contents) => JSON.parse(context.doPost({ postData: { contents } })), get: () => JSON.parse(context.doGet()) };
+}
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { churches } = JSON.parse(fs.readFileSync(path.join(root, 'data/churches.json')));
 
 test('uploads travel from the game to the leaderboard file', async (t) => {
-  // The page a player's browser would open.
+  // The game, as a player's browser runs it, and the inbox it sends to.
   globalThis.location = { hostname: 'ona.github.io', pathname: '/churches/' };
-  const { issueUrl } = await import('../js/store.js');
+  const { addNewest, sendOnline, uploadMethod } = await import('../js/store.js');
+  const box = inbox();
+  const google = http.createServer(async (req, res) => {
+    let body = ''; for await (const c of req) body += c;
+    if (req.method === 'POST') assert.match(req.headers['content-type'], /^text\/plain/); // no CORS preflight
+    res.end(JSON.stringify(req.method === 'POST' ? box.post(body) : box.get()));
+  });
+  await new Promise((r) => google.listen(0, '127.0.0.1', r));
+  CONFIG.uploadUrl = `http://127.0.0.1:${google.address().port}/exec`;
+  assert.equal(await uploadMethod(), 'online');
   const make = (id, name, level) => ({ id, name, level, limit: 30, rounds: churches.filter((c) => c.level === level).slice(0, 5).map((c, i) => ({ church: c.id, guess: i ? [c.lat, c.lng] : null, ms: 9000 })) });
-  const open = (raw) => {
-    const url = new URL(issueUrl(raw, buildEntry(raw, churches)));
-    assert.equal(url.origin + url.pathname, 'https://github.com/ona/churches/issues/new');
-    assert.ok(url.href.length < 4000, `link too long: ${url.href.length}`);
-    return { title: url.searchParams.get('title'), body: url.searchParams.get('body') };
-  };
+  const open = (raw) => ({ title: `[score] ${raw.name}`, body: `Hello\n\n\`\`\`json\n${JSON.stringify(raw)}\n\`\`\`\n` });
+  await sendOnline(make('bbbbbbbbbbbb1', 'Šarūnė', 'medium'));
+  await sendOnline(make('bbbbbbbbbbbb1', 'Šarūnė', 'medium')); // pressed again after a lost answer
+  box.post(JSON.stringify({ ...make('bbbbbbbbbbbb2', 'Cheat', 'hard'), level: 'easy' }));
+  await assert.rejects(sendOnline({ id: 'x' }), /not readable/);
+  // Other players see it before the action has run.
+  const live = await addNewest({ entries: [] }, churches);
+  assert.deepEqual(live.entries.map((e) => [e.name, e.score]), [['Šarūnė', 20000]]);
   const issue = (number, fields) => ({ number, state: 'open', created_at: '2026-12-22T10:00:00Z', ...fields });
   const issues = [
     issue(1, open(make('aaaaaaaaaaaa1', 'Žąsis `$(rm -rf)`', 'easy'))),
@@ -43,11 +68,11 @@ test('uploads travel from the game to the leaderboard file', async (t) => {
   await new Promise((r) => api.listen(0, '127.0.0.1', r));
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'church-git-'));
-  t.after(() => { api.close(); fs.rmSync(tmp, { recursive: true, force: true }); });
+  t.after(() => { api.close(); google.close(); google.closeAllConnections(); fs.rmSync(tmp, { recursive: true, force: true }); });
   const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   const seed = path.join(tmp, 'seed'), work = path.join(tmp, 'work'), remote = path.join(tmp, 'remote.git');
   for (const d of ['js', 'scripts', 'data']) fs.mkdirSync(path.join(seed, d), { recursive: true });
-  for (const f of ['package.json', 'js/scoring.js', 'scripts/process-scores.mjs', 'data/churches.json']) fs.copyFileSync(path.join(root, f), path.join(seed, f));
+  for (const f of ['package.json', 'js/scoring.js', 'js/config.js', 'scripts/process-scores.mjs', 'data/churches.json']) fs.copyFileSync(path.join(root, f), path.join(seed, f));
   fs.writeFileSync(path.join(seed, 'data/leaderboard.json'), '{"entries":[]}\n');
   const id = ['-c', 'user.name=t', '-c', 'user.email=t@example.com'];
   git(seed, 'init', '-b', 'main'); git(seed, 'add', '.'); git(seed, ...id, 'commit', '-m', 'seed');
@@ -57,15 +82,36 @@ test('uploads travel from the game to the leaderboard file', async (t) => {
   git(seed, 'remote', 'add', 'origin', remote);
   fs.writeFileSync(path.join(seed, 'new.txt'), 'x'); git(seed, 'add', '.'); git(seed, ...id, 'commit', '-m', 'other'); git(seed, 'push', 'origin', 'main');
 
-  const env = { ...process.env, GITHUB_REPOSITORY: 'ona/churches', GITHUB_TOKEN: 'fake', ISSUE_NUMBER: '1', GITHUB_API_URL: `http://127.0.0.1:${api.address().port}` };
+  const env = { ...process.env, GITHUB_REPOSITORY: 'ona/churches', GITHUB_TOKEN: 'fake', ISSUE_NUMBER: '1', GITHUB_API_URL: `http://127.0.0.1:${api.address().port}`, UPLOAD_URL: CONFIG.uploadUrl };
   const run = () => promisify(execFile)(process.execPath, ['scripts/process-scores.mjs'], { cwd: work, env });
   await run();
 
   const board = JSON.parse(git(remote, 'show', 'main:data/leaderboard.json'));
-  assert.deepEqual(board.entries.map((e) => [e.name, e.score, e.level]).sort(), [['Jonas', 20000, 'hard'], ['Žąsis `$(rm -rf)`', 20000, 'easy']].sort());
+  assert.deepEqual(board.entries.map((e) => [e.name, e.score, e.level]).sort(), [['Jonas', 20000, 'hard'], ['Šarūnė', 20000, 'medium'], ['Žąsis `$(rm -rf)`', 20000, 'easy']].sort());
   assert.equal(git(remote, 'show', 'main:new.txt'), 'x');
   assert.deepEqual(issues.map((i) => [i.state, i.state_reason]), [['closed', 'completed'], ['closed', 'completed'], ['closed', 'not_planned'], ['open', undefined]]);
   assert.match(comments[1], /20,000 points.*number 1 on Easy/); assert.match(comments[2], /number 1 on Hard/); assert.match(comments[3], /not added/); assert.equal(comments[4], undefined);
   const before = git(remote, 'rev-parse', 'main'); await run();
   assert.equal(git(remote, 'rev-parse', 'main'), before);
+  assert.equal((await addNewest(board, churches)).entries.length, 3); // shown once, not twice
+  // A score the owner deletes from the file stays deleted, and later uploads still arrive.
+  await sendOnline(make('bbbbbbbbbbbb3', 'Vėliau', 'hard'));
+  const cleaned = { ...board, entries: [] };
+  assert.deepEqual((await addNewest(cleaned, churches)).entries.map((e) => e.name), ['Vėliau']);
+  // If the inbox is down, the action carries on.
+  await promisify(execFile)(process.execPath, ['scripts/process-scores.mjs'], { cwd: work, env: { ...env, UPLOAD_URL: 'http://127.0.0.1:9/' } });
+});
+
+test('the upload inbox stays small and keeps the newest results', () => {
+  const box = inbox();
+  const raw = (i) => JSON.stringify({ id: `player${String(i).padStart(8, '0')}`, name: 'A', rounds: [] });
+  for (let i = 0; i < 230; i++) assert.deepEqual(box.post(raw(i)), { ok: true });
+  const { results } = box.get();
+  assert.equal(results.length, 200);
+  assert.equal(results.at(-1).raw.id, 'player00000229');
+  assert.ok(results.every((r, i) => !i || r.time > results[i - 1].time));
+  for (const bad of ['', 'x', 'null', '[]', '{"id":"../../etc","rounds":[]}', JSON.stringify({ id: 'a'.repeat(12), rounds: ['x'.repeat(2000)] })]) assert.ok(box.post(bad).error, bad);
+  // Old ones go when a new one comes.
+  box.props.set('r1', raw(999)); box.post(raw(500));
+  assert.ok(!box.props.has('r1'));
 });
