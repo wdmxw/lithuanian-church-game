@@ -25,7 +25,9 @@ function loadStyle() {
 // Hides points of interest (churches are labelled there!) and brings the
 // colours close to the road map used in GeoGuessr.
 function recolour(style) {
-  style.layers = style.layers.filter((l) => l['source-layer'] !== 'poi');
+  // Also drops layers nobody needs for guessing, so the map draws faster.
+  const skip = ['poi', 'aeroway', 'housenumber', 'aerodrome_label'];
+  style.layers = style.layers.filter((l) => !skip.includes(l['source-layer']) && l.id !== 'building-top');
   const fills = {
     water: '#9cc0f9', 'landcover-wood': '#c5e4cd', 'landcover-grass': '#d9efdd', 'landcover-grass-park': '#d3efd9', park: '#d3efd9',
     'landuse-residential': '#edeff1', 'landuse-suburb': '#edeff1',
@@ -65,8 +67,15 @@ export async function createMap(container, { interactive = true } = {}) {
     maxBounds: [[8, 49], [40, 61]],
     dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false,
     attributionControl: { compact: true },
+    // Quick to react: no label fade-in, sharp enough without drawing 3x pixels,
+    // and a click still counts if the hand moves a little.
+    fadeDuration: 0, pixelRatio: Math.min(devicePixelRatio, 2), clickTolerance: 6, maxTileCacheZoomLevels: 8,
     interactive,
   });
+  // One wheel notch is most of a zoom level, as in Google Maps (MapLibre's own setting is about a fifth of that).
+  map.scrollZoom.setWheelZoomRate(1 / 60);
+  map.scrollZoom.setZoomRate(1 / 30);
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
   map.touchZoomRotate.disableRotation();
   map.keyboard.disable();
   map.ready = new Promise((resolve) => map.once('load', resolve));

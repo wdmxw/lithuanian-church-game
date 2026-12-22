@@ -40,6 +40,9 @@ export class PhotoViewer {
     return true;
   }
 
+  /** Forgets a photo that is still loading. */
+  cancel() { this.token = null; }
+
   #scales() {
     const { clientWidth: w, clientHeight: h } = this.root;
     const [iw, ih] = this.size;

@@ -12,9 +12,8 @@ export const MAP_SIZE_KM = 466;
 export const PERFECT_KM = 0.1;
 
 export const MODES = {
-  moving: { name: 'Moving', hint: 'All photos, look around and zoom' },
-  nomove: { name: 'No move', hint: 'One photo, look around and zoom' },
-  nmpz: { name: 'NMPZ', hint: 'One photo, no moving, panning or zooming' },
+  moving: { name: 'Look around', hint: 'Turn 360° and zoom. Some places have arrows to walk along' },
+  nmpz: { name: 'NMPZ', hint: 'One fixed view: no moving, panning or zooming' },
 };
 export const TIME_LIMITS = [0, 10, 30, 60, 120, 300]; // seconds, 0 = none
 

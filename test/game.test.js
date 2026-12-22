@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { MAX_POINTS, MAX_ENTRIES, addEntry, buildEntry, chooseChurches, distanceKm, points, scoreGuess } from '../js/scoring.js';
+import { panoLink, panoSrc } from '../js/pano.js';
 import { githubRepo } from '../js/config.js';
 import { parseIssue } from '../scripts/process-scores.mjs';
 import { createServer } from '../server.mjs';
@@ -28,11 +29,16 @@ test('distance and points', () => {
 test('church data is complete', () => {
   const ids = new Set();
   const files = new Set();
+  const panoIds = new Set();
   for (const c of churches) {
     assert.ok(c.id && !ids.has(c.id), c.name); ids.add(c.id);
     assert.ok(c.lat > 53.88 && c.lat < 56.46 && c.lng > 20.9 && c.lng < 26.9, `${c.name} is outside Lithuania`);
     assert.ok(c.name && c.town && /^https:\/\//.test(c.wiki), c.name);
     assert.ok(c.photos.length >= 1, c.name);
+    const { id, lat, lng, h, t } = c.pano ?? {};
+    assert.ok(typeof id === 'string' && /^[\w.-]{20,}$/.test(id) && !panoIds.has(id), `${c.name}: 360° id`); panoIds.add(id);
+    assert.ok(distanceKm([lat, lng], [c.lat, c.lng]) < 0.15, `${c.name}: the 360° view is too far away`);
+    assert.ok(h >= 0 && h <= 360 && t >= -90 && t <= 90, `${c.name}: 360° direction`);
     for (const p of c.photos) {
       assert.ok(!files.has(p.file)); files.add(p.file);
       assert.ok(fs.statSync(new URL(`../photos/${p.file}`, import.meta.url)).size > 20_000, p.file);
@@ -41,6 +47,12 @@ test('church data is complete', () => {
   }
   assert.ok(churches.length >= 60);
   assert.deepEqual(fs.readdirSync(new URL('../photos/', import.meta.url)).filter((f) => !files.has(f)), []);
+});
+
+test('360° addresses', () => {
+  const pano = { id: 'AbC-123_x.', lat: 54.5, lng: 24.25, h: 90, t: 7 };
+  assert.equal(panoSrc(pano), 'https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sAbC-123_x.!2m2!1d54.5!2d24.25!3f90!4f7!5f0.4');
+  assert.match(panoLink(pano), /^https:\/\/www\.google\.com\/maps\/.*pano=AbC-123_x\.$/);
 });
 
 test('games have five churches, spread out and not repeated', () => {

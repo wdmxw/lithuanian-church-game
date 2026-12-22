@@ -97,16 +97,22 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 
 /* Game */
 #game { position: fixed; inset: 0; overflow: hidden; background: #000; user-select: none; -webkit-user-select: none; }
-.photo { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.photo { position: absolute; inset: 0; isolation: isolate; overflow: hidden; touch-action: none; cursor: grab; }
 .photo.grabbing { cursor: grabbing; }
 .photo.locked { cursor: default; }
 .photo-back { position: absolute; inset: -40px; background: center / cover; filter: blur(28px) brightness(.45); }
 .photo-img { position: absolute; left: 50%; top: 50%; max-width: none; transform-origin: center; will-change: transform; pointer-events: none; transition: opacity .2s; }
 .photo.loading .photo-img { opacity: .25; }
-.spinner { display: none; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border: 5px solid rgb(255 255 255 / .25); border-top-color: #fff; border-radius: 50%; animation: spin .9s linear infinite; }
+.photo.has-pano .photo-img, .photo.has-pano .photo-back { display: none; }
+.pano { position: absolute; inset: 0; overflow: hidden; }
+.pano iframe { position: absolute; left: 0; top: calc(-1 * var(--card)); width: 100%; height: calc(100% + var(--card)); border: 0; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.pano iframe.on { opacity: 1; pointer-events: auto; z-index: 1; }
+.photo.loading .pano iframe, .photo.locked .pano iframe { pointer-events: none; }
+.photo.loading .pano iframe { opacity: 0; }
+.spinner { display: none; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; z-index: 2; border: 5px solid rgb(255 255 255 / .25); border-top-color: #fff; border-radius: 50%; animation: spin .9s linear infinite; }
 .photo.loading .spinner { display: block; }
 @keyframes spin { to { transform: rotate(1turn); } }
-.photo-error { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: rgb(16 16 28 / .85); }
+.photo-error { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 14px; background: rgb(16 16 28 / .85); }
 
 .status { position: absolute; top: calc(16px + var(--safe-t)); right: 16px; display: flex; padding: 7px 14px; background: linear-gradient(180deg, #6a49bd, var(--purple)); border-radius: 6px; transform: skewX(-12deg); box-shadow: 0 4px 16px rgb(0 0 0 / .4), inset 0 1px 0 rgb(255 255 255 / .2); z-index: 5; }
 .status > div { transform: skewX(12deg); padding: 0 14px; }
@@ -119,6 +125,7 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 .round-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(16 16 28 / .72); }
 .round-btn:hover { background: rgb(16 16 28 / .95); }
 .round-btn svg, .guess-tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.swap { font-size: .72rem; font-weight: 800; }
 .quit { position: absolute; left: 16px; top: calc(16px + var(--safe-t)); z-index: 5; }
 .tools { position: absolute; left: 16px; bottom: calc(24px + var(--safe-b)); display: grid; gap: 8px; }
 .photo-nav { position: absolute; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 40px; background: rgb(16 16 28 / .72); font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -127,11 +134,13 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 .toast { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); padding: 10px 20px; border-radius: 40px; background: rgb(16 16 28 / .85); font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .toast.on { opacity: 1; }
 
-.guess { position: absolute; right: 16px; bottom: calc(24px + var(--safe-b)); display: flex; flex-direction: column; gap: 10px; width: 280px; z-index: 6; --w: 560px; --h: 400px; }
-.guess[data-size="1"] { --w: 420px; --h: 300px; }
-.guess[data-size="3"] { --w: 760px; --h: 540px; }
-.guess[data-size="4"] { --w: 1100px; --h: 760px; }
-.guess-map { height: 190px; border-radius: 6px; overflow: hidden; background: #f5f6f5; }
+/* The space on the right belongs to Google's compass and zoom buttons. */
+.guess { position: absolute; right: 84px; bottom: calc(24px + var(--safe-b)); display: flex; flex-direction: column; gap: 10px; width: clamp(280px, 19vw, 420px); z-index: 6; --w: clamp(560px, 38vw, 950px); }
+.in-photos .guess { right: 16px; }
+.guess[data-size="1"] { --w: clamp(420px, 27vw, 650px); }
+.guess[data-size="3"] { --w: clamp(760px, 52vw, 1300px); }
+.guess[data-size="4"] { --w: clamp(1100px, 72vw, 1800px); }
+.guess-map { height: clamp(190px, 13vw, 285px); border-radius: 6px; overflow: hidden; background: #f5f6f5; }
 .guess .btn { width: 100%; }
 .guess-tools { display: none; gap: 6px; }
 .guess-tools button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #222; }
@@ -139,10 +148,11 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 .guess-tools svg { width: 18px; height: 18px; }
 #map-close, .open-map { display: none; }
 @media (min-width: 761px) and (min-height: 481px) {
-  .guess-map { opacity: .75; }
-  .guess:hover, .guess:focus-within { width: min(var(--w), 100vw - 100px); }
-  .guess:hover .guess-map, .guess:focus-within .guess-map { height: min(var(--h), 100dvh - 220px); opacity: 1; }
-  .guess:hover .guess-tools, .guess:focus-within .guess-tools { display: flex; }
+  .guess-map { opacity: .8; }
+  .guess:is(.big, :has(:focus-visible)) { width: min(var(--w), 100vw - 170px); }
+  .guess:is(.big, :has(:focus-visible)) .guess-map { height: min(var(--w) * .72, 100dvh - 200px); opacity: 1; }
+  .guess:is(.big, :has(:focus-visible)) .guess-tools { display: flex; }
+  .guess:not(.big) .maplibregl-ctrl-top-left { display: none; }
 }
 .maplibregl-map { font: inherit; }
 .maplibregl-canvas-container.maplibregl-interactive { cursor: crosshair; }
@@ -199,10 +209,11 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
   .status-map { display: none; }
   .quit { left: 12px; top: calc(12px + var(--safe-t)); }
   .timer { top: calc(13px + var(--safe-t)); font-size: 1.1rem; min-width: 80px; padding: 5px 12px; }
-  .tools { left: 12px; bottom: calc(92px + var(--safe-b)); }
-  .photo-nav { left: auto; right: 12px; transform: none; bottom: calc(92px + var(--safe-b)); }
-  .open-map { display: flex; position: absolute; left: 12px; right: 12px; bottom: calc(20px + var(--safe-b)); }
-  .guess { left: 0; right: 0; bottom: 0; width: auto; height: 68dvh; padding: 10px 12px calc(16px + var(--safe-b)); background: var(--night); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgb(0 0 0 / .5); transform: translateY(105%); visibility: hidden; transition: transform .25s ease-out, visibility 0s .25s; }
+  .tools { left: 12px; bottom: calc(118px + var(--safe-b)); }
+  .photo-nav { left: auto; right: 12px; transform: none; bottom: calc(118px + var(--safe-b)); }
+  .open-map { display: flex; position: absolute; left: 12px; right: 72px; bottom: calc(52px + var(--safe-b)); }
+  .in-photos .open-map { right: 12px; }
+  .guess, .in-photos .guess { left: 0; right: 0; bottom: 0; width: auto; height: 80dvh; padding: 10px 12px calc(16px + var(--safe-b)); background: var(--night); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgb(0 0 0 / .5); transform: translateY(105%); visibility: hidden; transition: transform .25s ease-out, visibility 0s .25s; }
   .guess.open { transform: none; visibility: visible; transition: transform .25s ease-out; }
   .guess-map { flex: 1; height: auto; min-height: 0; }
   .guess-tools { display: flex; justify-content: flex-end; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kur Bažnyčia? Guess the Lithuanian church</title>
-<meta name="description" content="See a church, drop a pin on the map of Lithuania. Five rounds, 25,000 points.">
+<meta name="description" content="Look around a church in 360°, drop a pin on the map of Lithuania. Five rounds, 25,000 points.">
 <meta name="theme-color" content="#10101c">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
 <main id="home" class="screen">
   <div class="hero">
     <h1>Where in Lithuania is this church?</h1>
-    <p>Look at the photos, drop your pin, score up to 25,000.</p>
+    <p>Look around in 360°, drop your pin, score up to 25,000.</p>
   </div>
   <div class="home-grid">
     <form id="setup" class="card">
@@ -75,6 +75,7 @@
   <div class="page">
     <h1>Credits</h1>
     <section class="card">
+      <p>360° views are Google Street View and photos people added to Google Maps, shown with Google's own map frame. © Google and the photographer named in each view.</p>
       <p>Photos come from Wikimedia Commons and are used under the licences below. They were resized for the game.</p>
       <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, drawn with <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a>. Church locations from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Font: Nunito Sans.</p>
       <p>A fan-made game inspired by GeoGuessr. Not connected to GeoGuessr AB.</p>
@@ -87,6 +88,7 @@
   <div id="photo" class="photo">
     <div class="photo-back"></div>
     <img class="photo-img" alt="Church to find" draggable="false">
+    <div class="pano"></div>
     <div class="spinner" aria-hidden="true"></div>
     <div class="photo-error" hidden><p>The photo didn't load.</p><button class="btn purple" type="button" id="photo-retry">Try again</button></div>
   </div>
@@ -105,6 +107,7 @@
     <button class="round-btn" id="photo-next" type="button" aria-label="Next photo"><svg><use href="#i-right"/></svg></button>
   </div>
   <div class="tools" id="tools">
+    <button class="round-btn swap" id="swap" type="button">Photo</button>
     <button class="round-btn" id="z-reset" type="button" aria-label="Reset view" title="Reset view"><svg><use href="#i-reset"/></svg></button>
     <button class="round-btn" id="z-in" type="button" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
     <button class="round-btn" id="z-out" type="button" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>

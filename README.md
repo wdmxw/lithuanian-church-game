@@ -2,7 +2,7 @@
 
 **Play: <https://wdmxw.github.io/lithuanian-church-game/>**
 
-A GeoGuessr-style game with Lithuanian churches. You see photos of a church and drop a pin on the map of Lithuania. Five rounds, up to 25,000 points. Works on computers and phones.
+A GeoGuessr-style game with Lithuanian churches. You look around a church in 360° and drop a pin on the map of Lithuania. Five rounds, up to 25,000 points. Works on computers and phones.
 
 ## Play on your computer
 
@@ -48,15 +48,24 @@ The file keeps the best 1,000 results.
 |---|---|
 | Points | `5000 × e^(-10 × distance / 466 km)`, where 466 km is the diagonal of Lithuania |
 | Full points | within 100 m |
-| Moving | all photos of the church, look around and zoom |
-| No move | first photo only, look around and zoom |
-| NMPZ | first photo only, fixed |
+| Look around | turn 360° and zoom; some places also have arrows to walk along |
+| NMPZ | one fixed view |
 | Time runs out | your pin is submitted; no pin means 0 points |
 | Equal scores | the faster player is higher |
 
+If the 360° view does not work, the **Photo** button shows ordinary photos instead.
+
 The curve is the one players have worked out for GeoGuessr, which does not publish its formula. It is in `js/scoring.js`. A 10 km miss gives about 4,030 points, 50 km about 1,710, 100 km about 585.
 
-Keys: space to guess and continue, left and right arrows to change photo.
+Keys: space to guess and continue, left and right arrows to change photo (when photos are shown).
+
+## The 360° views
+
+They come from Google's free "Share > Embed a map" frame, so there is no key and nothing to pay, and the pictures stay on Google's servers. Good to know:
+
+- Google's card with the address would give the answer away, so the game places it just above the edge of the screen. Google's logo and copyright line stay visible. The [Google Maps terms](https://www.google.com/help/terms_maps/) do not clearly allow covering part of the frame.
+- Google can change or remove a view at any time. The photos are the spare.
+- Google's frame has its own walking arrows, which cannot be switched off. That is why there is no "No move" mode.
 
 ## Add a church
 
@@ -73,13 +82,14 @@ Keys: space to guess and continue, left and right arrows to change photo.
  "year": 1495,
  "style": "Gothic",
  "wiki": "https://lt.wikipedia.org/wiki/...",
+ "pano": { "id": "gLHyqwdTIuEXhD4Oj2C6nw", "lat": 54.683, "lng": 25.293, "h": 120, "t": 9 },
  "photos": [
   { "file": "any-unique-id-1.webp", "author": "Photographer", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:..." }
  ]
 }
 ```
 
-`year` and `style` are optional. The first photo is the one used in No move and NMPZ. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id` while results that use it are waiting to be added.
+`year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id` while results that use it are waiting to be added.
 
 ## Files
 

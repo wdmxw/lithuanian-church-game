@@ -1,4 +1,5 @@
 import { MAX_POINTS, MAX_TOTAL, MODES, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, scoreGuess } from './scoring.js';
+import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, marker, showLithuania } from './maps.js';
 import { issueUrl, loadLeaderboard, local, postToServer, rememberUpload, uploadMethod } from './store.js';
@@ -101,7 +102,7 @@ function drawCredits() {
 
 let game = null;
 let mapTouched = false;
-let viewer, guessMap, resultMap, results, pin, ticker;
+let viewer, panos, guessMap, resultMap, results, pin, ticker;
 
 function savedGame() {
   const g = local.get('game', null);
@@ -138,6 +139,7 @@ async function openGame() {
   show('game');
   try {
     viewer ??= new PhotoViewer($('photo'));
+    panos ??= new PanoViewer($('photo'));
     if (!guessMap) {
       guessMap = await createMap($('guess-map'));
       guessMap.on('click', (e) => placePin([e.lngLat.lat, e.lngLat.lng]));
@@ -157,7 +159,6 @@ async function openGame() {
 function startRound() {
   clearInterval(ticker);
   const r = current();
-  const church = byId.get(r.church);
   $('result').hidden = true;
   results.clear();
   pin?.remove(); pin = null;
@@ -167,16 +168,48 @@ function startRound() {
   $('open-map').textContent = 'Open map';
   $('st-round').textContent = `${game.index + 1} / ${ROUNDS}`;
   $('st-score').textContent = num(total());
-  $('photo-nav').hidden = game.mode !== 'moving' || church.photos.length < 2;
-  $('tools').hidden = game.mode === 'nmpz';
   $('timer').hidden = !game.limit;
   $('timer').textContent = '';
   mapTouched = false;
   showLithuania(guessMap);
   if (r.guess) placePin(r.guess);
-  showPhoto(0);
-  const next = game.rounds[game.index + 1];
-  if (next) new Image().src = photoSrc(byId.get(next.church).photos[0]);
+  showView(false);
+}
+
+/* The 360° view, with the photos as a spare if it does not work. */
+let inPhotos = false;
+async function showView(photos) {
+  const g = game, index = game.index;
+  const church = byId.get(current().church);
+  const locked = game.mode === 'nmpz';
+  inPhotos = photos || !church.pano;
+  $('game').classList.toggle('in-photos', inPhotos);
+  $('photo-nav').hidden = !inPhotos || locked || church.photos.length < 2;
+  $('z-in').hidden = $('z-out').hidden = !inPhotos || locked;
+  $('z-reset').hidden = locked;
+  $('swap').hidden = !church.pano;
+  $('swap').textContent = inPhotos ? '360°' : 'Photo';
+  $('swap').title = inPhotos ? 'Back to the 360° view' : 'If the 360° view does not work, see a photo';
+  $('photo').querySelector('.photo-error').hidden = true;
+  if (inPhotos) { panos.hide(); return showPhoto(0); }
+  viewer.cancel();
+  let shown;
+  try { shown = await panos.show(church.pano, { locked }); } catch (e) {
+    console.warn(e);
+    if (game === g && game.index === index && !current().done) { showView(true); toast('The 360° view did not load, here is a photo'); }
+    return;
+  }
+  if (!shown || game !== g || game.index !== index) return;
+  roundVisible();
+  if (!locked && !local.get('hinted360', false)) { toast('Drag to look around'); local.set('hinted360', true); }
+}
+
+// The clock starts when the round can be seen.
+function roundVisible() {
+  const r = current();
+  if (r.done) return;
+  if (!r.startedAt) { r.startedAt = Date.now(); saveGame(); }
+  startClock();
 }
 
 let photoIndex = 0;
@@ -193,11 +226,7 @@ async function showPhoto(i) {
     return;
   }
   if (game !== g || game.index !== index) return;
-  // The clock starts when the first photo is visible.
-  const r = current();
-  if (!r.startedAt) { r.startedAt = Date.now(); saveGame(); }
-  startClock();
-  if (viewer.canPan && !local.get('hinted', false)) { toast('Drag to look around'); local.set('hinted', true); }
+  roundVisible();
 }
 
 function startClock() {
@@ -269,7 +298,8 @@ function showRoundResult() {
   $('r-photo').src = photoSrc(church.photos[0]);
   $('r-name').textContent = church.name;
   const facts = [church.town, church.style, church.year && `since ${church.year}`].filter(Boolean).join(', ');
-  $('r-facts').replaceChildren(facts, ' ', el('a', { href: church.wiki, target: '_blank', rel: 'noopener', textContent: 'Read more' }));
+  $('r-facts').replaceChildren(facts, ' ', el('a', { href: church.wiki, target: '_blank', rel: 'noopener', textContent: 'Read more' }),
+    ...(church.pano ? [' · ', el('a', { href: panoLink(church.pano), target: '_blank', rel: 'noopener', textContent: 'Open in Google Maps' })] : []));
   $('r-credit').replaceChildren(...creditNodes(church.photos[0]));
   animateNumber($('r-points'), points, ' points');
   animateBar($('r-bar'), points / MAX_POINTS);
@@ -278,6 +308,9 @@ function showRoundResult() {
   $('next').textContent = last ? 'See results' : 'Next round';
   results.show([{ church, guess: r.guess }], { padding: phone.matches ? 40 : 80 });
   $('next').focus({ preventScroll: true });
+  // Load the next 360° view while the player reads the result.
+  const next = !last && byId.get(game.rounds[game.index + 1].church);
+  if (next?.pano) panos.preload(next.pano);
 }
 
 function nextRound() {
@@ -346,8 +379,21 @@ async function upload(e) {
 
 /* ---------- Controls ---------- */
 
+// The small map grows under the mouse and waits a moment before it shrinks
+// again, so that slipping off the edge does not close it.
+let shrinkTimer;
+function growMap() { clearTimeout(shrinkTimer); $('guess').classList.add('big'); }
+function shrinkMap(delay = 0) {
+  clearTimeout(shrinkTimer);
+  shrinkTimer = setTimeout(() => $('guess').classList.remove('big'), delay);
+}
+// After a click in the 360° view the keyboard belongs to Google's frame. Take it back.
+function takeFocus() {
+  if (document.activeElement?.tagName === 'IFRAME') { document.activeElement.blur(); window.focus(); }
+}
+
 function openMap() { $('guess').classList.add('open'); $('game').classList.add('map-open'); }
-function closeMap() { $('guess').classList.remove('open'); $('game').classList.remove('map-open'); }
+function closeMap() { shrinkMap(); $('guess').classList.remove('open'); $('game').classList.remove('map-open'); }
 let toastTimer;
 function toast(text) {
   $('toast').textContent = text;
@@ -391,7 +437,17 @@ function bind() {
   $('photo-retry').addEventListener('click', () => showPhoto(photoIndex));
   $('z-in').addEventListener('click', () => viewer.zoom(1.5, undefined, undefined, true));
   $('z-out').addEventListener('click', () => viewer.zoom(1 / 1.5, undefined, undefined, true));
-  $('z-reset').addEventListener('click', () => viewer.reset(true));
+  $('z-reset').addEventListener('click', () => {
+    if (inPhotos) return viewer.reset(true);
+    panos.hide();
+    showView(false);
+  });
+  $('swap').addEventListener('click', () => showView(!inPhotos));
+  for (const type of ['pointerenter', 'pointermove']) $('guess').addEventListener(type, () => { takeFocus(); growMap(); });
+  $('guess').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !e.buttons) shrinkMap(600); });
+  // On a tablet there is no leaving: a tap on the view closes the map.
+  addEventListener('blur', () => { if (document.activeElement?.tagName === 'IFRAME') shrinkMap(); });
+  $('photo').addEventListener('pointerdown', () => shrinkMap());
   addEventListener('hashchange', route);
   addEventListener('keydown', (e) => {
     if (document.body.dataset.screen !== 'game' || !game || e.target.closest('input') || e.repeat) return;
