@@ -1,4 +1,4 @@
-import { MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, hintCircle, scoreGuess } from './scoring.js';
+import { LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, hintCircle, scoreGuess } from './scoring.js';
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
@@ -18,12 +18,15 @@ function fmtTime(ms) {
   const s = Math.round(ms / 1000);
   return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
 }
+const fmtClock = (s) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
 const fmtLimit = (s) => (!s ? 'None' : s < 60 ? `${s} s` : `${s / 60} min`);
 
 let churches = [];
 let byId = new Map();
-const settings = { limit: 0, ...local.get('settings', {}) };
+const settings = { level: 'easy', limit: 0, ...local.get('settings', {}) };
 if (!TIME_LIMITS.includes(settings.limit)) settings.limit = 0;
+if (!Object.hasOwn(LEVELS, settings.level)) settings.level = 'easy';
+const LEVEL_NAMES = Object.entries(LEVELS).map(([k, l]) => [k, l.name]);
 
 /* ---------- Screens ---------- */
 
@@ -37,8 +40,10 @@ function route() {
   if (name === 'leaderboard') { show('leaderboard'); return drawBoard(); }
   if (name === 'credits') { show('credits'); return drawCredits(); }
   show('home');
-  $('resume').hidden = !savedGame();
-  drawTopScores();
+  const saved = savedGame();
+  $('resume').hidden = !saved;
+  if (saved) $('resume').textContent = `Continue last game (${LEVELS[saved.level].name})`;
+  loadTopScores();
 }
 
 function segments(box, name, options, value, onChange) {
@@ -50,14 +55,24 @@ function segments(box, name, options, value, onChange) {
 }
 
 function drawSetup() {
-  $('church-count').textContent = churches.length;
+  const about = () => {
+    $('church-count').textContent = churches.filter((c) => c.level === settings.level).length;
+    $('level-about').textContent = LEVELS[settings.level].about;
+  };
+  about();
+  segments($('levels'), 'level', LEVEL_NAMES, settings.level, (v) => {
+    settings.level = boardLevel = v;
+    local.set('settings', settings);
+    about();
+    drawTopScores();
+  });
   segments($('limits'), 'limit', TIME_LIMITS.map((s) => [s, fmtLimit(s)]), settings.limit, (v) => { settings.limit = v; local.set('settings', settings); });
 }
 
 /* ---------- Leaderboard ---------- */
 
 function boardTable(entries, compact) {
-  if (!entries.length) return el('p', { className: 'empty', textContent: 'No scores yet. Play a game and upload yours.' });
+  if (!entries.length) return el('p', { className: 'empty', textContent: 'No scores on this level yet. Be the first.' });
   const table = el('table', { className: compact ? 'compact' : '' });
   if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', 'Player', 'Score', 'Round time', 'Time taken', 'Date'].map((t) => el('th', { textContent: t })))));
   table.append(el('tbody', {}, ...entries.map((e, i) => {
@@ -66,20 +81,34 @@ function boardTable(entries, compact) {
     const row = el('tr', { className: `place-${i + 1}` }, el('td', { className: 'place', textContent: i + 1 }), name, el('td', { className: 'score', textContent: num(e.score) }));
     if (!compact) row.append(
       el('td', { textContent: fmtLimit(e.limit) }),
-      el('td', { textContent: fmtTime(e.timeMs) }), el('td', { textContent: e.date.slice(0, 10) }));
+      el('td', { textContent: fmtClock(e.timeMs / 1000) }), el('td', { textContent: e.date.slice(0, 10) }));
     return row;
   })));
   return table;
 }
 const boardError = () => el('p', { className: 'empty', textContent: 'The leaderboard could not be loaded. Check your connection and reload.' });
 
-async function drawTopScores() {
-  try { $('top-scores').replaceChildren(boardTable((await loadLeaderboard()).slice(0, 5), true)); } catch { $('top-scores').replaceChildren(boardError()); }
+// Each level has its own leaderboard. The file is read once per visit to a screen, so switching level is instant.
+let entries = null;
+let boardLevel = settings.level;
+const onLevel = (level, count) => entries.filter((e) => e.level === level).slice(0, count);
+async function readBoard() {
+  try { entries = await loadLeaderboard(); } catch { entries = null; return false; }
+  return true;
+}
+function drawTopScores() {
+  $('top-level').textContent = LEVELS[settings.level].name;
+  if (entries) $('top-scores').replaceChildren(boardTable(onLevel(settings.level, 5), true));
+}
+async function loadTopScores() {
+  drawTopScores();
+  if (await readBoard()) drawTopScores(); else $('top-scores').replaceChildren(boardError());
 }
 async function drawBoard() {
-  try {
-    $('board').replaceChildren(boardTable((await loadLeaderboard()).slice(0, 100)));
-  } catch { $('board').replaceChildren(boardError()); }
+  const draw = () => { if (entries) $('board').replaceChildren(boardTable(onLevel(boardLevel, 100))); };
+  segments($('board-levels'), 'board-level', LEVEL_NAMES, boardLevel, (v) => { boardLevel = v; draw(); });
+  draw();
+  if (await readBoard()) draw(); else $('board').replaceChildren(boardError());
 }
 
 function creditNodes(p) {
@@ -99,18 +128,21 @@ let viewer, panos, guessMap, resultMap, results, pin, ticker;
 
 function savedGame() {
   const g = local.get('game', null);
-  const ok = g && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && g.rounds.some((r) => !r.done);
+  const ok = g && Object.hasOwn(LEVELS, g.level) && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && g.rounds.some((r) => !r.done);
   return ok ? g : null;
 }
 const saveGame = () => local.set('game', game);
 const current = () => game.rounds[game.index];
 
 function pickChurches() {
-  const recent = local.get('recent', []);
-  const picked = chooseChurches(churches, recent);
-  // Remember about two thirds of the churches, oldest first.
+  const pool = churches.filter((c) => c.level === settings.level);
+  const all = local.get('recent', []);
+  const recent = all.filter((id) => byId.get(id)?.level === settings.level);
+  const picked = chooseChurches(pool, recent);
+  // Remember about two thirds of the churches on each level, oldest first.
   const ids = picked.map((c) => c.id);
-  local.set('recent', [...recent.filter((id) => !ids.includes(id)), ...ids].slice(-Math.floor(churches.length * 0.65)));
+  local.set('recent', [...all.filter((id) => !recent.includes(id)),
+    ...[...recent.filter((id) => !ids.includes(id)), ...ids].slice(-Math.floor(pool.length * 0.65))]);
   return picked;
 }
 
@@ -120,7 +152,7 @@ function newId() {
 
 function newGame() {
   game = {
-    id: newId(), limit: settings.limit, index: 0, hint: null,
+    id: newId(), level: settings.level, limit: settings.limit, index: 0, hint: null,
     rounds: pickChurches().map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
   };
   saveGame();
@@ -159,6 +191,7 @@ function startRound() {
   $('guess-btn').disabled = true;
   $('guess-btn').textContent = 'Place your pin on the map';
   $('open-map').textContent = 'Open map';
+  $('st-level').textContent = LEVELS[game.level].name;
   $('st-round').textContent = `${game.index + 1} / ${ROUNDS}`;
   $('st-score').textContent = num(total());
   $('timer').hidden = !game.limit;
@@ -253,7 +286,7 @@ function startClock() {
     if (!game || current().done) return clearInterval(ticker);
     const left = Math.max(0, game.limit * 1000 - (Date.now() - current().startedAt));
     const s = Math.ceil(left / 1000);
-    $('timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    $('timer').textContent = fmtClock(s);
     $('timer').classList.toggle('low', s <= 10);
     if (!left) finishRound();
   };
@@ -345,7 +378,7 @@ function showFinal() {
   $('result').dataset.view = 'final';
   animateNumber($('f-points'), score);
   animateBar($('f-bar'), score / MAX_TOTAL);
-  $('f-sub').textContent = `out of ${num(MAX_TOTAL)}, in ${fmtTime(rounds.reduce((s, r) => s + r.ms, 0))}`;
+  $('f-sub').textContent = `${LEVELS[game.level].name} level, out of ${num(MAX_TOTAL)}, in ${fmtTime(rounds.reduce((s, r) => s + r.ms, 0))}`;
   const padding = phone.matches ? 30 : 70;
   $('f-rounds').replaceChildren(...rounds.map((r) => {
     const { km, points } = scoreGuess(r.guess, r.church);
@@ -354,6 +387,7 @@ function showFinal() {
     return el('li', {}, b);
   }));
   results.show(rounds, { padding, numbered: true });
+  boardLevel = game.level;
   $('player').value = local.get('name', '');
   setSaved(false);
 }
@@ -373,7 +407,7 @@ async function upload(e) {
   e.preventDefault();
   const name = cleanName($('player').value);
   const raw = {
-    id: game.id, name, limit: game.limit,
+    id: game.id, name, level: game.level, limit: game.limit,
     rounds: game.rounds.map((r) => ({ church: r.church, guess: r.guess && r.guess.map((x) => +x.toFixed(5)), ms: r.ms })),
   };
   let entry;

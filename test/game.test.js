@@ -3,16 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { MAX_POINTS, MAX_ENTRIES, HINT_KM, addEntry, buildEntry, chooseChurches, distanceKm, hintCircle, points, scoreGuess } from '../js/scoring.js';
+import { MAX_POINTS, MAX_ENTRIES, HINT_KM, LEVELS, addEntry, buildEntry, chooseChurches, distanceKm, hintCircle, points, scoreGuess } from '../js/scoring.js';
 import { panoLink, panoSrc } from '../js/pano.js';
 import { githubRepo } from '../js/config.js';
 import { parseIssue } from '../scripts/process-scores.mjs';
 import { createServer } from '../server.mjs';
 
 const { churches } = JSON.parse(fs.readFileSync(new URL('../data/churches.json', import.meta.url)));
+const onLevel = (level) => churches.filter((c) => c.level === level);
 const result = (over = {}) => ({
-  id: 'abcdef0123456789', name: 'Ona', limit: 0,
-  rounds: churches.slice(0, 5).map((c) => ({ church: c.id, guess: [c.lat, c.lng], ms: 1000 })), ...over,
+  id: 'abcdef0123456789', name: 'Ona', level: 'easy', limit: 0,
+  rounds: onLevel('easy').slice(0, 5).map((c) => ({ church: c.id, guess: [c.lat, c.lng], ms: 1000 })), ...over,
 });
 
 test('distance and points', () => {
@@ -45,7 +46,11 @@ test('church data is complete', () => {
       assert.ok(p.author && p.licence && /^https:\/\/commons\.wikimedia\.org\//.test(p.page), p.file);
     }
   }
-  assert.ok(churches.length >= 60);
+  for (const level of Object.keys(LEVELS)) {
+    const list = onLevel(level);
+    assert.ok(list.length >= 25 && new Set(list.map((c) => c.town)).size >= 10, level);
+  }
+  assert.ok(churches.every((c) => Object.hasOwn(LEVELS, c.level)));
   assert.deepEqual(fs.readdirSync(new URL('../photos/', import.meta.url)).filter((f) => !files.has(f)), []);
 });
 
@@ -92,6 +97,8 @@ test('results are re-scored and a sent total is ignored', () => {
 test('bad results are refused', () => {
   const bad = (over, re) => assert.throws(() => buildEntry(result(over), churches), re);
   bad({ name: '' }, /Name/); bad({ name: 'x'.repeat(21) }, /Name/);
+  for (const level of [undefined, 'constructor', ['easy']]) bad({ level }, /Unknown level/);
+  bad({ level: 'hard' }, /this level/); // easy churches on the hard leaderboard
   bad({ limit: 7 }, /limit/); bad({ id: '../x' }, /id/);
   bad({ rounds: result().rounds.slice(1) }, /5 rounds/);
   bad({ rounds: Array(5).fill(result().rounds[0]) }, /twice/);
@@ -101,14 +108,16 @@ test('bad results are refused', () => {
   for (const v of [null, [], 'x', 3]) assert.throws(() => buildEntry(v, churches));
 });
 
-test('leaderboard order, duplicates and size', () => {
+test('leaderboard order, duplicates and size on each level', () => {
   const board = { entries: [] };
-  const mk = (i, score, timeMs) => ({ id: `id${i}`, score, timeMs, date: '2026-01-01' });
+  const mk = (i, score, timeMs, level = 'easy') => ({ id: `id${i}`, score, timeMs, level, date: '2026-01-01' });
+  addEntry(board, mk(0, 1, 9, 'hard'));
   addEntry(board, mk(1, 100, 9)); addEntry(board, mk(2, 200, 9)); addEntry(board, mk(3, 200, 5));
   assert.equal(addEntry(board, mk(3, 900, 1)), false);
-  assert.deepEqual(board.entries.map((e) => e.id), ['id3', 'id2', 'id1']);
+  assert.deepEqual(board.entries.map((e) => e.id), ['id3', 'id2', 'id1', 'id0']);
   for (let i = 10; i < MAX_ENTRIES + 50; i++) addEntry(board, mk(i, 50, i));
-  assert.equal(board.entries.length, MAX_ENTRIES);
+  assert.equal(board.entries.length, MAX_ENTRIES + 1);
+  assert.equal(board.entries.at(-1).id, 'id0'); // a full easy leaderboard does not push out a hard result
 });
 
 test('GitHub issue text', () => {

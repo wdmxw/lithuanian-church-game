@@ -46,6 +46,11 @@
       <h2>Lithuanian churches</h2>
       <p class="sub"><span id="church-count"></span> churches, 5 rounds</p>
       <fieldset>
+        <legend>Level</legend>
+        <div class="segments" id="levels"></div>
+        <p class="hint" id="level-about"></p>
+      </fieldset>
+      <fieldset>
         <legend>Round time</legend>
         <div class="segments" id="limits"></div>
         <p class="hint">Stuck? Once per game, the hint draws a circle on the map with the church inside.</p>
@@ -54,7 +59,7 @@
       <button class="btn purple" type="button" id="resume" hidden>Continue last game</button>
     </form>
     <section class="card">
-      <div class="card-head"><h2>Top scores</h2><a href="#/leaderboard">See all</a></div>
+      <div class="card-head"><h2>Top scores: <span id="top-level"></span></h2><a href="#/leaderboard">See all</a></div>
       <div id="top-scores"></div>
     </section>
   </div>
@@ -63,6 +68,7 @@
 <main id="leaderboard" class="screen">
   <div class="page">
     <h1>Leaderboard</h1>
+    <div class="segments" id="board-levels"></div>
     <section class="card" id="board"></section>
   </div>
 </main>
@@ -92,7 +98,7 @@
   <button class="round-btn quit" id="quit" type="button" aria-label="Leave game"><svg><use href="#i-close"/></svg></button>
   <div class="timer" id="timer" role="timer" hidden></div>
   <dl class="status">
-    <div class="status-map"><dt>Map</dt><dd>Lithuania</dd></div>
+    <div class="status-level"><dt>Level</dt><dd id="st-level"></dd></div>
     <div><dt>Round</dt><dd id="st-round"></dd></div>
     <div><dt>Score</dt><dd id="st-score"></dd></div>
   </dl>
@@ -103,7 +109,7 @@
     <button class="round-btn" id="photo-next" type="button" aria-label="Next photo"><svg><use href="#i-right"/></svg></button>
   </div>
   <div class="tools" id="tools">
-    <button class="hint-btn" id="hint-btn" type="button" title="Once per game: shows a circle on the map with the church inside"><svg><use href="#i-bulb"/></svg>Hint</button>
+    <button class="hint-btn" id="hint-btn" type="button" disabled title="Once per game: shows a circle on the map with the church inside"><svg><use href="#i-bulb"/></svg>Hint</button>
     <button class="round-btn swap" id="swap" type="button">Photo</button>
     <button class="round-btn" id="z-reset" type="button" aria-label="Reset view" title="Reset view"><svg><use href="#i-reset"/></svg></button>
     <button class="round-btn" id="z-in" type="button" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>

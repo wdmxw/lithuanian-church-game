@@ -41,7 +41,7 @@ export function rememberUpload(entry) {
 
 export function issueUrl(raw, entry) {
   const body = `Press the green button below to add this result to the leaderboard. Please don't edit the text.\n\n\`\`\`json\n${JSON.stringify(raw)}\n\`\`\`\n`;
-  return `https://github.com/${repo}/issues/new?${new URLSearchParams({ title: `[score] ${entry.name}: ${entry.score}`, body })}`;
+  return `https://github.com/${repo}/issues/new?${new URLSearchParams({ title: `[score] ${entry.name}: ${entry.score} (${entry.level})`, body })}`;
 }
 
 export async function postToServer(raw) {

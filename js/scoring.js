@@ -13,6 +13,12 @@ export const PERFECT_KM = 0.1;
 
 // The hint, once per game: a circle on the map with the church somewhere inside.
 export const HINT_KM = 40;
+// Each church has one of these levels in data/churches.json, and each level has its own leaderboard.
+export const LEVELS = {
+  easy: { name: 'Easy', about: 'Famous churches, big cities and resorts' },
+  medium: { name: 'Medium', about: 'Less famous churches in the cities, and mid-size towns' },
+  hard: { name: 'Hard', about: 'Small towns and villages' },
+};
 export const TIME_LIMITS = [0, 10, 30, 60, 120, 300]; // seconds, 0 = none
 
 export function distanceKm([lat1, lng1], [lat2, lng2]) {
@@ -80,6 +86,7 @@ export function buildEntry(raw, churches, date = new Date()) {
   if (typeof raw.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id)) fail('Result id is invalid.');
   const name = cleanName(raw.name);
   if (!name || [...name].length > 20) fail('Name must be 1 to 20 characters.');
+  if (typeof raw.level !== 'string' || !Object.hasOwn(LEVELS, raw.level)) fail('Unknown level. Reload the game to get the newest version.');
   if (!TIME_LIMITS.includes(raw.limit)) fail('Unknown time limit.');
   if (!Array.isArray(raw.rounds) || raw.rounds.length !== ROUNDS) fail(`A game has ${ROUNDS} rounds.`);
 
@@ -90,6 +97,7 @@ export function buildEntry(raw, churches, date = new Date()) {
   const rounds = raw.rounds.map((r) => {
     const church = byId.get(r?.church);
     if (!church) fail('Unknown church in result.');
+    if (church.level !== raw.level) fail('A church does not belong to this level.');
     if (seen.has(church.id)) fail('The same church appears twice.');
     seen.add(church.id);
     let guess = null;
@@ -106,20 +114,21 @@ export function buildEntry(raw, churches, date = new Date()) {
     timeMs += r.ms;
     return { church: church.id, guess, points: pts, ms: r.ms };
   });
-  return { id: raw.id, name, score, timeMs, limit: raw.limit, date: date.toISOString(), rounds };
+  return { id: raw.id, name, score, timeMs, level: raw.level, limit: raw.limit, date: date.toISOString(), rounds };
 }
 
 export function rank(a, b) {
   return b.score - a.score || a.timeMs - b.timeMs || a.date.localeCompare(b.date);
 }
 
-export const MAX_ENTRIES = 1000;
+export const MAX_ENTRIES = 500; // on each level
 
 /** Adds an entry to the leaderboard. Returns false if it is already there. */
 export function addEntry(board, entry) {
   if (board.entries.some((e) => e.id === entry.id)) return false;
   board.entries.push(entry);
   board.entries.sort(rank);
-  board.entries.length = Math.min(board.entries.length, MAX_ENTRIES);
+  const count = {};
+  board.entries = board.entries.filter((e) => (count[e.level] = (count[e.level] ?? 0) + 1) <= MAX_ENTRIES);
   return true;
 }

@@ -208,7 +208,7 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
   .logo { font-size: 1.1rem; }
   .status { top: calc(12px + var(--safe-t)); right: 14px; padding: 6px 6px; }
   .status > div { padding: 0 10px; }
-  .status-map { display: none; }
+  .status-level { display: none; }
   .quit { left: 12px; top: calc(12px + var(--safe-t)); }
   .timer { top: calc(13px + var(--safe-t)); font-size: 1.1rem; min-width: 80px; padding: 5px 12px; }
   .tools { left: 12px; bottom: calc(118px + var(--safe-b)); }
@@ -230,6 +230,14 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
   #next { justify-self: stretch; }
   [data-view="final"] #final-panel { grid-template-columns: 1fr; gap: 12px; max-height: 68dvh; overflow-y: auto; }
   td, th { padding-left: 8px; padding-right: 8px; }
+}
+/* The leaderboard fits an upright phone: no date, and long names go over two lines. */
+@media (max-width: 560px) {
+  #board { padding: 16px 10px; }
+  #board :is(td, th) { padding-left: 5px; padding-right: 5px; }
+  #board th { white-space: normal; vertical-align: bottom; }
+  td.name { white-space: normal; overflow-wrap: anywhere; }
+  #board :is(td, th):nth-child(6) { display: none; }
 }
 @media (max-height: 480px) and (min-width: 600px) {
   .open-map { left: auto; width: 220px; }

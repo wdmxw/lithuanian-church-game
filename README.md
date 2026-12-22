@@ -2,7 +2,7 @@
 
 **Play: <https://wdmxw.github.io/lithuanian-church-game/>**
 
-A GeoGuessr-style game with Lithuanian churches. You look around a church in 360° and drop a pin on the map of Lithuania. Five rounds, up to 25,000 points. Works on computers and phones.
+A GeoGuessr-style game with Lithuanian churches. You look around a church in 360° and drop a pin on the map of Lithuania. Three levels, five rounds, up to 25,000 points. Works on computers and phones.
 
 ## Play on your computer
 
@@ -40,12 +40,15 @@ There is no database. A web page cannot write to a repository by itself, and a p
 
 Changing the total does nothing, because points are always recalculated. Someone who looks up the answers in the code can still submit a perfect game. To remove a score, delete it from `data/leaderboard.json` and commit. Names and results are public.
 
-The file keeps the best 1,000 results.
+Each level has its own leaderboard. The file keeps the best 500 results of each.
 
 ## Rules
 
 | | |
 |---|---|
+| Easy | famous churches, big cities and resorts |
+| Medium | less famous churches in the cities, and mid-size towns |
+| Hard | small towns and villages |
 | Points | `5000 × e^(-10 × distance / 466 km)`, where 466 km is the diagonal of Lithuania |
 | Full points | within 100 m |
 | View | turn 360° and zoom; some places also have arrows to walk along |
@@ -77,6 +80,7 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
  "id": "any-unique-id",
  "name": "Church name",
  "town": "Town",
+ "level": "medium",
  "lat": 54.68318,
  "lng": 25.29313,
  "year": 1495,
@@ -89,7 +93,7 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
 }
 ```
 
-`year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id` while results that use it are waiting to be added.
+`level` is `easy`, `medium` or `hard`. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
 
 ## Files
 

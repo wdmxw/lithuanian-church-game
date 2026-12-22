@@ -17,7 +17,7 @@ test('uploads travel from the game to the leaderboard file', async (t) => {
   // The page a player's browser would open.
   globalThis.location = { hostname: 'ona.github.io', pathname: '/churches/' };
   const { issueUrl } = await import('../js/store.js');
-  const make = (id, name) => ({ id, name, limit: 30, rounds: churches.slice(0, 5).map((c, i) => ({ church: c.id, guess: i ? [c.lat, c.lng] : null, ms: 9000 })) });
+  const make = (id, name, level) => ({ id, name, level, limit: 30, rounds: churches.filter((c) => c.level === level).slice(0, 5).map((c, i) => ({ church: c.id, guess: i ? [c.lat, c.lng] : null, ms: 9000 })) });
   const open = (raw) => {
     const url = new URL(issueUrl(raw, buildEntry(raw, churches)));
     assert.equal(url.origin + url.pathname, 'https://github.com/ona/churches/issues/new');
@@ -26,8 +26,8 @@ test('uploads travel from the game to the leaderboard file', async (t) => {
   };
   const issue = (number, fields) => ({ number, state: 'open', created_at: '2026-12-22T10:00:00Z', ...fields });
   const issues = [
-    issue(1, open(make('aaaaaaaaaaaa1', 'Žąsis `$(rm -rf)`'))),
-    issue(2, open(make('aaaaaaaaaaaa2', 'Jonas'))),
+    issue(1, open(make('aaaaaaaaaaaa1', 'Žąsis `$(rm -rf)`', 'easy'))),
+    issue(2, open(make('aaaaaaaaaaaa2', 'Jonas', 'hard'))),
     issue(3, { title: '[score] cheat', body: '```json\n{"score":25000}\n```' }),
     issue(4, { title: 'A normal question', body: 'Hello' }),
   ];
@@ -62,10 +62,10 @@ test('uploads travel from the game to the leaderboard file', async (t) => {
   await run();
 
   const board = JSON.parse(git(remote, 'show', 'main:data/leaderboard.json'));
-  assert.deepEqual(board.entries.map((e) => [e.name, e.score]).sort(), [['Jonas', 20000], ['Žąsis `$(rm -rf)`', 20000]].sort());
+  assert.deepEqual(board.entries.map((e) => [e.name, e.score, e.level]).sort(), [['Jonas', 20000, 'hard'], ['Žąsis `$(rm -rf)`', 20000, 'easy']].sort());
   assert.equal(git(remote, 'show', 'main:new.txt'), 'x');
   assert.deepEqual(issues.map((i) => [i.state, i.state_reason]), [['closed', 'completed'], ['closed', 'completed'], ['closed', 'not_planned'], ['open', undefined]]);
-  assert.match(comments[1], /20,000 points/); assert.match(comments[3], /not added/); assert.equal(comments[4], undefined);
+  assert.match(comments[1], /20,000 points.*number 1 on Easy/); assert.match(comments[2], /number 1 on Hard/); assert.match(comments[3], /not added/); assert.equal(comments[4], undefined);
   const before = git(remote, 'rev-parse', 'main'); await run();
   assert.equal(git(remote, 'rev-parse', 'main'), before);
 });
