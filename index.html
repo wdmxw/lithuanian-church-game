@@ -23,6 +23,7 @@
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-.9 1-.9 1.5H9.4c0-.5-.3-1-.9-1.5z"/></symbol>
   <symbol id="i-bigger" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   <symbol id="i-smaller" viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></symbol>
 </svg>
@@ -45,13 +46,9 @@
       <h2>Lithuanian churches</h2>
       <p class="sub"><span id="church-count"></span> churches, 5 rounds</p>
       <fieldset>
-        <legend>Mode</legend>
-        <div class="segments" id="modes"></div>
-        <p class="hint" id="mode-hint"></p>
-      </fieldset>
-      <fieldset>
         <legend>Round time</legend>
         <div class="segments" id="limits"></div>
+        <p class="hint">Stuck? Once per game, the hint draws a circle on the map with the church inside.</p>
       </fieldset>
       <button class="btn green big" type="submit">Play</button>
       <button class="btn purple" type="button" id="resume" hidden>Continue last game</button>
@@ -66,7 +63,6 @@
 <main id="leaderboard" class="screen">
   <div class="page">
     <h1>Leaderboard</h1>
-    <div class="segments" id="board-filter"></div>
     <section class="card" id="board"></section>
   </div>
 </main>
@@ -107,6 +103,7 @@
     <button class="round-btn" id="photo-next" type="button" aria-label="Next photo"><svg><use href="#i-right"/></svg></button>
   </div>
   <div class="tools" id="tools">
+    <button class="hint-btn" id="hint-btn" type="button" title="Once per game: shows a circle on the map with the church inside"><svg><use href="#i-bulb"/></svg>Hint</button>
     <button class="round-btn swap" id="swap" type="button">Photo</button>
     <button class="round-btn" id="z-reset" type="button" aria-label="Reset view" title="Reset view"><svg><use href="#i-reset"/></svg></button>
     <button class="round-btn" id="z-in" type="button" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>

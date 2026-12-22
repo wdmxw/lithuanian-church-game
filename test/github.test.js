@@ -17,7 +17,7 @@ test('uploads travel from the game to the leaderboard file', async (t) => {
   // The page a player's browser would open.
   globalThis.location = { hostname: 'ona.github.io', pathname: '/churches/' };
   const { issueUrl } = await import('../js/store.js');
-  const make = (id, name) => ({ id, name, mode: 'nmpz', limit: 30, rounds: churches.slice(0, 5).map((c, i) => ({ church: c.id, guess: i ? [c.lat, c.lng] : null, ms: 9000 })) });
+  const make = (id, name) => ({ id, name, limit: 30, rounds: churches.slice(0, 5).map((c, i) => ({ church: c.id, guess: i ? [c.lat, c.lng] : null, ms: 9000 })) });
   const open = (raw) => {
     const url = new URL(issueUrl(raw, buildEntry(raw, churches)));
     assert.equal(url.origin + url.pathname, 'https://github.com/ona/churches/issues/new');

@@ -1,7 +1,7 @@
-import { MAX_POINTS, MAX_TOTAL, MODES, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, scoreGuess } from './scoring.js';
+import { MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, hintCircle, scoreGuess } from './scoring.js';
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
-import { ResultMap, createMap, marker, showLithuania } from './maps.js';
+import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
 import { issueUrl, loadLeaderboard, local, postToServer, rememberUpload, uploadMethod } from './store.js';
 
 const $ = (id) => document.getElementById(id);
@@ -22,8 +22,7 @@ const fmtLimit = (s) => (!s ? 'None' : s < 60 ? `${s} s` : `${s / 60} min`);
 
 let churches = [];
 let byId = new Map();
-const settings = { mode: 'moving', limit: 0, ...local.get('settings', {}) };
-if (!Object.hasOwn(MODES, settings.mode)) settings.mode = 'moving';
+const settings = { limit: 0, ...local.get('settings', {}) };
 if (!TIME_LIMITS.includes(settings.limit)) settings.limit = 0;
 
 /* ---------- Screens ---------- */
@@ -52,25 +51,21 @@ function segments(box, name, options, value, onChange) {
 
 function drawSetup() {
   $('church-count').textContent = churches.length;
-  const hint = () => { $('mode-hint').textContent = MODES[settings.mode].hint; };
-  segments($('modes'), 'mode', Object.entries(MODES).map(([k, m]) => [k, m.name]), settings.mode, (v) => { settings.mode = v; hint(); local.set('settings', settings); });
   segments($('limits'), 'limit', TIME_LIMITS.map((s) => [s, fmtLimit(s)]), settings.limit, (v) => { settings.limit = v; local.set('settings', settings); });
-  hint();
 }
 
 /* ---------- Leaderboard ---------- */
 
-let boardMode = 'all';
 function boardTable(entries, compact) {
   if (!entries.length) return el('p', { className: 'empty', textContent: 'No scores yet. Play a game and upload yours.' });
   const table = el('table', { className: compact ? 'compact' : '' });
-  if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', 'Player', 'Score', 'Mode', 'Round time', 'Time taken', 'Date'].map((t) => el('th', { textContent: t })))));
+  if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', 'Player', 'Score', 'Round time', 'Time taken', 'Date'].map((t) => el('th', { textContent: t })))));
   table.append(el('tbody', {}, ...entries.map((e, i) => {
     const name = el('td', { className: 'name', textContent: e.name });
     if (e.waiting) name.append(el('small', { textContent: 'waiting to be added', title: 'Only you can see this until the upload is processed.' }));
     const row = el('tr', { className: `place-${i + 1}` }, el('td', { className: 'place', textContent: i + 1 }), name, el('td', { className: 'score', textContent: num(e.score) }));
     if (!compact) row.append(
-      el('td', { textContent: MODES[e.mode]?.name ?? e.mode }), el('td', { textContent: fmtLimit(e.limit) }),
+      el('td', { textContent: fmtLimit(e.limit) }),
       el('td', { textContent: fmtTime(e.timeMs) }), el('td', { textContent: e.date.slice(0, 10) }));
     return row;
   })));
@@ -82,10 +77,8 @@ async function drawTopScores() {
   try { $('top-scores').replaceChildren(boardTable((await loadLeaderboard()).slice(0, 5), true)); } catch { $('top-scores').replaceChildren(boardError()); }
 }
 async function drawBoard() {
-  segments($('board-filter'), 'board', [['all', 'All'], ...Object.entries(MODES).map(([k, m]) => [k, m.name])], boardMode, (v) => { boardMode = v; drawBoard(); });
   try {
-    const all = await loadLeaderboard();
-    $('board').replaceChildren(boardTable(all.filter((e) => boardMode === 'all' || e.mode === boardMode).slice(0, 100)));
+    $('board').replaceChildren(boardTable((await loadLeaderboard()).slice(0, 100)));
   } catch { $('board').replaceChildren(boardError()); }
 }
 
@@ -106,7 +99,7 @@ let viewer, panos, guessMap, resultMap, results, pin, ticker;
 
 function savedGame() {
   const g = local.get('game', null);
-  const ok = g && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && g.rounds.some((r) => !r.done) && Object.hasOwn(MODES, g.mode);
+  const ok = g && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && g.rounds.some((r) => !r.done);
   return ok ? g : null;
 }
 const saveGame = () => local.set('game', game);
@@ -127,7 +120,7 @@ function newId() {
 
 function newGame() {
   game = {
-    id: newId(), mode: settings.mode, limit: settings.limit, index: 0,
+    id: newId(), limit: settings.limit, index: 0, hint: null,
     rounds: pickChurches().map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
   };
   saveGame();
@@ -144,8 +137,8 @@ async function openGame() {
       guessMap = await createMap($('guess-map'));
       guessMap.on('click', (e) => placePin([e.lngLat.lat, e.lngLat.lng]));
       guessMap.on('movestart', (e) => { if (e.originalEvent) mapTouched = true; });
-      // Until the player moves the map, keep all of Lithuania in view as it grows.
-      new ResizeObserver(() => { guessMap.resize(); if (!mapTouched) showLithuania(guessMap); }).observe($('guess-map'));
+      // Until the player moves the map, keep all of Lithuania (or the hint) in view as it grows.
+      new ResizeObserver(() => { guessMap.resize(); if (!mapTouched) frameMap(); }).observe($('guess-map'));
       resultMap = await createMap($('result-map'));
       results = new ResultMap(resultMap);
     }
@@ -171,9 +164,34 @@ function startRound() {
   $('timer').hidden = !game.limit;
   $('timer').textContent = '';
   mapTouched = false;
-  showLithuania(guessMap);
+  drawCircle(guessMap, activeHint());
+  frameMap();
+  $('hint-btn').hidden = !!game.hint;
+  $('hint-btn').disabled = !r.startedAt;
   if (r.guess) placePin(r.guess);
   showView(false);
+}
+
+/* The hint: one per game, a circle on the map with the church inside. */
+const activeHint = () => (game?.hint?.round === game?.index ? game?.hint?.circle : null);
+function frameMap() {
+  const circle = activeHint();
+  if (circle) showCircle(guessMap, circle); else showLithuania(guessMap);
+}
+function useHint() {
+  const r = current();
+  if (game.hint || r.done || !r.startedAt) return;
+  game.hint = { round: game.index, circle: hintCircle(byId.get(r.church)) };
+  saveGame();
+  $('hint-btn').hidden = true;
+  drawCircle(guessMap, game.hint.circle);
+  mapTouched = false;
+  openMap();
+  growMap();
+  guessMap.resize();
+  frameMap();
+  if (!phone.matches) shrinkMap(5000); // Unless the mouse goes there first.
+  toast('The church is inside the circle');
 }
 
 /* The 360° view, with the photos as a spare if it does not work. */
@@ -181,12 +199,10 @@ let inPhotos = false;
 async function showView(photos) {
   const g = game, index = game.index;
   const church = byId.get(current().church);
-  const locked = game.mode === 'nmpz';
   inPhotos = photos || !church.pano;
   $('game').classList.toggle('in-photos', inPhotos);
-  $('photo-nav').hidden = !inPhotos || locked || church.photos.length < 2;
-  $('z-in').hidden = $('z-out').hidden = !inPhotos || locked;
-  $('z-reset').hidden = locked;
+  $('photo-nav').hidden = !inPhotos || church.photos.length < 2;
+  $('z-in').hidden = $('z-out').hidden = !inPhotos;
   $('swap').hidden = !church.pano;
   $('swap').textContent = inPhotos ? '360°' : 'Photo';
   $('swap').title = inPhotos ? 'Back to the 360° view' : 'If the 360° view does not work, see a photo';
@@ -194,14 +210,14 @@ async function showView(photos) {
   if (inPhotos) { panos.hide(); return showPhoto(0); }
   viewer.cancel();
   let shown;
-  try { shown = await panos.show(church.pano, { locked }); } catch (e) {
+  try { shown = await panos.show(church.pano); } catch (e) {
     console.warn(e);
     if (game === g && game.index === index && !current().done) { showView(true); toast('The 360° view did not load, here is a photo'); }
     return;
   }
   if (!shown || game !== g || game.index !== index) return;
   roundVisible();
-  if (!locked && !local.get('hinted360', false)) { toast('Drag to look around'); local.set('hinted360', true); }
+  if (!local.get('hinted360', false)) { toast('Drag to look around'); local.set('hinted360', true); }
 }
 
 // The clock starts when the round can be seen.
@@ -209,6 +225,7 @@ function roundVisible() {
   const r = current();
   if (r.done) return;
   if (!r.startedAt) { r.startedAt = Date.now(); saveGame(); }
+  $('hint-btn').disabled = false;
   startClock();
 }
 
@@ -220,7 +237,7 @@ async function showPhoto(i) {
   $('photo-count').textContent = `${photoIndex + 1} / ${photos.length}`;
   $('photo').querySelector('.photo-error').hidden = true;
   try {
-    if (!(await viewer.show(photoSrc(photos[photoIndex]), { locked: game.mode === 'nmpz' }))) return;
+    if (!(await viewer.show(photoSrc(photos[photoIndex])))) return;
   } catch {
     if (game === g && game.index === index) $('photo').querySelector('.photo-error').hidden = false;
     return;
@@ -356,7 +373,7 @@ async function upload(e) {
   e.preventDefault();
   const name = cleanName($('player').value);
   const raw = {
-    id: game.id, name, mode: game.mode, limit: game.limit,
+    id: game.id, name, limit: game.limit,
     rounds: game.rounds.map((r) => ({ church: r.church, guess: r.guess && r.guess.map((x) => +x.toFixed(5)), ms: r.ms })),
   };
   let entry;
@@ -442,6 +459,7 @@ function bind() {
     panos.hide();
     showView(false);
   });
+  $('hint-btn').addEventListener('click', useHint);
   $('swap').addEventListener('click', () => showView(!inPhotos));
   for (const type of ['pointerenter', 'pointermove']) $('guess').addEventListener(type, () => { takeFocus(); growMap(); });
   $('guess').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !e.buttons) shrinkMap(600); });

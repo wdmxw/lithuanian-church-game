@@ -1,4 +1,6 @@
 // Maps: MapLibre with free OpenFreeMap tiles (no key needed).
+import { kmOffset } from './scoring.js';
+
 const maplibregl = globalThis.maplibregl;
 export const LITHUANIA = [[20.9, 53.88], [26.9, 56.46]];
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/bright';
@@ -57,6 +59,30 @@ export function showLithuania(map) {
   map.jumpTo(map.cameraForBounds(LITHUANIA, { padding: 8 }));
 }
 
+/** Shows the hint circle, or removes it when there is none. */
+export function drawCircle(map, circle) {
+  const ring = circle ? Array.from({ length: 73 }, (_, i) => {
+    const [north, east] = kmOffset(circle.lat, circle.km, (i % 72) * 5 * Math.PI / 180);
+    return [circle.lng + east, circle.lat + north];
+  }) : null;
+  const data = { type: 'FeatureCollection', features: ring ? [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } }] : [] };
+  const turn = (map.circleTurn = Symbol());
+  map.ready.then(() => {
+    if (turn !== map.circleTurn) return;
+    const src = map.getSource('hint');
+    if (src) return src.setData(data);
+    if (!ring) return;
+    map.addSource('hint', { type: 'geojson', data });
+    map.addLayer({ id: 'hint-fill', type: 'fill', source: 'hint', paint: { 'fill-color': '#7950e5', 'fill-opacity': 0.14 } });
+    map.addLayer({ id: 'hint-line', type: 'line', source: 'hint', paint: { 'line-color': '#7950e5', 'line-width': 3 } });
+  });
+}
+export function showCircle(map, { lat, lng, km }) {
+  const [north] = kmOffset(lat, km, 0);
+  const [, east] = kmOffset(lat, km, Math.PI / 2);
+  map.jumpTo(map.cameraForBounds([[lng - east, lat - north], [lng + east, lat + north]], { padding: 16 }));
+}
+
 export async function createMap(container, { interactive = true } = {}) {
   const map = new maplibregl.Map({
     container,
@@ -78,7 +104,8 @@ export async function createMap(container, { interactive = true } = {}) {
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
   map.touchZoomRotate.disableRotation();
   map.keyboard.disable();
-  map.ready = new Promise((resolve) => map.once('load', resolve));
+  // Lines and circles can be added as soon as the style is in, before the tiles are.
+  map.ready = new Promise((resolve) => map.once('style.load', resolve));
   // Keep the copyright line folded behind its (i) button on this small map.
   map.once('load', () => map.getContainer().querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'));
   return map;

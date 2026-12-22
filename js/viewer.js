@@ -4,7 +4,6 @@ export class PhotoViewer {
     this.root = root;
     this.img = root.querySelector('.photo-img');
     this.back = root.querySelector('.photo-back');
-    this.locked = false;
     this.pointers = new Map();
     this.view = { s: 1, x: 0, y: 0 };
     root.addEventListener('pointerdown', (e) => this.#down(e));
@@ -12,18 +11,15 @@ export class PhotoViewer {
     for (const t of ['pointerup', 'pointercancel']) root.addEventListener(t, (e) => this.#up(e));
     root.addEventListener('wheel', (e) => {
       e.preventDefault();
-      if (this.locked) return;
       this.zoom(Math.exp(-Math.max(-100, Math.min(100, e.deltaY)) * 0.0025), e.clientX, e.clientY);
     }, { passive: false });
-    root.addEventListener('dblclick', (e) => !this.locked && this.zoom(1.8, e.clientX, e.clientY, true));
+    root.addEventListener('dblclick', (e) => this.zoom(1.8, e.clientX, e.clientY, true));
     new ResizeObserver(() => this.reset()).observe(root);
   }
 
   /** Resolves when the photo is on screen. Rejects if it cannot be loaded. */
-  async show(src, { locked = false } = {}) {
+  async show(src) {
     const token = (this.token = Symbol());
-    this.locked = locked;
-    this.root.classList.toggle('locked', locked);
     this.root.classList.add('loading');
     const pre = new Image();
     pre.src = src;
@@ -49,22 +45,15 @@ export class PhotoViewer {
     return { fit: Math.min(w / iw, h / ih), cover: Math.max(w / iw, h / ih) };
   }
 
-  /** Start view: fills the screen, or shows the whole photo when it cannot be moved. */
+  /** Start view: fills the screen. */
   reset(animate = false) {
     if (!this.size) return;
-    const { fit, cover } = this.#scales();
-    this.view = { s: this.locked ? fit : cover, x: 0, y: 0 };
+    this.view = { s: this.#scales().cover, x: 0, y: 0 };
     this.#draw(animate);
   }
 
-  get canPan() {
-    if (!this.size || this.locked) return false;
-    const { fit, cover } = this.#scales();
-    return cover / fit > 1.15;
-  }
-
   zoom(factor, cx, cy, animate = false) {
-    if (!this.size || this.locked) return;
+    if (!this.size) return;
     const r = this.root.getBoundingClientRect();
     const px = (cx ?? r.left + r.width / 2) - r.left - r.width / 2;
     const py = (cy ?? r.top + r.height / 2) - r.top - r.height / 2;
@@ -86,7 +75,7 @@ export class PhotoViewer {
   }
 
   #down(e) {
-    if (this.locked || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     this.root.setPointerCapture(e.pointerId);
     this.pointers.set(e.pointerId, [e.clientX, e.clientY]);
     this.root.classList.add('grabbing');

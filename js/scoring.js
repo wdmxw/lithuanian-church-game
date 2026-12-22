@@ -11,10 +11,8 @@ export const MAP_SIZE_KM = 466;
 // Guesses this close get full points.
 export const PERFECT_KM = 0.1;
 
-export const MODES = {
-  moving: { name: 'Look around', hint: 'Turn 360° and zoom. Some places have arrows to walk along' },
-  nmpz: { name: 'NMPZ', hint: 'One fixed view: no moving, panning or zooming' },
-};
+// The hint, once per game: a circle on the map with the church somewhere inside.
+export const HINT_KM = 40;
 export const TIME_LIMITS = [0, 10, 30, 60, 120, 300]; // seconds, 0 = none
 
 export function distanceKm([lat1, lng1], [lat2, lng2]) {
@@ -52,6 +50,17 @@ export function scoreGuess(guess, church) {
   return { km, points: points(km) };
 }
 
+/** A circle around the church, moved off centre so its middle is not the answer. */
+export function hintCircle(church, random = Math.random) {
+  const off = HINT_KM * 0.85 * Math.sqrt(random());
+  const [north, east] = kmOffset(church.lat, off, random() * 2 * Math.PI);
+  return { lat: church.lat + north, lng: church.lng + east, km: HINT_KM };
+}
+/** Degrees of latitude and longitude for a distance in a direction. */
+export function kmOffset(lat, km, angle) {
+  return [(km * Math.cos(angle)) / 111.2, (km * Math.sin(angle)) / (111.2 * Math.cos((lat * Math.PI) / 180))];
+}
+
 export function cleanName(name) {
   return String(name ?? '')
     .normalize('NFC')
@@ -71,7 +80,6 @@ export function buildEntry(raw, churches, date = new Date()) {
   if (typeof raw.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id)) fail('Result id is invalid.');
   const name = cleanName(raw.name);
   if (!name || [...name].length > 20) fail('Name must be 1 to 20 characters.');
-  if (!Object.hasOwn(MODES, raw.mode)) fail('Unknown game mode.');
   if (!TIME_LIMITS.includes(raw.limit)) fail('Unknown time limit.');
   if (!Array.isArray(raw.rounds) || raw.rounds.length !== ROUNDS) fail(`A game has ${ROUNDS} rounds.`);
 
@@ -98,7 +106,7 @@ export function buildEntry(raw, churches, date = new Date()) {
     timeMs += r.ms;
     return { church: church.id, guess, points: pts, ms: r.ms };
   });
-  return { id: raw.id, name, score, timeMs, mode: raw.mode, limit: raw.limit, date: date.toISOString(), rounds };
+  return { id: raw.id, name, score, timeMs, limit: raw.limit, date: date.toISOString(), rounds };
 }
 
 export function rank(a, b) {

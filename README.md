@@ -48,8 +48,8 @@ The file keeps the best 1,000 results.
 |---|---|
 | Points | `5000 × e^(-10 × distance / 466 km)`, where 466 km is the diagonal of Lithuania |
 | Full points | within 100 m |
-| Look around | turn 360° and zoom; some places also have arrows to walk along |
-| NMPZ | one fixed view |
+| View | turn 360° and zoom; some places also have arrows to walk along |
+| Hint | once per game: a circle on the map, 40 km in radius, with the church somewhere inside; costs no points |
 | Time runs out | your pin is submitted; no pin means 0 points |
 | Equal scores | the faster player is higher |
 
@@ -65,7 +65,7 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
 
 - Google's card with the address would give the answer away, so the game places it just above the edge of the screen. Google's logo and copyright line stay visible. The [Google Maps terms](https://www.google.com/help/terms_maps/) do not clearly allow covering part of the frame.
 - Google can change or remove a view at any time. The photos are the spare.
-- Google's frame has its own walking arrows, which cannot be switched off. That is why there is no "No move" mode.
+- Google's frame has its own walking arrows, which cannot be switched off.
 
 ## Add a church
 

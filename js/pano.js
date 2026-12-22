@@ -42,10 +42,8 @@ export class PanoViewer {
   }
 
   /** Resolves with true when the view is on screen. Rejects if it does not load. */
-  async show(pano, { locked = false } = {}) {
+  async show(pano) {
     const token = (this.token = Symbol());
-    this.box.inert = locked;
-    this.root.classList.toggle('locked', locked);
     this.root.classList.add('has-pano', 'loading');
     const f = this.preload(pano);
     this.#keepOnly(pano.id);

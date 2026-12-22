@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { MAX_POINTS, MAX_ENTRIES, addEntry, buildEntry, chooseChurches, distanceKm, points, scoreGuess } from '../js/scoring.js';
+import { MAX_POINTS, MAX_ENTRIES, HINT_KM, addEntry, buildEntry, chooseChurches, distanceKm, hintCircle, points, scoreGuess } from '../js/scoring.js';
 import { panoLink, panoSrc } from '../js/pano.js';
 import { githubRepo } from '../js/config.js';
 import { parseIssue } from '../scripts/process-scores.mjs';
@@ -11,7 +11,7 @@ import { createServer } from '../server.mjs';
 
 const { churches } = JSON.parse(fs.readFileSync(new URL('../data/churches.json', import.meta.url)));
 const result = (over = {}) => ({
-  id: 'abcdef0123456789', name: 'Ona', mode: 'moving', limit: 0,
+  id: 'abcdef0123456789', name: 'Ona', limit: 0,
   rounds: churches.slice(0, 5).map((c) => ({ church: c.id, guess: [c.lat, c.lng], ms: 1000 })), ...over,
 });
 
@@ -55,6 +55,17 @@ test('360° addresses', () => {
   assert.match(panoLink(pano), /^https:\/\/www\.google\.com\/maps\/.*pano=AbC-123_x\.$/);
 });
 
+test('the hint circle always holds the church, but not in its middle', () => {
+  let near = 0;
+  for (const c of churches) for (let i = 0; i < 50; i++) {
+    const circle = hintCircle(c);
+    const km = distanceKm([circle.lat, circle.lng], [c.lat, c.lng]);
+    assert.ok(circle.km === HINT_KM && km < HINT_KM * 0.9, `${c.name}: ${km}`);
+    near += km < 5;
+  }
+  assert.ok(near / (churches.length * 50) < 0.05);
+});
+
 test('games have five churches, spread out and not repeated', () => {
   const make = (n, town) => Array.from({ length: n }, (_, i) => ({ id: town + i, town }));
   assert.equal(new Set(chooseChurches(make(9, 'Vilnius'))).size, 5); // one town only
@@ -81,7 +92,7 @@ test('results are re-scored and a sent total is ignored', () => {
 test('bad results are refused', () => {
   const bad = (over, re) => assert.throws(() => buildEntry(result(over), churches), re);
   bad({ name: '' }, /Name/); bad({ name: 'x'.repeat(21) }, /Name/);
-  bad({ mode: 'constructor' }, /mode/); bad({ limit: 7 }, /limit/); bad({ id: '../x' }, /id/);
+  bad({ limit: 7 }, /limit/); bad({ id: '../x' }, /id/);
   bad({ rounds: result().rounds.slice(1) }, /5 rounds/);
   bad({ rounds: Array(5).fill(result().rounds[0]) }, /twice/);
   bad({ rounds: result().rounds.map((r) => ({ ...r, guess: ['1', 2] })) }, /guess/);

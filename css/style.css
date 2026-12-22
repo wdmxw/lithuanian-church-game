@@ -99,7 +99,6 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 #game { position: fixed; inset: 0; overflow: hidden; background: #000; user-select: none; -webkit-user-select: none; }
 .photo { position: absolute; inset: 0; isolation: isolate; overflow: hidden; touch-action: none; cursor: grab; }
 .photo.grabbing { cursor: grabbing; }
-.photo.locked { cursor: default; }
 .photo-back { position: absolute; inset: -40px; background: center / cover; filter: blur(28px) brightness(.45); }
 .photo-img { position: absolute; left: 50%; top: 50%; max-width: none; transform-origin: center; will-change: transform; pointer-events: none; transition: opacity .2s; }
 .photo.loading .photo-img { opacity: .25; }
@@ -107,8 +106,7 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 .pano { position: absolute; inset: 0; overflow: hidden; }
 .pano iframe { position: absolute; left: 0; top: calc(-1 * var(--card)); width: 100%; height: calc(100% + var(--card)); border: 0; opacity: 0; pointer-events: none; transition: opacity .25s; }
 .pano iframe.on { opacity: 1; pointer-events: auto; z-index: 1; }
-.photo.loading .pano iframe, .photo.locked .pano iframe { pointer-events: none; }
-.photo.loading .pano iframe { opacity: 0; }
+.photo.loading .pano iframe { opacity: 0; pointer-events: none; }
 .spinner { display: none; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; z-index: 2; border: 5px solid rgb(255 255 255 / .25); border-top-color: #fff; border-radius: 50%; animation: spin .9s linear infinite; }
 .photo.loading .spinner { display: block; }
 @keyframes spin { to { transform: rotate(1turn); } }
@@ -124,14 +122,18 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 
 .round-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(16 16 28 / .72); }
 .round-btn:hover { background: rgb(16 16 28 / .95); }
-.round-btn svg, .guess-tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.round-btn svg, .guess-tools svg, .hint-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .swap { font-size: .72rem; font-weight: 800; }
 .quit { position: absolute; left: 16px; top: calc(16px + var(--safe-t)); z-index: 5; }
-.tools { position: absolute; left: 16px; bottom: calc(24px + var(--safe-b)); display: grid; gap: 8px; }
+.tools { position: absolute; left: 16px; bottom: calc(24px + var(--safe-b)); display: grid; justify-items: start; gap: 8px; }
+.hint-btn { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 44px; background: var(--yellow); color: #1c1c28; font-weight: 900; font-style: italic; box-shadow: 0 3px 10px rgb(0 0 0 / .35); }
+.hint-btn:hover { filter: brightness(1.08); }
+.hint-btn:disabled { opacity: .5; cursor: default; }
+.hint-btn[hidden] { display: none; }
 .photo-nav { position: absolute; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 40px; background: rgb(16 16 28 / .72); font-weight: 800; font-variant-numeric: tabular-nums; }
 .photo-nav .round-btn { background: none; }
 .photo-nav .round-btn:hover { background: rgb(255 255 255 / .15); }
-.toast { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); padding: 10px 20px; border-radius: 40px; background: rgb(16 16 28 / .85); font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.toast { position: absolute; left: 50%; top: calc(84px + var(--safe-t)); transform: translateX(-50%); z-index: 8; white-space: nowrap; padding: 10px 20px; border-radius: 40px; background: rgb(16 16 28 / .85); font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .toast.on { opacity: 1; }
 
 /* The space on the right belongs to Google's compass and zoom buttons. */
