@@ -2,7 +2,7 @@ import { LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseC
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
-import { addNewest, loadLeaderboard, local, postToServer, rememberUpload, sendOnline, uploadMethod } from './store.js';
+import { addNewest, agreeToCount, countGame, loadLeaderboard, local, newId, playerChoice, postToServer, refuseToCount, rememberUpload, sendOnline, uploadMethod } from './store.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -39,9 +39,11 @@ function route() {
   if (name === 'game') return game ? show('game') : void (location.hash = '#/');
   if (name === 'leaderboard') { show('leaderboard'); return drawBoard(); }
   if (name === 'credits') { show('credits'); return drawCredits(); }
+  if (name === 'privacy') { show('privacy'); return drawChoice(); }
   // No '#/' at the end, so that people copy and share the clean link.
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   show('home');
+  drawChoice();
   const saved = savedGame();
   $('resume').hidden = !saved;
   if (saved) $('resume').textContent = isFinished(saved)
@@ -129,6 +131,24 @@ function drawCredits() {
   $('credit-list').append(...churches.map((c) => el('div', {}, el('h3', { textContent: c.name }), ...c.photos.map((p) => el('p', {}, ...creditNodes(p))))));
 }
 
+/* ---------- Counting players, only if they agree ---------- */
+
+function drawChoice() {
+  const choice = playerChoice();
+  $('count-me').hidden = choice !== null || method !== 'online';
+  $('choice-now').textContent = choice === null || choice === 'no' ? 'You are not counted as a player.' : 'You are counted as a player.';
+  $('choice-yes').hidden = !(choice === null || choice === 'no');
+  $('choice-no').hidden = choice === 'no';
+  $('choice-no').textContent = choice === null ? 'No thanks' : 'Stop and delete my count';
+}
+async function choose(yes) {
+  $('choice-error').textContent = '';
+  try {
+    if (yes) agreeToCount(); else await refuseToCount();
+  } catch { $('choice-error').textContent = 'Your count could not be deleted. Check your connection and try again.'; }
+  drawChoice();
+}
+
 /* ---------- Game ---------- */
 
 let game = null;
@@ -156,16 +176,13 @@ function pickChurches() {
   return picked;
 }
 
-function newId() {
-  return Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
-}
-
 function newGame() {
   game = {
-    id: newId(), level: settings.level, limit: settings.limit, index: 0, hint: null,
+    id: newId(), level: settings.level, limit: settings.limit, index: 0, hint: null, counted: true,
     rounds: pickChurches().map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
   };
   saveGame();
+  countGame('start', game.level);
   openGame();
 }
 
@@ -326,6 +343,7 @@ function finishRound() {
   if (game.limit) r.ms = Math.min(r.ms, game.limit * 1000);
   clearInterval(ticker);
   saveGame();
+  if (game.counted && isFinished(game)) countGame('finish', game.level);
   closeMap();
   showRoundResult();
 }
@@ -488,6 +506,8 @@ function bind() {
   $('guess-btn').addEventListener('click', () => current().guess && finishRound());
   $('next').addEventListener('click', nextRound);
   $('again').addEventListener('click', newGame);
+  for (const id of ['count-yes', 'choice-yes']) $(id).addEventListener('click', () => choose(true));
+  for (const id of ['count-no', 'choice-no']) $(id).addEventListener('click', () => choose(false));
   $('save').addEventListener('submit', upload);
   $('quit').addEventListener('click', () => { location.hash = '#/'; });
   $('open-map').addEventListener('click', openMap);
@@ -541,5 +561,6 @@ async function start() {
   drawSetup();
   route();
   method = await uploadMethod();
+  drawChoice();
 }
 start();

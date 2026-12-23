@@ -12,16 +12,18 @@ import vm from 'node:vm';
 import { CONFIG } from '../js/config.js';
 
 /** Runs the Google script here, with stand-ins for Google's services. */
-function inbox() {
+function inbox(clock = { now: Date.now() }) {
   const props = new Map();
   const store = { getProperties: () => Object.fromEntries(props), getProperty: (k) => props.get(k) ?? null, setProperties: (o) => Object.entries(o).forEach(([k, v]) => props.set(k, v)), deleteProperty: (k) => props.delete(k) };
   const context = vm.createContext({
+    Date: class extends Date { constructor(...a) { super(...(a.length ? a : [clock.now])); } static now() { return clock.now; } },
+    Utilities: { formatDate: (d, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d) },
     PropertiesService: { getScriptProperties: () => store },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text) => ({ setMimeType: () => text }) },
   });
   vm.runInContext(fs.readFileSync(path.join(root, 'scripts/upload-inbox.gs'), 'utf8'), context);
-  return { props, post: (contents) => JSON.parse(context.doPost({ postData: { contents } })), get: () => JSON.parse(context.doGet()) };
+  return { props, post: (contents) => JSON.parse(context.doPost({ postData: { contents } })), get: (parameter = {}) => JSON.parse(context.doGet({ parameter })) };
 }
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -114,4 +116,34 @@ test('the upload inbox stays small and keeps the newest results', () => {
   // Old ones go when a new one comes.
   box.props.set('r1', raw(999)); box.post(raw(500));
   assert.ok(!box.props.has('r1'));
+});
+
+test('games and players are counted, without names or player numbers in the stats', () => {
+  const clock = { now: Date.parse('2026-12-23T12:00:00Z') };
+  const box = inbox(clock);
+  const send = (count, level, player) => box.post(JSON.stringify({ count, level, player }));
+  const stats = () => box.get({ stats: '1' });
+  assert.equal(stats().players.count, 0);
+  const ona = 'a'.repeat(24), jonas = 'b'.repeat(24);
+  for (const args of [['start', 'easy'], ['finish', 'easy'], ['start', 'hard', ona], ['finish', 'hard', ona], ['start', 'easy', ona], ['finish', 'medium', jonas]]) assert.deepEqual(send(...args), { ok: true });
+  clock.now += 86_400_000;
+  send('start', 'easy', ona);
+  let s = stats();
+  assert.deepEqual(s.total, { start: { easy: 3, hard: 1 }, finish: { easy: 1, hard: 1, medium: 1 } });
+  assert.deepEqual(Object.keys(s.days), ['2026-12-23', '2026-12-24']);
+  assert.deepEqual(s.players, { count: 2, today: 1, cameBack: 1, started: 4, finished: 2, most: 3, groups: { 1: 1, '2-4': 1, '5-9': 0, '10+': 0 } });
+  assert.ok(!JSON.stringify(s).includes(ona));
+  assert.deepEqual(box.get().results, []); // counts are not results
+  for (const bad of [['start', 'extreme'], ['win', 'easy'], ['start', 'easy', 'Ona'], ['start', 'easy', null], ['forget'], ['start', '__proto__']]) assert.ok(send(...bad).error, String(bad));
+  // Changing one's mind deletes the player, not the totals.
+  assert.deepEqual(send('forget', undefined, ona), { ok: true });
+  assert.equal(stats().players.count, 1);
+  assert.equal(stats().total.start.easy, 3);
+  // Uploads still work next to the counts, and old counts are cleared.
+  assert.deepEqual(box.post(JSON.stringify({ id: 'player000001', name: 'A', rounds: [] })), { ok: true });
+  clock.now += 400 * 86_400_000;
+  send('start', 'easy');
+  s = stats();
+  assert.equal(s.players.count, 0); assert.equal(Object.keys(s.days).length, 1); assert.equal(s.total.start.easy, 4);
+  assert.equal(box.get().results.length, 1);
 });

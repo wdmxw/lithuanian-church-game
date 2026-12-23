@@ -58,6 +58,39 @@ export async function sendOnline(raw) {
   if (!j.ok) throw new Error(j.error || 'The result could not be saved. Press Upload again.');
 }
 
+/* The counter. Everyone's games are added to the totals without saying who played.
+   Only players who said yes also send a random number, kept in this browser. */
+
+export const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+/** The answer to "Can we count you?": null (not asked yet), 'no', or the player's random number. */
+export const playerChoice = () => local.get('player', null);
+const playerNumber = () => (/^[a-f0-9]{24}$/.test(playerChoice()) ? playerChoice() : undefined);
+
+/** Counts a game as 'start' or 'finish'. Never gets in the way of the game. */
+export function countGame(what, level) {
+  return sendCount({ count: what, level, player: playerNumber() }).catch(() => {});
+}
+export function agreeToCount() { if (!playerNumber()) local.set('player', newId()); }
+/** Says no, and deletes what was counted under the number. */
+export async function refuseToCount() {
+  const player = playerNumber();
+  if (player) await sendCount({ count: 'forget', player });
+  local.set('player', 'no');
+}
+async function sendCount(body) {
+  if (!repo || !CONFIG.uploadUrl) return;
+  const r = await fetch(CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify(body), keepalive: true, signal: AbortSignal.timeout(30_000) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error);
+}
+/** The totals, for stats.html. */
+export async function loadStats() {
+  const r = await fetch(`${CONFIG.uploadUrl}?stats=1`, { signal: AbortSignal.timeout(30_000) });
+  const j = await r.json();
+  if (!j.total) throw new Error('No stats');
+  return j;
+}
+
 export async function postToServer(raw) {
   const r = await fetch('api/scores', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(raw) });
   const j = await r.json().catch(() => ({}));

@@ -74,6 +74,14 @@
       <div id="top-scores"></div>
     </section>
   </div>
+  <section class="card count-me" id="count-me" aria-labelledby="count-title" hidden>
+    <div>
+      <h2 id="count-title">Can we count you as a player?</h2>
+      <p class="sub">Your browser gets a random number, so we can see how many people play and how often. No name, no IP address. You can play either way. <a href="#/privacy">Details</a></p>
+    </div>
+    <div class="count-buttons"><button class="btn purple" id="count-yes" type="button">Yes</button><button class="btn purple" id="count-no" type="button">No thanks</button></div>
+  </section>
+  <p class="foot"><a href="#/privacy">Privacy</a></p>
 </main>
 
 <main id="leaderboard" class="screen">
@@ -93,6 +101,40 @@
       <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, drawn with <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a>. Church locations from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Font: Nunito Sans.</p>
       <p>A fan-made game inspired by GeoGuessr. Not connected to GeoGuessr AB.</p>
       <details><summary>Photo list (shows the answers)</summary><div id="credit-list"></div></details>
+    </section>
+  </div>
+</main>
+
+<main id="privacy" class="screen">
+  <div class="page">
+    <h1>Privacy</h1>
+    <section class="card">
+      <h2>Counting players, if you agree</h2>
+      <p>If you say yes, your browser keeps a random number and sends it when you start and finish a game. Stored with it: how many games you started and finished, and the first and last day you played. It shows how many people play and how often. Your name, IP address and guesses are not stored with it.</p>
+      <p>It is deleted about a year after your last game, or straight away if you press the button below.</p>
+      <p><b id="choice-now"></b></p>
+      <p class="count-buttons"><button class="btn purple" id="choice-yes" type="button">Yes, count me</button><button class="btn purple" id="choice-no" type="button">No thanks</button></p>
+      <p class="hint error" id="choice-error" role="status"></p>
+    </section>
+    <section class="card">
+      <h2>Counting games</h2>
+      <p>Every game started and finished adds one to a total for its level and day. Nothing says who played it.</p>
+    </section>
+    <section class="card">
+      <h2>Leaderboard</h2>
+      <p>If you press Upload, the name you typed, your guesses, times and the date become public in the <a href="https://github.com/wdmxw/lithuanian-church-game" target="_blank" rel="noopener">game's files on GitHub</a>. Use a nickname if you like.</p>
+    </section>
+    <section class="card">
+      <h2>In your browser</h2>
+      <p>Your current game, settings, recent churches and answer to the question above are kept in this browser so the game works. Clearing the site's data removes them.</p>
+    </section>
+    <section class="card">
+      <h2>Other companies</h2>
+      <p>The game is hosted by GitHub, the counts and new results are kept with Google, the 360° views come from Google Maps and the map from OpenFreeMap. Like any website you visit, they see your IP address. Google may also use cookies in its 360° views.</p>
+    </section>
+    <section class="card">
+      <h2>Questions and requests</h2>
+      <p>The game is made by <a href="https://github.com/wdmxw" target="_blank" rel="noopener">wdmxw</a>. To see, correct or delete something about you, <a href="https://github.com/wdmxw/lithuanian-church-game/issues" target="_blank" rel="noopener">write on GitHub</a> (public, so leave out private details). You can also complain to the Lithuanian <a href="https://vdai.lrv.lt" target="_blank" rel="noopener">State Data Protection Inspectorate</a>.</p>
     </section>
   </div>
 </main>

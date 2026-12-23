@@ -51,6 +51,18 @@ Changing the total does nothing, because points are always recalculated. Someone
 
 Each level has its own leaderboard. The file keeps the best 500 results of each.
 
+## Game stats
+
+Open `stats.html` on the game's address. It shows games started and finished, by level and day, and how many different players there are and how much they play. The page is not linked anywhere, but anyone with the address can open it. It only shows totals.
+
+The same Google script does the counting:
+
+- **Games** are counted for everyone and without anything that says who played.
+- **Players** are counted only if they say yes to the question on the home page. Their browser then keeps a random number, stored with the number of games and the first and last day played. They can stop and delete it on the Privacy page. Unused numbers are deleted after about a year.
+- **IP addresses are not used.** In the EU they can be personal data, Google's script cannot see them, and people on the same Wi-Fi share one.
+
+Anyone can send made-up counts, so treat the numbers as a good estimate. For your own copy, change the links and contact on the Privacy page in `index.html`.
+
 ## Rules
 
 | | |
@@ -109,9 +121,10 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
 - `index.html`, `css/`, `js/`: the game
 - `data/churches.json`, `photos/`: the churches
 - `data/leaderboard.json`: the results
+- `stats.html`: the game counts
 - `share.jpg`: the picture shown when the link is shared; its address is in `index.html`, so change it there in your own copy
 - `server.mjs`: local server
-- `.github/workflows/leaderboard.yml`, `scripts/process-scores.mjs`, `scripts/upload-inbox.gs`: online uploads
+- `.github/workflows/leaderboard.yml`, `scripts/process-scores.mjs`, `scripts/upload-inbox.gs`: online uploads and counts
 - `test/`: run with `npm test`
 
 ## Credits
