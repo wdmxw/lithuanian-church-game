@@ -63,6 +63,17 @@ The same Google script does the counting:
 
 Anyone can send made-up counts, so treat the numbers as a good estimate. For your own copy, change the links and contact on the Privacy page in `index.html`.
 
+## Daily challenge
+
+- Everyone gets the same five churches in the same order, new at midnight in Lithuania. The hint circle is the same too.
+- 1 minute for each church, one hint, one try.
+- One of the first two churches is super easy: those marked `"famous": true` in `data/churches.json`. Of the other four at least two are medium, and on a third of the days one is hard. The rest are easy or medium.
+- Each day has its own leaderboard. The file keeps the last 14 days.
+
+The try is remembered in the player's browser from the moment they press Play, and each name can be on a day's leaderboard once. Someone who uses another device, a private window or clears the site's data can still play again. Only accounts could prevent that.
+
+The churches are worked out from the date and the church list, so nothing has to be set each day. Adding, removing or changing the level of a church changes the coming challenges, and also the one of that day: results from players who had already started can then not be added.
+
 ## Rules
 
 | | |
@@ -114,7 +125,7 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
 }
 ```
 
-`level` is `easy`, `medium` or `hard`: the easiest level the church appears on. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. If the church is far away, add `z`, the zoom, up to about 2. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
+`level` is `easy`, `medium` or `hard`: the easiest level the church appears on. `"famous": true` marks the super easy ones for the daily challenge. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. If the church is far away, add `z`, the zoom, up to about 2. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
 
 ## Files
 

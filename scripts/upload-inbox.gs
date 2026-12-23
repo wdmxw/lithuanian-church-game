@@ -64,7 +64,7 @@ function count(raw) {
   var forget = raw.count === 'forget';
   var hasPlayer = raw.player !== undefined;
   if (['start', 'finish', 'forget'].indexOf(raw.count) < 0 || (hasPlayer && !/^[a-f0-9]{24}$/.test(raw.player)) || (forget && !hasPlayer)
-    || (!forget && ['easy', 'medium', 'hard'].indexOf(raw.level) < 0)) return reply({ error: 'Count is not readable.' });
+    || (!forget && ['easy', 'medium', 'hard', 'daily'].indexOf(raw.level) < 0)) return reply({ error: 'Count is not readable.' });
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return reply({ error: 'Busy.' });
   try {

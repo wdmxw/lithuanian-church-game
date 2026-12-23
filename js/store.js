@@ -1,6 +1,6 @@
 // Leaderboard reading and uploading, plus things kept in this browser.
 import { CONFIG, githubRepo } from './config.js';
-import { newResults, rank } from './scoring.js';
+import { addEntry, newResults, rank } from './scoring.js';
 
 const KEY = 'kur-baznycia:';
 export const local = {
@@ -39,9 +39,9 @@ export async function loadLeaderboard() {
 export async function addNewest(board, churches) {
   if (!repo || !CONFIG.uploadUrl) return board;
   const r = await fetch(CONFIG.uploadUrl, { signal: AbortSignal.timeout(20_000) });
-  const known = new Set(board.entries.map((e) => e.id));
-  const fresh = newResults((await r.json()).results, board, churches).filter((e) => !known.has(e.id));
-  return { ...board, entries: [...board.entries, ...fresh].sort(rank) };
+  const all = { ...board, entries: [...board.entries] };
+  for (const entry of newResults((await r.json()).results, board, churches)) addEntry(all, entry);
+  return all;
 }
 
 export function rememberUpload(entry) {

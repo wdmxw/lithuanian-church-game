@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { CONFIG } from '../js/config.js';
-import { LEVELS, addEntry, buildEntry, newResults } from '../js/scoring.js';
+import { addEntry, buildEntry, levelName, newResults, sameBoard } from '../js/scoring.js';
 
 export const PREFIX = '[score]';
 const BOARD = 'data/leaderboard.json';
@@ -66,9 +66,9 @@ async function main() {
       try {
         const entry = parseIssue(issue.body, churches, new Date(issue.created_at));
         changed = addEntry(board, entry) || changed;
-        const place = board.entries.filter((e) => e.level === entry.level).findIndex((e) => e.id === entry.id) + 1;
+        const place = board.entries.filter((e) => sameBoard(e, entry)).findIndex((e) => e.id === entry.id) + 1;
         return { issue, ok: true, text: place
-          ? `Saved: **${entry.score.toLocaleString('en-US')} points**, currently number ${place} on ${LEVELS[entry.level].name}. It shows in the game within about 5 minutes.`
+          ? `Saved: **${entry.score.toLocaleString('en-US')} points**, currently number ${place} on ${levelName(entry.level)}. It shows in the game within about 5 minutes.`
           : 'The result is valid, but the leaderboard is full and this score is below the last place.' };
       } catch (e) {
         return { issue, ok: false, text: `This result was not added: ${e.message}` };

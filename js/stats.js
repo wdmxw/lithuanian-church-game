@@ -1,5 +1,5 @@
 // The page with the game counts (stats.html).
-import { LEVELS } from './scoring.js';
+import { DAILY, LEVELS } from './scoring.js';
 import { loadStats } from './store.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,7 +20,7 @@ try {
   tiles('players', [[p.count, 'different players'], [p.today, 'played today'], [p.cameBack, 'came back on another day'],
     [p.count ? p.started / p.count : '–', 'games per player'], [p.most, 'most games by one player'],
     ...Object.entries(p.groups).map(([range, n]) => [n, `played ${range.replace('-', '–')} game${range === '1' ? '' : 's'}`])]);
-  table('levels', 'Level', Object.entries(LEVELS).map(([k, l]) => [l.name, total.start[k] ?? 0, total.finish[k] ?? 0]));
+  table('levels', 'Level', Object.entries({ daily: DAILY, ...LEVELS }).map(([k, l]) => [l.name, total.start[k] ?? 0, total.finish[k] ?? 0]));
   table('days', 'Day', Object.entries(days).reverse().map(([d, c]) => [d, sum(c.start), sum(c.finish)]));
   $('note').textContent = 'Counting began when this page was added. Earlier games are not included.';
 } catch (e) {

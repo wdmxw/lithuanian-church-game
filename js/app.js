@@ -1,4 +1,4 @@
-import { LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, hintCircle, isOnLevel, scoreGuess } from './scoring.js';
+import { DAILY, LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, addDays, dailyChurches, dayOf, hintCircle, isOnLevel, levelName, nameTaken, scoreGuess, seeded } from './scoring.js';
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
@@ -44,6 +44,7 @@ function route() {
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   show('home');
   drawChoice();
+  drawDaily();
   const saved = savedGame();
   $('resume').hidden = !saved;
   if (saved) $('resume').textContent = isFinished(saved)
@@ -77,16 +78,18 @@ function drawSetup() {
 
 /* ---------- Leaderboard ---------- */
 
-function boardTable(entries, compact) {
-  if (!entries.length) return el('p', { className: 'empty', textContent: 'No scores on this level yet. Be the first.' });
+function boardTable(entries, compact, empty = 'No scores on this level yet. Be the first.') {
+  if (!entries.length) return el('p', { className: 'empty', textContent: empty });
+  const daily = entries[0].level === 'daily';
   const table = el('table', { className: compact ? 'compact' : '' });
-  if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', 'Player', 'Score', 'Round time', 'Time taken', 'Date'].map((t) => el('th', { textContent: t })))));
+  if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', 'Player', 'Score', ...(daily ? ['Time taken'] : ['Round time', 'Time taken', 'Date'])].map((t) => el('th', { textContent: t })))));
   table.append(el('tbody', {}, ...entries.map((e, i) => {
     const name = el('td', { className: 'name', textContent: e.name });
     const row = el('tr', { className: `place-${i + 1}` }, el('td', { className: 'place', textContent: i + 1 }), name, el('td', { className: 'score', textContent: num(e.score) }));
     if (!compact) row.append(
-      el('td', { textContent: fmtLimit(e.limit) }),
-      el('td', { textContent: fmtClock(e.timeMs / 1000) }), el('td', { textContent: e.date.slice(0, 10) }));
+      ...(daily ? [] : [el('td', { textContent: fmtLimit(e.limit) })]),
+      el('td', { textContent: fmtClock(e.timeMs / 1000) }),
+      ...(daily ? [] : [el('td', { textContent: e.date.slice(0, 10) })]));
     return row;
   })));
   return table;
@@ -96,6 +99,7 @@ const boardError = () => el('p', { className: 'empty', textContent: 'The leaderb
 // Each level has its own leaderboard. The file is read once per visit to a screen, so switching level is instant.
 let entries = null;
 let boardLevel = settings.level;
+const onDay = (day, count) => entries.filter((e) => e.day === day).slice(0, count);
 const onLevel = (level, count) => entries.filter((e) => e.level === level).slice(0, count);
 /** Draws the shared file first, then again with the newest uploads, which take a little longer. */
 async function readBoard(draw, fail) {
@@ -109,15 +113,24 @@ async function readBoard(draw, fail) {
 }
 function drawTopScores() {
   $('top-level').textContent = LEVELS[settings.level].name;
-  if (entries) $('top-scores').replaceChildren(boardTable(onLevel(settings.level, 5), true));
+  if (!entries) return;
+  $('top-scores').replaceChildren(boardTable(onLevel(settings.level, 5), true));
+  $('daily-scores').replaceChildren(boardTable(onDay(dayOf(), 3), true, 'Nobody has uploaded a result today. Be the first.'));
 }
 async function loadTopScores() {
   drawTopScores();
   await readBoard(drawTopScores, () => $('top-scores').replaceChildren(boardError()));
 }
 async function drawBoard() {
-  const draw = () => { if (entries) $('board').replaceChildren(boardTable(onLevel(boardLevel, 100))); };
-  segments($('board-levels'), 'board-level', LEVEL_NAMES, boardLevel, (v) => { boardLevel = v; draw(); });
+  const draw = () => {
+    if (!entries) return;
+    const today = dayOf();
+    $('board').replaceChildren(...(boardLevel === 'daily' ? [
+      el('h2', { textContent: 'Today' }), boardTable(onDay(today, 100), false, 'Nobody has uploaded a result today. Be the first.'),
+      el('h2', { textContent: 'Yesterday' }), boardTable(onDay(addDays(today, -1), 100), false, 'No results.'),
+    ] : [boardTable(onLevel(boardLevel, 100))]));
+  };
+  segments($('board-levels'), 'board-level', [['daily', DAILY.name], ...LEVEL_NAMES], boardLevel, (v) => { boardLevel = v; draw(); });
   draw();
   await readBoard(draw, () => $('board').replaceChildren(boardError()));
 }
@@ -162,7 +175,12 @@ function savedGame() {
   const ok = g && Object.hasOwn(LEVELS, g.level) && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && !(isFinished(g) && g.uploaded);
   return ok ? g : null;
 }
-const saveGame = () => local.set('game', game);
+/** Today's daily challenge, if this browser has started it. It has its own place, so other games do not overwrite it. */
+function savedDaily() {
+  const g = local.get('daily', null);
+  return g?.day === dayOf() && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) ? g : null;
+}
+const saveGame = () => local.set(game.level === 'daily' ? 'daily' : 'game', game);
 const current = () => game.rounds[game.index];
 
 function pickChurches() {
@@ -183,6 +201,43 @@ function newGame() {
   };
   saveGame();
   countGame('start', game.level);
+  openGame();
+}
+
+/** One try a day: a second press goes back to the game that was started. */
+function playDaily() {
+  const today = dayOf();
+  const saved = savedDaily();
+  if (saved) return isFinished(saved) && saved.uploaded ? showDailyBoard() : resumeGame(saved);
+  game = {
+    id: newId(), level: 'daily', day: today, limit: DAILY.limit, index: 0, hint: null, counted: true,
+    rounds: dailyChurches(churches, today).map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
+  };
+  saveGame();
+  countGame('start', game.level);
+  openGame();
+}
+function showDailyBoard() { boardLevel = 'daily'; location.hash = '#/leaderboard'; }
+
+function drawDaily() {
+  const today = dayOf();
+  $('daily').hidden = !dailyChurches(churches, today);
+  const g = savedDaily();
+  const done = g && isFinished(g);
+  // The clock in Lithuania, to count down to the next challenge.
+  const [h, m] = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Vilnius', hour: '2-digit', minute: '2-digit' }).split(':').map(Number);
+  const left = 24 * 60 - h * 60 - m;
+  const wait = left < 60 ? `${left} min` : `${Math.floor(left / 60)} h ${left % 60} min`;
+  $('daily-about').textContent = done ? `You scored ${num(total(g))} today. The next challenge starts in ${wait}.`
+    : g ? 'You have started today\'s challenge. The clock keeps running in the round you are in.'
+      : 'The same five churches for everyone today. One try, 1 minute for each church, one hint.';
+  $('daily-play').textContent = !g ? 'Play today\'s challenge' : !done ? 'Continue' : g.uploaded ? 'See the leaderboard' : 'Upload your result';
+}
+
+function resumeGame(saved) {
+  game = saved;
+  // If the page was closed on a result, carry on with the next round.
+  if (current().done && !isFinished(game)) { game.index = game.rounds.findIndex((r) => !r.done); saveGame(); }
   openGame();
 }
 
@@ -218,7 +273,7 @@ function startRound() {
   $('guess-btn').disabled = true;
   $('guess-btn').textContent = 'Place your pin on the map';
   $('open-map').textContent = 'Open map';
-  $('st-level').textContent = LEVELS[game.level].name;
+  $('st-level').textContent = levelName(game.level);
   $('st-round').textContent = `${game.index + 1} / ${ROUNDS}`;
   $('st-score').textContent = num(total());
   $('timer').hidden = !game.limit;
@@ -241,7 +296,7 @@ function frameMap() {
 function useHint() {
   const r = current();
   if (game.hint || r.done || !r.startedAt) return;
-  game.hint = { round: game.index, circle: hintCircle(byId.get(r.church)) };
+  game.hint = { round: game.index, circle: hintCircle(byId.get(r.church), game.day && seeded(`hint ${game.day} ${r.church}`)) }; // the same for everyone in the daily challenge
   saveGame();
   $('hint-btn').hidden = true;
   drawCircle(guessMap, game.hint.circle);
@@ -406,7 +461,9 @@ function showFinal() {
   $('result').dataset.view = 'final';
   animateNumber($('f-points'), score);
   animateBar($('f-bar'), score / MAX_TOTAL);
-  $('f-sub').textContent = `${LEVELS[game.level].name} level, out of ${num(MAX_TOTAL)}, in ${fmtTime(rounds.reduce((s, r) => s + r.ms, 0))}`;
+  const daily = game.level === 'daily';
+  $('again').hidden = daily;
+  $('f-sub').textContent = `${daily ? 'Daily challenge' : `${levelName(game.level)} level`}, out of ${num(MAX_TOTAL)}, in ${fmtTime(rounds.reduce((s, r) => s + r.ms, 0))}`;
   const padding = phone.matches ? 30 : 70;
   $('f-rounds').replaceChildren(...rounds.map((r) => {
     const { km, points } = scoreGuess(r.guess, r.church);
@@ -436,7 +493,7 @@ async function upload(e) {
   const g = game;
   const name = cleanName($('player').value);
   const raw = {
-    id: game.id, name, level: game.level, limit: game.limit,
+    id: game.id, name, level: game.level, day: game.day, limit: game.limit,
     rounds: game.rounds.map((r) => ({ church: r.church, guess: r.guess && r.guess.map((x) => +x.toFixed(5)), ms: r.ms })),
   };
   let entry;
@@ -446,6 +503,10 @@ async function upload(e) {
   if (method !== 'none') {
     setSaved(true, 'Uploading…');
     try {
+      if (entry.level === 'daily') {
+        const board = await loadLeaderboard().then((b) => addNewest(b, churches)).catch(() => ({ entries: [] }));
+        if (nameTaken(board.entries, entry)) throw new Error('This name has already played today. Use another name.');
+      }
       if (method === 'server') await postToServer(raw);
       else { await sendOnline(raw); rememberUpload(entry); }
     } catch (err) { return saveError(err.message); }
@@ -496,13 +557,11 @@ function setMapSize(step) {
 
 function bind() {
   $('setup').addEventListener('submit', (e) => { e.preventDefault(); newGame(); });
-  $('resume').addEventListener('click', async () => {
-    game = savedGame();
-    if (!game) return;
-    // If the page was closed on a result, carry on with the next round.
-    if (current().done && !isFinished(game)) { game.index = game.rounds.findIndex((r) => !r.done); saveGame(); }
-    openGame();
-  });
+  $('resume').addEventListener('click', () => { const saved = savedGame(); if (saved) resumeGame(saved); });
+  $('daily-play').addEventListener('click', playDaily);
+  $('daily-all').addEventListener('click', () => { boardLevel = 'daily'; });
+  $('top-all').addEventListener('click', () => { boardLevel = settings.level; });
+  setInterval(() => { if (document.body.dataset.screen === 'home') drawDaily(); }, 30_000);
   $('guess-btn').addEventListener('click', () => current().guess && finishRound());
   $('next').addEventListener('click', nextRound);
   $('again').addEventListener('click', newGame);

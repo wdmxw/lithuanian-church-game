@@ -52,9 +52,20 @@
     <h1>Where in Lithuania is this church?</h1>
     <p>Look around in 360°, drop your pin, score up to 25,000.</p>
   </div>
+  <section class="card daily" id="daily" aria-labelledby="daily-title" hidden>
+    <div>
+      <h2 id="daily-title">Daily challenge</h2>
+      <p class="sub" id="daily-about"></p>
+      <button class="btn green big" id="daily-play" type="button">Play today's challenge</button>
+    </div>
+    <div>
+      <div class="card-head"><h3>Today's best</h3><a href="#/leaderboard" id="daily-all">See all</a></div>
+      <div id="daily-scores"></div>
+    </div>
+  </section>
   <div class="home-grid">
     <form id="setup" class="card">
-      <h2>Lithuanian churches</h2>
+      <h2>Free play</h2>
       <p class="sub"><span id="church-count"></span> churches, 5 rounds</p>
       <fieldset>
         <legend>Level</legend>
@@ -70,7 +81,7 @@
       <button class="btn purple" type="button" id="resume" hidden>Continue last game</button>
     </form>
     <section class="card">
-      <div class="card-head"><h2>Top scores: <span id="top-level"></span></h2><a href="#/leaderboard">See all</a></div>
+      <div class="card-head"><h2>Top scores: <span id="top-level"></span></h2><a href="#/leaderboard" id="top-all">See all</a></div>
       <div id="top-scores"></div>
     </section>
   </div>
@@ -126,7 +137,7 @@
     </section>
     <section class="card">
       <h2>In your browser</h2>
-      <p>Your current game, settings, recent churches and answer to the question above are kept in this browser so the game works. Clearing the site's data removes them.</p>
+      <p>Your current game, today's daily challenge (so that everyone gets one try), settings, recent churches and answer to the question above are kept in this browser so the game works. Clearing the site's data removes them.</p>
     </section>
     <section class="card">
       <h2>Other companies</h2>

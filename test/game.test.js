@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { MAX_POINTS, MAX_ENTRIES, HARD_MAX, HARD_MIN, HINT_KM, LEVELS, addEntry, buildEntry, chooseChurches, distanceKm, hintCircle, isOnLevel, points, scoreGuess } from '../js/scoring.js';
+import { DAILY, HARD_MAX, HARD_MIN, HINT_KM, LEVELS, MAX_ENTRIES, MAX_POINTS, addDays, addEntry, buildEntry, chooseChurches, dailyChurches, dayOf, distanceKm, hintCircle, isOnLevel, nameTaken, newResults, points, scoreGuess, seeded } from '../js/scoring.js';
 import { panoLink, panoSrc } from '../js/pano.js';
 import { githubRepo } from '../js/config.js';
 import { parseIssue } from '../scripts/process-scores.mjs';
@@ -187,4 +187,60 @@ test('local server saves results and protects files', async (t) => {
   assert.equal((await post('nonsense')).status, 400);
   assert.equal((await post(JSON.stringify(result()), 'text/plain')).status, 415);
   assert.equal(JSON.parse(fs.readFileSync(boardFile)).entries.length, 12);
+});
+
+test('the daily challenge follows its rules every day', () => {
+  let hard = 0, first = 0;
+  const last = new Map();
+  const seen = new Set();
+  const days = 1500;
+  for (let i = 0; i < days; i++) {
+    const day = addDays(DAILY.from, i);
+    const g = dailyChurches(churches, day);
+    assert.equal(new Set(g).size, 5, day);
+    const famous = g.filter((c) => c.famous);
+    assert.equal(famous.length, 1, day); assert.ok(g.indexOf(famous[0]) < 2, day);
+    const count = (level) => g.filter((c) => c.level === level && !c.famous).length;
+    assert.ok(count('medium') >= 2 && count('hard') <= 1, day);
+    const towns = {}; for (const c of g) assert.ok((towns[c.town] = (towns[c.town] ?? 0) + 1) <= 2, day);
+    for (const c of g) { assert.ok(!last.has(c) || i - last.get(c) >= 4, `${day}: ${c.name} again`); last.set(c, i); seen.add(c); }
+    hard += count('hard'); first += g[0] === famous[0];
+  }
+  assert.ok(Math.abs(hard / days - 1 / 3) < 0.04, String(hard / days));
+  assert.ok(Math.abs(first / days - 0.5) < 0.05);
+  assert.equal(seen.size, churches.length);
+  // The same for everyone: whichever day is asked for first, and whatever order the list is in.
+  const day = addDays(DAILY.from, 40);
+  assert.deepEqual(dailyChurches([...churches].reverse(), day).map((c) => c.id), dailyChurches(churches, day).map((c) => c.id));
+  for (const bad of ['2020-01-01', '2027-13-45', 'x', undefined]) assert.equal(dailyChurches(churches, bad), null);
+  // The hint circle too.
+  assert.deepEqual(hintCircle(churches[0], seeded('a')), hintCircle(churches[0], seeded('a')));
+});
+
+test('daily results: right churches, right day, one per name', () => {
+  // Midnight in Lithuania is 22:00 UTC in winter.
+  assert.equal(dayOf(new Date('2026-12-24T21:59:00Z')), '2026-12-24');
+  assert.equal(dayOf(new Date('2026-12-24T22:00:00Z')), '2026-12-25');
+  const now = new Date('2026-12-28T12:00:00Z');
+  const make = (day, over = {}) => ({ id: 'dailydaily001', name: 'Ona', level: 'daily', day, limit: 60, rounds: dailyChurches(churches, day).map((c) => ({ church: c.id, guess: [c.lat, c.lng], ms: 1000 })), ...over });
+  const e = buildEntry(make('2026-12-28'), churches, now);
+  assert.equal(e.score, 25000); assert.equal(e.day, '2026-12-28');
+  assert.equal(buildEntry(make('2026-12-27'), churches, now).day, '2026-12-27');
+  const bad = (raw, re) => assert.throws(() => buildEntry(raw, churches, now), re);
+  bad(make('2026-12-26'), /over/); bad(make('2026-12-29'), /over/); bad({ ...make('2026-12-28'), day: undefined }, /over/);
+  bad(make('2026-12-28', { limit: 0 }), /time limit/);
+  bad(make('2026-12-28', { rounds: make('2026-12-27').rounds }), /not the churches/);
+  bad(make('2026-12-28', { rounds: make('2026-12-28').rounds.reverse() }), /not the churches/);
+  const board = { entries: [] };
+  const add = (id, name, day) => addEntry(board, buildEntry(make(day, { id, name }), churches, new Date(Date.parse(day) + 36e5 * 10)));
+  assert.ok(add('dailydaily001', 'Ona', '2026-12-28'));
+  assert.ok(!add('dailydaily002', ' oNA ', '2026-12-28'));
+  assert.ok(nameTaken(board.entries, { ...e, id: 'dailydaily003' }) && !nameTaken(board.entries, e));
+  assert.ok(add('dailydaily004', 'Jonas', '2026-12-28'));
+  assert.ok(add('dailydaily005', 'Ona', '2026-12-29'));
+  // Normal games can use the same name again, and only the last two weeks of days are kept.
+  assert.ok(addEntry(board, buildEntry(result({ id: 'normalgame001', name: 'Ona' }), churches)) && addEntry(board, buildEntry(result({ id: 'normalgame002', name: 'Ona' }), churches)));
+  assert.ok(add('dailydaily006', 'Ona', '2027-01-11'));
+  assert.deepEqual(board.entries.filter((x) => x.day).map((x) => x.day).sort(), ['2026-12-29', '2027-01-11']);
+  assert.equal(board.entries.length, 4);
 });

@@ -134,13 +134,15 @@ test('games and players are counted, without names or player numbers in the stat
   assert.deepEqual(s.players, { count: 2, today: 1, cameBack: 1, started: 4, finished: 2, most: 3, groups: { 1: 1, '2-4': 1, '5-9': 0, '10+': 0 } });
   assert.ok(!JSON.stringify(s).includes(ona));
   assert.deepEqual(box.get().results, []); // counts are not results
-  for (const bad of [['start', 'extreme'], ['win', 'easy'], ['start', 'easy', 'Ona'], ['start', 'easy', null], ['forget'], ['start', '__proto__']]) assert.ok(send(...bad).error, String(bad));
+  for (const bad of [['start', 'extreme'], ['win', 'easy'], ['start', 'easy', 'Ona'], ['start', 'easy', null], ['start', 'Daily'], ['forget'], ['start', '__proto__']]) assert.ok(send(...bad).error, String(bad));
   // Changing one's mind deletes the player, not the totals.
   assert.deepEqual(send('forget', undefined, ona), { ok: true });
   assert.equal(stats().players.count, 1);
   assert.equal(stats().total.start.easy, 3);
   // Uploads still work next to the counts, and old counts are cleared.
   assert.deepEqual(box.post(JSON.stringify({ id: 'player000001', name: 'A', rounds: [] })), { ok: true });
+  assert.deepEqual(send('finish', 'daily'), { ok: true });
+  assert.equal(stats().total.finish.daily, 1);
   clock.now += 400 * 86_400_000;
   send('start', 'easy');
   s = stats();

@@ -5,7 +5,7 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { addEntry, buildEntry } from './js/scoring.js';
+import { addEntry, buildEntry, nameTaken } from './js/scoring.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const TYPES = {
@@ -22,6 +22,7 @@ export function createServer({ root = ROOT, boardFile = path.join(root, 'data/le
     const churches = JSON.parse(await fs.readFile(path.join(root, 'data/churches.json'), 'utf8')).churches;
     const entry = buildEntry(raw, churches);
     const board = JSON.parse(await fs.readFile(boardFile, 'utf8'));
+    if (nameTaken(board.entries, entry)) throw new Error('This name has already played today. Use another name.');
     addEntry(board, entry);
     await fs.writeFile(boardFile + '.tmp', JSON.stringify(board, null, 2) + '\n');
     await fs.rename(boardFile + '.tmp', boardFile);
