@@ -39,6 +39,8 @@ function route() {
   if (name === 'game') return game ? show('game') : void (location.hash = '#/');
   if (name === 'leaderboard') { show('leaderboard'); return drawBoard(); }
   if (name === 'credits') { show('credits'); return drawCredits(); }
+  // No '#/' at the end, so that people copy and share the clean link.
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   show('home');
   const saved = savedGame();
   $('resume').hidden = !saved;
