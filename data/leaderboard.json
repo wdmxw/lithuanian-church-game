@@ -1,4 +1,61 @@
 {
-  "entries": [],
+  "entries": [
+    {
+      "id": "14d1e611b284f4fb426eaf2d",
+      "name": "Ieva",
+      "score": 16799,
+      "timeMs": 230566,
+      "level": "easy",
+      "limit": 120,
+      "date": "2026-12-22T20:44:00.000Z",
+      "rounds": [
+        {
+          "church": "c9986c65",
+          "guess": [
+            55.97876,
+            22.25198
+          ],
+          "points": 58,
+          "ms": 63388
+        },
+        {
+          "church": "aeba42de",
+          "guess": [
+            54.89505,
+            23.88724
+          ],
+          "points": 5000,
+          "ms": 41167
+        },
+        {
+          "church": "7e83e3f4",
+          "guess": [
+            55.17978,
+            24.96676
+          ],
+          "points": 2431,
+          "ms": 75927
+        },
+        {
+          "church": "24cffafc",
+          "guess": [
+            54.92213,
+            23.7582
+          ],
+          "points": 4331,
+          "ms": 24995
+        },
+        {
+          "church": "caf2e2a7",
+          "guess": [
+            54.68213,
+            25.28542
+          ],
+          "points": 4979,
+          "ms": 25089
+        }
+      ]
+    }
+  ],
   "lastUpload": 1797973892494
 }
