@@ -9,8 +9,9 @@ const TIMEOUT_MS = 15_000;
 // can't be seen from outside, but it is slow when loading was slow.
 const settleTime = (loadMs) => Math.min(5000, Math.max(1200, loadMs));
 
-export const panoSrc = ({ id, lat, lng, h = 0, t = 0 }) =>
-  `https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1s${encodeURIComponent(id)}!2m2!1d${lat}!2d${lng}!3f${h}!4f${t}!5f0.4`;
+// h: compass direction, t: how far up, z: zoom, for a church that is far away.
+export const panoSrc = ({ id, lat, lng, h = 0, t = 0, z = 0.4 }) =>
+  `https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1s${encodeURIComponent(id)}!2m2!1d${lat}!2d${lng}!3f${h}!4f${t}!5f${z}`;
 export const panoLink = ({ id }) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${encodeURIComponent(id)}`;
 
 export class PanoViewer {

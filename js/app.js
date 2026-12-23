@@ -42,7 +42,9 @@ function route() {
   show('home');
   const saved = savedGame();
   $('resume').hidden = !saved;
-  if (saved) $('resume').textContent = `Continue last game (${LEVELS[saved.level].name})`;
+  if (saved) $('resume').textContent = isFinished(saved)
+    ? `Upload last result (${num(total(saved))}, ${LEVELS[saved.level].name})`
+    : `Continue last game (${LEVELS[saved.level].name})`;
   loadTopScores();
 }
 
@@ -131,9 +133,11 @@ let game = null;
 let mapTouched = false;
 let viewer, panos, guessMap, resultMap, results, pin, ticker;
 
+const isFinished = (g) => g.rounds.every((r) => r.done);
+/** The game to go back to: one that is not finished, or whose result is not uploaded yet. */
 function savedGame() {
   const g = local.get('game', null);
-  const ok = g && Object.hasOwn(LEVELS, g.level) && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && g.rounds.some((r) => !r.done);
+  const ok = g && Object.hasOwn(LEVELS, g.level) && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && !(isFinished(g) && g.uploaded);
   return ok ? g : null;
 }
 const saveGame = () => local.set('game', game);
@@ -182,7 +186,7 @@ async function openGame() {
     console.error(e);
     return fatal('The map could not start. Turn on hardware acceleration (WebGL) in your browser, or try another browser.');
   }
-  startRound();
+  if (isFinished(game)) showFinal(); else startRound();
 }
 
 function startRound() {
@@ -310,7 +314,7 @@ function placePin(guess) {
   $('open-map').textContent = 'Change pin';
 }
 
-const total = () => game.rounds.reduce((sum, r) => sum + (r.done ? scoreGuess(r.guess, byId.get(r.church)).points : 0), 0);
+const total = (g = game) => g.rounds.reduce((sum, r) => sum + (r.done ? scoreGuess(r.guess, byId.get(r.church)).points : 0), 0);
 
 function finishRound() {
   const r = current();
@@ -409,6 +413,7 @@ function saveError(message) {
 let method = 'none';
 async function upload(e) {
   e.preventDefault();
+  const g = game;
   const name = cleanName($('player').value);
   const raw = {
     id: game.id, name, level: game.level, limit: game.limit,
@@ -424,6 +429,8 @@ async function upload(e) {
       if (method === 'server') await postToServer(raw);
       else { await sendOnline(raw); rememberUpload(entry); }
     } catch (err) { return saveError(err.message); }
+    g.uploaded = true;
+    if (game === g) saveGame();
     entries = null;
     return setSaved(true, 'Uploaded. ', el('a', { href: '#/leaderboard', textContent: 'See the leaderboard' }));
   }
@@ -473,7 +480,7 @@ function bind() {
     game = savedGame();
     if (!game) return;
     // If the page was closed on a result, carry on with the next round.
-    if (current().done) { game.index = game.rounds.findIndex((r) => !r.done); saveGame(); }
+    if (current().done && !isFinished(game)) { game.index = game.rounds.findIndex((r) => !r.done); saveGame(); }
     openGame();
   });
   $('guess-btn').addEventListener('click', () => current().guess && finishRound());

@@ -102,13 +102,14 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
 }
 ```
 
-`level` is `easy`, `medium` or `hard`: the easiest level the church appears on. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
+`level` is `easy`, `medium` or `hard`: the easiest level the church appears on. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. If the church is far away, add `z`, the zoom, up to about 2. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
 
 ## Files
 
 - `index.html`, `css/`, `js/`: the game
 - `data/churches.json`, `photos/`: the churches
 - `data/leaderboard.json`: the results
+- `share.jpg`: the picture shown when the link is shared; its address is in `index.html`, so change it there in your own copy
 - `server.mjs`: local server
 - `.github/workflows/leaderboard.yml`, `scripts/process-scores.mjs`, `scripts/upload-inbox.gs`: online uploads
 - `test/`: run with `npm test`

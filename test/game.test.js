@@ -36,10 +36,10 @@ test('church data is complete', () => {
     assert.ok(c.lat > 53.88 && c.lat < 56.46 && c.lng > 20.9 && c.lng < 26.9, `${c.name} is outside Lithuania`);
     assert.ok(c.name && c.town && /^https:\/\//.test(c.wiki), c.name);
     assert.ok(c.photos.length >= 1, c.name);
-    const { id, lat, lng, h, t } = c.pano ?? {};
+    const { id, lat, lng, h, t, z = 0.4 } = c.pano ?? {};
     assert.ok(typeof id === 'string' && /^[\w.-]{20,}$/.test(id) && !panoIds.has(id), `${c.name}: 360° id`); panoIds.add(id);
     assert.ok(distanceKm([lat, lng], [c.lat, c.lng]) < 0.15, `${c.name}: the 360° view is too far away`);
-    assert.ok(h >= 0 && h <= 360 && t >= -90 && t <= 90, `${c.name}: 360° direction`);
+    assert.ok(h >= 0 && h <= 360 && t >= -90 && t <= 90 && z >= 0.4 && z <= 3, `${c.name}: 360° direction`);
     for (const p of c.photos) {
       assert.ok(!files.has(p.file)); files.add(p.file);
       assert.ok(fs.statSync(new URL(`../photos/${p.file}`, import.meta.url)).size > 20_000, p.file);
@@ -57,6 +57,7 @@ test('church data is complete', () => {
 test('360° addresses', () => {
   const pano = { id: 'AbC-123_x.', lat: 54.5, lng: 24.25, h: 90, t: 7 };
   assert.equal(panoSrc(pano), 'https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sAbC-123_x.!2m2!1d54.5!2d24.25!3f90!4f7!5f0.4');
+  assert.ok(panoSrc({ ...pano, z: 2 }).endsWith('!4f7!5f2'));
   assert.match(panoLink(pano), /^https:\/\/www\.google\.com\/maps\/.*pano=AbC-123_x\.$/);
 });
 

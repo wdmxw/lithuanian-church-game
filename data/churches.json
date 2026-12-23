@@ -9,11 +9,12 @@
    "lng": 24.01067,
    "wiki": "https://lt.wikipedia.org/wiki/Alytaus_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Krik%C5%A1%C4%8Dioni%C5%B3_Pagalbos_ba%C5%BEny%C4%8Dia",
    "pano": {
-    "id": "CAoSF0NJSE0wb2dLRUlDQWdJQzRnb090aFFF",
-    "lat": 54.399785,
-    "lng": 24.010921,
-    "h": 126,
-    "t": 8
+    "id": "CTWV23zFZBo1bAmOhXKlFQ",
+    "lat": 54.400315,
+    "lng": 24.008724,
+    "h": 110,
+    "t": 8,
+    "z": 2
    },
    "photos": [
     {
@@ -37,8 +38,8 @@
     "id": "CAoSFkNJSE0wb2dLRUlDQWdJQzAtY1c5Rnc.",
     "lat": 55.524045,
     "lng": 25.100677,
-    "h": 299,
-    "t": 8
+    "h": 306,
+    "t": 22
    },
    "photos": [
     {
@@ -234,7 +235,8 @@
     "lat": 54.021541,
     "lng": 23.971805,
     "h": 223,
-    "t": 10
+    "t": 9,
+    "z": 1.6
    },
    "photos": [
     {
@@ -389,8 +391,8 @@
     "id": "IMzJhd5T5fdAskDyohgaZQ",
     "lat": 56.241804,
     "lng": 23.616664,
-    "h": 181,
-    "t": 14
+    "h": 184,
+    "t": 24
    },
    "photos": [
     {
@@ -507,8 +509,8 @@
     "id": "LEQm3ynL_V1d2QVuu55FCg",
     "lat": 54.860593,
     "lng": 24.457822,
-    "h": 228,
-    "t": 12
+    "h": 242,
+    "t": 14
    },
    "photos": [
     {
@@ -633,8 +635,8 @@
     "id": "CAoSFkNJSE0wb2dLRUlDQWdJREVnYmJvZGc.",
     "lat": 54.897354,
     "lng": 23.901121,
-    "h": 40,
-    "t": 12
+    "h": 18,
+    "t": 14
    },
    "photos": [
     {
@@ -1106,8 +1108,8 @@
     "id": "Dklh_rwMWUqPQP_nuhrYAg",
     "lat": 55.842008,
     "lng": 24.975481,
-    "h": 94,
-    "t": 13
+    "h": 104,
+    "t": 20
    },
    "photos": [
     {
@@ -1467,8 +1469,8 @@
     "id": "cyG7h6LSKrOVUAjzxyxv-w",
     "lat": 54.161397,
     "lng": 24.183803,
-    "h": 91,
-    "t": 14
+    "h": 68,
+    "t": 16
    },
    "photos": [
     {
@@ -1585,8 +1587,8 @@
     "id": "fn5ZyjnjbRnnzb8FzrJenQ",
     "lat": 56.321539,
     "lng": 22.883615,
-    "h": 78,
-    "t": 8
+    "h": 56,
+    "t": 12
    },
    "photos": [
     {
@@ -1889,11 +1891,11 @@
    "lng": 24.0217,
    "wiki": "https://lt.wikipedia.org/wiki/Pažaislio_vienuolynas",
    "pano": {
-    "id": "HXC4cvpjgAPPfxUD7Xpp7A",
-    "lat": 54.875641,
-    "lng": 24.020484,
-    "h": 51,
-    "t": 7
+    "id": "CAoSFkNJSE0wb2dLRUlDQWdJREUyNWYxS2c.",
+    "lat": 54.876802,
+    "lng": 24.021844,
+    "h": 166,
+    "t": 14
    },
    "photos": [
     {
@@ -1929,11 +1931,12 @@
    "style": "Baroque",
    "wiki": "https://lt.wikipedia.org/wiki/Pikeli%C5%B3_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia",
    "pano": {
-    "id": "syMmCPaPm8VsCy1ThX-tsQ",
-    "lat": 56.418427,
-    "lng": 22.108636,
-    "h": 93,
-    "t": 17
+    "id": "uq1M6WdgjrH3OXFS3KTuTg",
+    "lat": 56.417982,
+    "lng": 22.110248,
+    "h": 312,
+    "t": 8,
+    "z": 2
    },
    "photos": [
     {
@@ -1978,8 +1981,8 @@
     "id": "CAoSF0NJSE0wb2dLRUlDQWdJQzRncjJ2cmdF",
     "lat": 54.460856,
     "lng": 24.372654,
-    "h": 247,
-    "t": 8
+    "h": 310,
+    "t": 10
    },
    "photos": [
     {
@@ -2097,8 +2100,8 @@
     "id": "CAoSF0NJSE0wb2dLRUlDQWdJQ1V1dFNpckFF",
     "lat": 54.634985,
     "lng": 23.94891,
-    "h": 182,
-    "t": 19
+    "h": 200,
+    "t": 18
    },
    "photos": [
     {
@@ -2308,10 +2311,10 @@
    "lng": 26.21722,
    "wiki": "https://lt.wikipedia.org/wiki/Stelmu%C5%BE%C4%97s_Vie%C5%A1paties_J%C4%97zaus_Kry%C5%BEiaus_ba%C5%BEny%C4%8Dia",
    "pano": {
-    "id": "CAoSF0NJSE0wb2dLRUlDQWdJQ1U5Y1NEb3dF",
-    "lat": 55.829507,
-    "lng": 26.217571,
-    "h": 251,
+    "id": "CAoSF0NJSE0wb2dLRUlDQWdJQ1U5YVNFdmdF",
+    "lat": 55.829584,
+    "lng": 26.217106,
+    "h": 150,
     "t": 10
    },
    "photos": [
@@ -2390,8 +2393,9 @@
     "id": "JWE_93NF6ofW3Ng2aDxdMw",
     "lat": 55.251689,
     "lng": 22.291597,
-    "h": 312,
-    "t": 8
+    "h": 322,
+    "t": 9,
+    "z": 2
    },
    "photos": [
     {
@@ -2560,11 +2564,11 @@
    "lng": 24.76667,
    "wiki": "https://lt.wikipedia.org/wiki/Ukmerg%C4%97s_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_ba%C5%BEny%C4%8Dia",
    "pano": {
-    "id": "p6eTu5gBI0Rsu97YrDZL_A",
-    "lat": 55.252964,
-    "lng": 24.767804,
-    "h": 300,
-    "t": 8
+    "id": "mudpdeaYRuKnEopRbY5ZQg",
+    "lat": 55.253286,
+    "lng": 24.767525,
+    "h": 275,
+    "t": 14
    },
    "photos": [
     {
@@ -2602,8 +2606,8 @@
     "id": "U_b-Kqcj-yaO5HoxZ0gOSg",
     "lat": 55.494213,
     "lng": 25.604929,
-    "h": 181,
-    "t": 11
+    "h": 158,
+    "t": 12
    },
    "photos": [
     {
@@ -2790,11 +2794,11 @@
    "style": "Gothic Revival",
    "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_Dievo_Apvaizdos_ba%C5%BEny%C4%8Dia",
    "pano": {
-    "id": "yo3MGg9vhsZuz_sS6auWig",
-    "lat": 54.670021,
-    "lng": 25.244874,
-    "h": 201,
-    "t": 11
+    "id": "6y_SqpufjhAldozS26EQKQ",
+    "lat": 54.669633,
+    "lng": 25.243939,
+    "h": 102,
+    "t": 12
    },
    "photos": [
     {
@@ -2959,8 +2963,8 @@
     "id": "CAoSF0NJSE0wb2dLRUlDQWdJQ0V6b182b1FF",
     "lat": 54.682475,
     "lng": 25.287732,
-    "h": 49,
-    "t": 12
+    "h": 72,
+    "t": 16
    },
    "photos": [
     {
@@ -3504,11 +3508,11 @@
    "style": "Neoclassical",
    "wiki": "https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._vyskupo_Stanislovo_ir_%C5%A1v._Vladislovo_arkikatedra_bazilika",
    "pano": {
-    "id": "vYy_hXhhU18lIDYu0KcOCA",
-    "lat": 54.685576,
-    "lng": 25.288448,
-    "h": 314,
-    "t": 12
+    "id": "Nod0EiJMXXf-yot5vcV_8Q",
+    "lat": 54.68622,
+    "lng": 25.287276,
+    "h": 126,
+    "t": 14
    },
    "photos": [
     {
@@ -3671,8 +3675,9 @@
     "id": "z3eYQ6zwfQROogBh7J8zCw",
     "lat": 54.303833,
     "lng": 25.396849,
-    "h": 139,
-    "t": 10
+    "h": 137,
+    "t": 9,
+    "z": 1.6
    },
    "photos": [
     {
@@ -3710,8 +3715,8 @@
     "id": "b957FauMgmLAg4M6kM-OcA",
     "lat": 55.75621,
     "lng": 23.756021,
-    "h": 95,
-    "t": 15
+    "h": 86,
+    "t": 20
    },
    "photos": [
     {
@@ -3874,11 +3879,11 @@
    "style": "Gothic Revival",
    "wiki": "https://lt.wikipedia.org/wiki/%C5%A0ilut%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia",
    "pano": {
-    "id": "HBE9DYvluNQbWxJUl1sjQg",
-    "lat": 55.342295,
-    "lng": 21.466903,
-    "h": 3,
-    "t": 13
+    "id": "NSqUaY_tuFjdhQbUZyTxRA",
+    "lat": 55.342598,
+    "lng": 21.467427,
+    "h": 284,
+    "t": 22
    },
    "photos": [
     {
@@ -3923,8 +3928,8 @@
     "id": "bM2B45PMzSeIAwMvmAtCag",
     "lat": 55.530538,
     "lng": 23.224225,
-    "h": 133,
-    "t": 14
+    "h": 148,
+    "t": 18
    },
    "photos": [
     {
