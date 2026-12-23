@@ -37,7 +37,7 @@ There is no database. A web page cannot write to a repository by itself, and a p
 
 1. The game sends the result to a small Google Apps Script (`scripts/upload-inbox.gs`), which keeps it for three days.
 2. Everyone who opens the leaderboard sees it straight away, because the game reads the newest results from there too.
-3. About once an hour a GitHub action checks the new results, works out the points again from the guesses, adds them to `data/leaderboard.json` and commits. That file is the permanent leaderboard.
+3. A few times a day (it is set to hourly, but GitHub skips many runs) an action checks the new results, works out the points again from the guesses, adds them to `data/leaderboard.json` and commits. That file is the permanent leaderboard.
 
 To set up the script for your own copy of the game:
 
