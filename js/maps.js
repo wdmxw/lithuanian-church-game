@@ -1,5 +1,6 @@
 // Maps: MapLibre with free OpenFreeMap tiles (no key needed).
 import { kmOffset } from './scoring.js';
+import { mark } from './i18n.js';
 
 const maplibregl = globalThis.maplibregl;
 export const LITHUANIA = [[20.9, 53.88], [26.9, 56.46]];
@@ -108,7 +109,18 @@ export async function createMap(container, { interactive = true } = {}) {
   map.ready = new Promise((resolve) => map.once('style.load', resolve));
   // Keep the copyright line folded behind its (i) button on this small map.
   map.once('load', () => map.getContainer().querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'));
+  labelMap(map);
   return map;
+}
+
+/** Puts the player's language on the map's own buttons. */
+function labelMap(map) {
+  const find = (selector) => map.getContainer().querySelector(selector);
+  for (const [selector, key] of [['.maplibregl-ctrl-zoom-in', 'zoom-in'], ['.maplibregl-ctrl-zoom-out', 'zoom-out'], ['.maplibregl-ctrl-attrib-button', 'map.credits']]) {
+    const button = find(selector);
+    if (button) for (const attribute of ['title', 'aria-label']) mark(button, attribute, key);
+  }
+  mark(map.getCanvas(), 'aria-label', 'map');
 }
 
 const svgPin = {
@@ -120,6 +132,7 @@ export function marker(map, kind, [lat, lng], { label, onClick, title } = {}) {
   const el = document.createElement(onClick ? 'button' : 'div');
   el.className = `pin pin-${kind}`;
   if (title) el.title = title;
+  mark(el, 'aria-label', 'map.marker');
   const face = document.createElement('span');
   if (label) face.textContent = label; else face.innerHTML = svgPin[kind];
   el.append(face);
@@ -141,7 +154,9 @@ export class ResultMap {
       this.markers.push(marker(this.map, 'answer', a, { label: numbered ? String(i + 1) : '', title: r.church.name, onClick: onPick && (() => onPick(i)) }));
       if (r.guess) {
         bounds.extend([r.guess[1], r.guess[0]]);
-        this.markers.push(marker(this.map, 'guess', r.guess, { title: 'Your guess' }));
+        const pin = marker(this.map, 'guess', r.guess);
+        mark(pin.getElement(), 'title', 'map.your-guess');
+        this.markers.push(pin);
         lines.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[r.guess[1], r.guess[0]], [a[1], a[0]]] } });
       }
     });

@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Game stats · Kur Bažnyčia?</title>
+<title data-t="counts.page">Game stats · Kur Bažnyčia?</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top"><a class="logo" href="./"><img src="icon.svg" alt="" width="34" height="34"><span>Kur Bažnyčia?</span></a></header>
+<header class="top"><a class="logo" href="./"><img src="icon.svg" alt="" width="34" height="34"><span>Kur Bažnyčia?</span></a><div class="lang" role="group" aria-label="Language" data-t-aria-label="language"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="lt" lang="lt" aria-label="Lietuvių" aria-pressed="false">LT</button></div></header>
 <main class="page">
-  <h1>Game stats</h1>
+  <h1 data-t="counts.title">Game stats</h1>
   <p class="sub" id="note" role="status">Loading…</p>
-  <section class="card"><div class="card-head"><h2>All games</h2></div><div class="stats" id="games"></div></section>
-  <section class="card"><div class="card-head"><h2>Players who agreed to be counted</h2></div><div class="stats" id="players"></div>
-    <p class="hint">Someone who plays on a phone and a computer counts as two.</p></section>
-  <section class="card"><div class="card-head"><h2>By level</h2></div><div id="levels"></div></section>
-  <section class="card"><div class="card-head"><h2>By day</h2></div><div id="days"></div></section>
+  <section class="card"><div class="card-head"><h2 data-t="counts.games">All games</h2></div><div class="stats" id="games"></div></section>
+  <section class="card"><div class="card-head"><h2 data-t="counts.players">Players who agreed to be counted</h2></div><div class="stats" id="players"></div>
+    <p class="hint" data-t="counts.two-devices">Someone who plays on a phone and a computer counts as two.</p></section>
+  <section class="card"><div class="card-head"><h2 data-t="counts.by-level">By level</h2></div><div id="levels"></div></section>
+  <section class="card"><div class="card-head"><h2 data-t="counts.by-day">By day</h2></div><div id="days"></div></section>
 </main>
 <script src="js/stats.js" type="module"></script>
 </body>
