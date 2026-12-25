@@ -28,7 +28,7 @@ test('every text is in both languages', () => {
 
 test('every text the game asks for exists', () => {
   const used = new Set([...code.matchAll(/\bt\('([^']+)'/g), ...code.matchAll(/(?:mark\([^;]*?, |toast\(|fatal\()'([a-z][\w.-]+)'\)/g)].map((m) => m[1]));
-  for (const page of pages) for (const m of page.matchAll(/data-t(?:-[a-z-]+)?="([^"]+)"/g)) used.add(m[1]);
+  for (const page of pages) for (const m of page.matchAll(/data-(?:t(?:-[a-z-]+)?|label)="([^"]+)"/g)) used.add(m[1]);
   assert.ok(used.size > 100);
   for (const key of used) assert.ok(TEXTS[key], key);
   for (const { style } of churches) if (style) assert.ok(TEXTS[`style.${style}`], style);

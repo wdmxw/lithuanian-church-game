@@ -19,6 +19,10 @@ export const TEXTS = {
   'about.easy': ['Famous churches, big cities and resorts', 'Garsios bažnyčios, didieji miestai ir kurortai'],
   'about.medium': ['Everything in Easy, plus less famous city churches and mid-size towns', 'Visos lengvo lygio bažnyčios, mažiau žinomos miestų bažnyčios ir vidutinio dydžio miestai'],
   'about.hard': ['All churches, down to small towns and villages', 'Visos bažnyčios, net mažų miestelių ir kaimų'],
+  'share.copied': ['Copied', 'Nukopijuota'],
+  'share.by-hand': ['Copy this text', 'Nukopijuok šį tekstą'],
+  'close': ['Close', 'Uždaryti'],
+  'cancel': ['Cancel', 'Atšaukti'],
 
   /* ---------- Home ---------- */
   'home.title': ['Where in Lithuania is this church?', 'Kurioje Lietuvos vietoje ši bažnyčia?'],
