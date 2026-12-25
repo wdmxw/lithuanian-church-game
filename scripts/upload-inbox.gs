@@ -5,8 +5,8 @@
 // results for a few days. The real checking is done by buildEntry in js/scoring.js.
 // The counter adds up games started and finished. Players who agreed to it are also
 // counted under a random number. It never stores names, IP addresses or exact times.
-// If the script property 'key' is set, results are only taken from the score server
-// (scripts/score-server), which knows that key. Games are still counted for everyone.
+// With a KEY_HASH, results are only taken from the score server (scripts/score-server).
+// Games are still counted for everyone.
 // Setup: see "How the online leaderboard works" in README.md.
 
 var KEEP_DAYS = 3;
@@ -15,6 +15,8 @@ var MAX_LENGTH = 1000;
 var KEEP_DAY_COUNTS = 90;
 var KEEP_PLAYER_DAYS = 365;
 var MAX_PLAYERS = 2000;
+// SHA-256 of the score server's INBOX_KEY. The key cannot be worked out from it. '' = no score server.
+var KEY_HASH = 'a98f439aeab866d41715c70c1a9d88da644e4b55fee681da7727ced92699fc81';
 
 function doPost(e) {
   var raw;
@@ -26,8 +28,7 @@ function doPost(e) {
   if (raw && raw.count) return count(raw);
   if (!raw || typeof raw.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id) || !Array.isArray(raw.rounds)) return reply({ error: 'Result is not readable.' });
 
-  var key = PropertiesService.getScriptProperties().getProperty('key');
-  if (key && raw.key !== key) return reply({ error: 'Reload the game, then press Upload again.' });
+  if (KEY_HASH && sha256(raw.key) !== KEY_HASH) return reply({ error: 'Reload the game, then press Upload again.' });
   delete raw.key; // results are public, the key is not
 
   var lock = LockService.getScriptLock();
@@ -123,6 +124,10 @@ function stats() {
       groups: { '1': group(1, 1), '2-4': group(2, 4), '5-9': group(5, 9), '10+': group(10, Infinity) },
     },
   };
+}
+
+function sha256(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(text)).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
 }
 
 function isPlayer(key) { return /^p[a-f0-9]{24}$/.test(key); }

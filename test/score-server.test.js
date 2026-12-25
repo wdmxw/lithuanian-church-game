@@ -27,8 +27,7 @@ function database() {
 }
 
 function setup(t) {
-  const google = googleScript();
-  google.props.set('key', 'inbox-secret');
+  const google = googleScript(undefined, 'inbox-secret');
   const sent = [];
   t.mock.method(globalThis, 'fetch', async (url, { body }) => {
     assert.equal(url, CONFIG.uploadUrl);
@@ -97,13 +96,14 @@ test('a ban covers a whole IPv6 home', () => {
 });
 
 test('nobody can go around the score server', () => {
-  const google = googleScript();
   const raw = game('x1', 'Ona');
-  assert.deepEqual(google.post(JSON.stringify(raw)), { ok: true }); // not set up yet: as before
-  google.props.set('key', 'inbox-secret');
+  assert.deepEqual(googleScript().post(JSON.stringify(raw)), { ok: true }); // without a score server
+  const google = googleScript(undefined, 'inbox-secret');
   for (const key of [undefined, '', null, 'wrong']) assert.match(google.post(JSON.stringify({ ...raw, id: 'x20000000000', key })).error, /Reload/);
   assert.deepEqual(google.post(JSON.stringify({ count: 'start', level: 'easy' })), { ok: true });
-  assert.deepEqual(google.get().results.map((r) => r.raw.id), [raw.id]);
+  assert.deepEqual(google.post(JSON.stringify({ ...raw, key: 'inbox-secret' })), { ok: true });
+  assert.deepEqual(google.get().results.map((r) => r.raw), [raw]);
+  assert.match(fs.readFileSync(new URL('../scripts/upload-inbox.gs', import.meta.url), 'utf8'), /^var KEY_HASH = '([a-f0-9]{64})?';$/m);
 });
 
 test('bad and broken uploads', async (t) => {

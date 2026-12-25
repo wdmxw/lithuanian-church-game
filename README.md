@@ -63,7 +63,7 @@ To set it up:
 2. `npx wrangler d1 execute kur-baznycia-scores --remote --file schema.sql`
 3. `npx wrangler deploy`, then `npx wrangler secret put INBOX_KEY` and `npx wrangler secret put ADMIN_KEY`, each with a long random text. `ADMIN_KEY` opens the admin page.
 4. Put the server's address into `scoreUrl` in `js/config.js` and commit.
-5. In the Google script, publish the newest `scripts/upload-inbox.gs`. Then add a script property `key` with the same text as `INBOX_KEY`, in **Project Settings > Script Properties**. From then on it takes results only from the score server.
+5. Put the SHA-256 of `INBOX_KEY` into `KEY_HASH` in `scripts/upload-inbox.gs` and publish that script. From then on it takes results only from the score server. Without a score server, `KEY_HASH` must be `''`.
 
 Run `npx wrangler deploy` again after changing the server, the church list or the scoring.
 

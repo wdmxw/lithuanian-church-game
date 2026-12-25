@@ -2,7 +2,7 @@
 // It keeps the sender's IP address and device in a private database, refuses banned
 // senders, and passes the rest on to the inbox (scripts/upload-inbox.gs) without them.
 // The owner looks at the list, flags and bans at /admin (admin.js).
-// Secrets: INBOX_KEY (also in the Google script) and ADMIN_KEY (the owner's password).
+// Secrets: INBOX_KEY (its hash is in the Google script) and ADMIN_KEY (the owner's password).
 // The Privacy page tells players about all this: change it too if you change what is kept.
 import churchFile from '../../data/churches.json' with { type: 'json' };
 import { CONFIG } from '../../js/config.js';
