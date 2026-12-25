@@ -3,7 +3,7 @@ import { decode, encode, newSeed, readChallenges, shortName } from './challenge.
 import { askName, challengeLink, drawIntro, drawProblem, drawReply, replyLink, versus } from './challenge-page.js';
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
-import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
+import { ResultMap, clickThroughCredits, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
 import { addFound, inRound, readFound } from './collection.js';
 import { CollectionPage } from './collection-page.js';
 import { loadInfo, said } from './church-info.js';
@@ -342,6 +342,7 @@ async function openGame() {
     panos ??= new PanoViewer($('photo'));
     if (!guessMap) {
       guessMap = await createMap($('guess-map'));
+      clickThroughCredits(guessMap);
       guessMap.on('click', (e) => placePin([e.lngLat.lat, e.lngLat.lng]));
       guessMap.on('movestart', (e) => { if (e.originalEvent) mapTouched = true; });
       // Until the player moves the map, keep all of Lithuania (or the hint) in view as it grows.

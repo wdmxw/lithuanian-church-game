@@ -113,6 +113,15 @@ export async function createMap(container, { interactive = true } = {}) {
   return map;
 }
 
+/** The open credits bar lies over the map. Clicks go through it until the player opens it with its own button. */
+export function clickThroughCredits(map) {
+  const bar = map.getContainer().querySelector('.maplibregl-ctrl-attrib');
+  if (!bar) return;
+  bar.classList.add('see-through');
+  bar.querySelector('.maplibregl-ctrl-attrib-button')?.addEventListener('click', () => bar.classList.remove('see-through'));
+  map.on('click', () => { bar.classList.remove('maplibregl-compact-show'); bar.classList.add('see-through'); });
+}
+
 /** Puts the player's language on the map's own buttons. */
 function labelMap(map) {
   const find = (selector) => map.getContainer().querySelector(selector);
