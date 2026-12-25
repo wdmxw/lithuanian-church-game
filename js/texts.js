@@ -153,6 +153,12 @@ export const TEXTS = {
   'again': ['Play again', 'Žaisti dar'],
   'home': ['Home', 'Pradžia'],
 
+  /* ---------- Sharing a result ---------- */
+  'share': ['Share', 'Dalytis'],
+  'share.daily': ['Daily, {date}', 'Dienos iššūkis, {date}'],
+  'share.free': ['{level}', '{level} lygis'],
+  'share.score': ['{score} / {max}', '{score} / {max}'],
+
   /* ---------- Style of the church, as written in churches.json ---------- */
   'style.Baroque': ['Baroque', 'barokas'],
   'style.Baroque Revival': ['Baroque Revival', 'neobarokas'],

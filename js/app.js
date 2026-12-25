@@ -4,6 +4,8 @@ import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
 import { addNewest, agreeToCount, countGame, loadLeaderboard, local, newId, playerChoice, postToServer, refuseToCount, rememberUpload, sendOnline, uploadMethod } from './store.js';
 import { errorText, mark, num, rich, say, startLanguage, t } from './i18n.js';
+import { shareText } from './share-text.js';
+import { gameLink, shareButton } from './share.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -601,6 +603,7 @@ function bind() {
   for (const id of ['count-yes', 'choice-yes']) $(id).addEventListener('click', () => choose(true));
   for (const id of ['count-no', 'choice-no']) $(id).addEventListener('click', () => choose(false));
   $('save').addEventListener('submit', upload);
+  shareButton($('share'), () => shareText({ level: game.level, day: game.day, points: finalRounds().map((r) => scoreGuess(r.guess, r.church).points), link: gameLink() }));
   $('quit').addEventListener('click', () => { location.hash = '#/'; });
   $('open-map').addEventListener('click', openMap);
   $('map-close').addEventListener('click', closeMap);
