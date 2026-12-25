@@ -17,6 +17,9 @@ export const ADMIN_PAGE = String.raw`<!DOCTYPE html>
   small { display: block; }
   .flagged td { background: #4a3a10; }
   .bad { color: #ff8a80; }
+  .player { cursor: pointer; } .player:hover td { background: #1c1c30; } .player.flagged:hover td { background: #5a4716; }
+  .open { color: #aab; background: none; margin: 0; padding: 0 8px 0 0; }
+  .rounds > td { border-top: 0; padding: 0 0 16px 24px; } .rounds table { width: auto; background: #191929; border-radius: 8px; } .rounds th, .rounds td { padding: 6px 16px; }
   .message { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 220px; max-width: 520px; }
   button, input { font: inherit; color: #fff; background: #34345a; border: 0; border-radius: 8px; padding: 8px 12px; margin: 0 6px 6px 0; }
   button { cursor: pointer; } button.sure { background: #b3261e; } button:disabled { opacity: .5; }
@@ -28,7 +31,7 @@ export const ADMIN_PAGE = String.raw`<!DOCTYPE html>
   <h2 id="bans-title">Banned</h2>
   <div class="wide"><table><tbody id="bans"></tbody></table></div>
   <h2>All scores</h2>
-  <p>Kept for 30 days. A ban blocks uploads from that connection for 6 months. It can also block others on the same Wi-Fi.</p>
+  <p>Kept for 30 days. A ban blocks uploads from that connection for 6 months. It can also block others on the same Wi-Fi. Press a player to see each round.</p>
   <div class="wide"><table><thead><tr><th>Sent</th><th>Name</th><th>Board</th><th>Points</th><th>Time taken</th><th>Device</th><th>IP address</th><th></th></tr></thead><tbody id="scores"></tbody></table></div>
 </div>
 <script>
@@ -42,10 +45,30 @@ function el(tag, props, ...children) { const n = Object.assign(document.createEl
 const when = (ms) => new Date(ms).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const seconds = (ms) => (ms / 1000).toFixed(ms < 10000 ? 2 : 0) + ' s';
 
+// Players whose rounds are open, kept when the list is drawn again.
+const open = new Set();
+const awaySum = (s) => {
+  if (!s.rounds || s.rounds.away.every((a) => a === null)) return 'Not known';
+  const all = s.rounds.away.flatMap((a) => a ?? []), count = all.length + s.rounds.more;
+  return count ? count + (count === 1 ? ' time, ' : ' times, ') + (s.rounds.more ? 'over ' : '') + Math.round(all.reduce((a, b) => a + b, 0) / 1000) + ' s' : 'Never';
+};
+function rounds(s) {
+  const row = (...cells) => el('tr', {}, ...cells.map((c) => el('td', {}, c)));
+  const body = s.rounds ? el('table', {}, el('thead', {}, el('tr', {}, ...['Round', 'Guess took', 'Left the game'].map((h) => el('th', {}, h)))), el('tbody', {},
+    ...s.rounds.ms.map((ms, i) => {
+      const away = s.rounds.away[i];
+      return row(String(i + 1), el('span', { className: ms < 1000 ? 'bad' : '' }, seconds(ms)), away === null ? 'Not known' : away.map((a) => Math.round(a / 1000) + ' s').join(', ') || '–');
+    }), row('Total', seconds(s.ms), awaySum(s)))) : 'The rounds of this score are not known.';
+  return el('tr', { className: 'rounds', hidden: !open.has(s.id) }, el('td', { colSpan: 8 }, body));
+}
+
 function draw({ scores, bans }) {
   const banned = new Set(bans.map((b) => b.net));
   const names = (net) => [...new Set(scores.filter((s) => s.net === net).map((s) => s.name))];
-  $('scores').replaceChildren(...scores.map((s) => {
+  $('scores').replaceChildren(...scores.flatMap((s) => {
+    const details = rounds(s);
+    const arrow = el('button', { type: 'button', className: 'open', textContent: open.has(s.id) ? '▾' : '▸' });
+    arrow.setAttribute('aria-label', 'Rounds of ' + s.name); arrow.setAttribute('aria-expanded', open.has(s.id));
     const others = names(s.net).filter((n) => n !== s.name);
     const flag = el('button', { type: 'button', textContent: s.flagged ? 'Remove flag' : 'Flag', onclick: () => send({ action: s.flagged ? 'unflag' : 'flag', id: s.id }) });
     const ban = el('button', { type: 'button', textContent: banned.has(s.net) ? 'Banned' : 'Ban', disabled: banned.has(s.net) });
@@ -53,15 +76,22 @@ function draw({ scores, bans }) {
       if (ban.className) return send({ action: 'ban', id: s.id });
       ban.className = 'sure'; ban.textContent = 'Sure? Blocks ' + names(s.net).join(', ');
     };
-    return el('tr', { className: s.flagged ? 'flagged' : '' },
-      el('td', {}, when(s.time)),
+    const player = el('tr', { className: 'player' + (s.flagged ? ' flagged' : '') },
+      el('td', {}, arrow, when(s.time)),
       el('td', {}, s.name, ...(others.length ? [el('small', {}, 'also ' + others.join(', '))] : [])),
       el('td', {}, s.level, ...(s.day ? [el('small', {}, s.day)] : [])),
       el('td', {}, s.points === null ? 'Not valid' : s.points.toLocaleString('en-US')),
-      el('td', {}, s.ms === null ? '' : seconds(s.ms), ...(s.fastest === null ? [] : [el('small', { className: s.fastest < 1000 ? 'bad' : '' }, 'fastest round ' + seconds(s.fastest))])),
+      el('td', {}, s.ms === null ? '' : seconds(s.ms), ...(s.fastest === null ? [] : [el('small', { className: s.fastest < 1000 ? 'bad' : '' }, 'fastest round ' + seconds(s.fastest))]), el('small', {}, 'left the game: ' + awaySum(s).toLowerCase())),
       el('td', { title: s.device }, s.about.model, el('small', {}, s.about.system), el('small', { className: s.about.odd ? 'bad' : '' }, s.about.browser)),
       el('td', {}, s.ip),
       el('td', {}, flag, ban));
+    player.onclick = (e) => {
+      if (e.target.closest('button:not(.open)') || getSelection().toString()) return; // Flag, Ban, or copying an IP
+      details.hidden = !details.hidden;
+      open[details.hidden ? 'delete' : 'add'](s.id);
+      arrow.textContent = details.hidden ? '▸' : '▾'; arrow.setAttribute('aria-expanded', !details.hidden);
+    };
+    return [player, details];
   }));
   if (!scores.length) $('scores').append(el('tr', {}, el('td', { colSpan: 8 }, 'No scores yet.')));
   const waiting = (b) => b.text !== null && !b.kept;

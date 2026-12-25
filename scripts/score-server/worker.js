@@ -5,6 +5,7 @@
 // Secrets: INBOX_KEY (its hash is in the Google script) and ADMIN_KEY (the owner's password).
 // The Privacy page tells players about all this: change it too if you change what is kept.
 import churchFile from '../../data/churches.json' with { type: 'json' };
+import { MAX_AWAY } from '../../js/away.js';
 import { CONFIG } from '../../js/config.js';
 import { buildEntry } from '../../js/scoring.js';
 import { ADMIN_PAGE } from './admin.js';
@@ -38,10 +39,10 @@ export default {
 /** A result from the game. The messages are translated in js/texts.js. */
 async function receive(request, env) {
   const text = await request.text();
-  if (text.length > MAX_LENGTH + 400) return { error: 'Result is too large.' };
-  let raw, details;
-  // The device details are for the owner only, so they are taken out before anything is passed on.
-  try { ({ device: details, ...raw } = JSON.parse(text)); } catch { return { error: 'Result is not readable.' }; }
+  if (text.length > MAX_LENGTH + 900) return { error: 'Result is too large.' };
+  let raw, details, away;
+  // The device and the absences are for the owner only, so they are taken out before anything is passed on.
+  try { ({ device: details, away, ...raw } = JSON.parse(text)); } catch { return { error: 'Result is not readable.' }; }
   if (typeof raw?.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id) || !Array.isArray(raw.rounds)) return { error: 'Result is not readable.' };
   if (JSON.stringify(raw).length > MAX_LENGTH) return { error: 'Result is too large.' };
   try {
@@ -56,10 +57,11 @@ async function receive(request, env) {
     try { entry = buildEntry(raw, churchFile.churches, new Date(now)); } catch { /* shown as not valid */ }
     const cut = (value, length) => String(value ?? '').slice(0, length);
     // Kept first, so nothing gets on the leaderboard without it.
-    await env.DB.prepare('INSERT OR IGNORE INTO scores (id, time, ip, net, device, details, name, level, day, points, ms, fastest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    await env.DB.prepare('INSERT OR IGNORE INTO scores (id, time, ip, net, device, details, name, level, day, points, ms, fastest, rounds) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
       .bind(raw.id, now, ip, net, cut(request.headers.get('User-Agent'), 500),
         JSON.stringify({ model: cut(details?.model, 60), version: cut(details?.version, 30), browser: cut(details?.browser, 30) }), entry?.name ?? cut(raw.name, 40), cut(raw.level, 10), entry?.day ?? null,
-        entry?.score ?? null, entry?.timeMs ?? null, entry ? Math.min(...entry.rounds.map((r) => r.ms)) : null).run();
+        entry?.score ?? null, entry?.timeMs ?? null, entry ? Math.min(...entry.rounds.map((r) => r.ms)) : null,
+        entry && JSON.stringify({ ms: entry.rounds.map((r) => r.ms), ...readAway(away, entry.rounds.length) })).run();
 
     const answer = await fetch(CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify({ ...raw, key: env.INBOX_KEY }), signal: AbortSignal.timeout(25_000) });
     const { ok, error } = await answer.json();
@@ -68,6 +70,19 @@ async function receive(request, env) {
     console.error('Not saved:', e.message);
     return { error: 'The result could not be saved. Press Upload again.' };
   }
+}
+
+/** The absences as the game sent them, or null for what is not known. */
+function readAway(away, count) {
+  const list = Array.isArray(away?.rounds) && away.rounds.length === count ? away.rounds : Array(count).fill(null);
+  let left = MAX_AWAY;
+  const times = list.map((times) => {
+    if (!Array.isArray(times)) return null;
+    const kept = times.filter((ms) => Number.isInteger(ms) && ms > 0 && ms <= DAY).slice(0, left);
+    left -= kept.length;
+    return kept;
+  });
+  return { away: times, more: Number.isInteger(away?.more) && away.more > 0 ? Math.min(away.more, 999) : 0 };
 }
 
 /** What a banned player has to say. One message for each ban. */
@@ -109,7 +124,7 @@ async function list(env) {
     env.DB.prepare('SELECT * FROM scores WHERE time > ? ORDER BY time DESC LIMIT 1000').bind(now - KEEP_DAYS * DAY),
     env.DB.prepare('SELECT bans.*, protests.text, protests.time, protests.kept FROM bans LEFT JOIN protests USING (net) WHERE until > ? ORDER BY since DESC').bind(now),
   ]);
-  return { scores: scores.results.map((s) => ({ ...s, about: describeDevice(s.device, JSON.parse(s.details || '{}')) })), bans: bans.results };
+  return { scores: scores.results.map((s) => ({ ...s, rounds: s.rounds && JSON.parse(s.rounds), about: describeDevice(s.device, JSON.parse(s.details || '{}')) })), bans: bans.results };
 }
 
 async function change(what, env) {

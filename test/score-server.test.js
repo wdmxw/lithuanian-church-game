@@ -77,6 +77,21 @@ test('the device is shown to the owner and never passed on', async (t) => {
   assert.ok(![...sent, JSON.stringify(google.get())].some((text) => /device|SM-S921B/.test(text)));
 });
 
+test('the owner sees the time of each guess and each absence', async (t) => {
+  const { google, sent, upload, admin } = setup(t);
+  const away = { rounds: [[12000], [], [25000, 8000], [26000], null], more: 0 };
+  assert.deepEqual(await upload({ ...game('ona1', 'Ona'), away }), { ok: true });
+  await upload(game('old1', 'Old')); // the game before this was added
+  await upload({ ...game('many1', 'Many'), away: { rounds: Array(5).fill(Array(20).fill(4000)), more: 70 } });
+  for (const [i, odd] of [null, 'x', { rounds: 'x' }, { rounds: [[1]] }, { rounds: [['<b>', -5, 1.5, 1e12, null], {}, 3, [], []], more: 'x' }].entries()) assert.deepEqual(await upload({ ...game(`odd${i}`, `Odd${i}`), away: odd }), { ok: true });
+  const rounds = Object.fromEntries((await admin()).body.scores.map((s) => [s.name, s.rounds]));
+  assert.deepEqual(rounds.Ona, { ms: Array(5).fill(9000), away: away.rounds, more: 0 });
+  assert.deepEqual(rounds.Old, { ms: Array(5).fill(9000), away: Array(5).fill(null), more: 0 });
+  assert.equal(rounds.Many.away.flat().length, 30); assert.equal(rounds.Many.more, 70);
+  assert.deepEqual(rounds.Odd4.away, [[], null, null, [], []]);
+  assert.ok(![...sent, JSON.stringify(google.get())].some((text) => /away|25000/.test(text)));
+});
+
 test('what devices say about themselves', () => {
   const read = (ua, details) => { const { model, system, browser } = describeDevice(ua, details); return [model, system, browser].join(' | '); };
   const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ';

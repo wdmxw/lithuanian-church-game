@@ -49,9 +49,9 @@ export function rememberUpload(entry) {
   local.set('uploads', [...local.get('uploads', []).filter((e) => e.id !== entry.id), entry].slice(-20));
 }
 
-export async function sendOnline(raw) {
+export async function sendOnline(raw, away) {
   // Only the score server gets these. It does not pass them on.
-  const body = CONFIG.scoreUrl ? { ...raw, device: await deviceDetails() } : raw;
+  const body = CONFIG.scoreUrl ? { ...raw, device: await deviceDetails(), away } : raw;
   let j;
   try {
     // Sent as plain text: Google's scripts do not answer the check browsers make before sending JSON.

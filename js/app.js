@@ -1,3 +1,4 @@
+import { awayTimes, comeBack, leave } from './away.js';
 import { showBlocked, startBlocked } from './blocked.js';
 import { DAILY, LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, addDays, dailyChurches, dayOf, hintCircle, isOnLevel, nameTaken, scoreGuess, seeded } from './scoring.js';
 import { decode, encode, newSeed, readChallenges, shortName } from './challenge.js';
@@ -431,11 +432,24 @@ async function showView(photos) {
   if (!local.get('hinted360', false)) { toast('game.drag'); local.set('hinted360', true); }
 }
 
+/** Notes if the player leaves or comes back during a round. */
+function noteAway() {
+  if (!game || !(document.hidden ? leave : comeBack)(current())) return;
+  // Only this is changed in the saved game: another tab may be further on.
+  const slot = game.level === 'daily' ? 'daily' : 'game';
+  const saved = local.get(slot, null);
+  if (saved?.id !== game.id || saved.index !== game.index || saved.rounds[saved.index].done) return;
+  const { away, leftAt } = current();
+  Object.assign(saved.rounds[saved.index], { away, leftAt });
+  local.set(slot, saved);
+}
+
 // The clock starts when the round can be seen.
 function roundVisible() {
   const r = current();
   if (r.done) return;
-  if (!r.startedAt) { r.startedAt = Date.now(); saveGame(); }
+  if (!r.startedAt) { r.startedAt = Date.now(); if (!game.code) r.away = []; saveGame(); }
+  noteAway(); // it may be hidden already, or was closed or reloaded
   $('hint-btn').disabled = false;
   startClock();
 }
@@ -492,6 +506,7 @@ function finishRound() {
   r.done = true;
   r.ms = Date.now() - r.startedAt;
   if (game.limit) r.ms = Math.min(r.ms, game.limit * 1000);
+  comeBack(r, r.startedAt + r.ms);
   clearInterval(ticker);
   saveGame();
   if (isFinished(game)) addToStats();
@@ -650,7 +665,7 @@ async function upload(e) {
         if (nameTaken(board.entries, entry)) throw new Error('This name has already played today. Use another name.');
       }
       if (method === 'server') await postToServer(raw);
-      else { await sendOnline(raw); rememberUpload(entry); }
+      else { await sendOnline(raw, awayTimes(g.rounds)); rememberUpload(entry); }
     } catch (err) { if (err.blocked) showBlocked(err.blocked); return saveError(err.message); }
     g.uploaded = true;
     if (game === g) saveGame();
@@ -790,6 +805,7 @@ function bind() {
   $('choice-no').addEventListener('click', () => choose(false));
   $('save').addEventListener('submit', upload);
   startBlocked();
+  document.addEventListener('visibilitychange', noteAway);
   shareButton($('share'), () => shareText({ level: game.level, day: game.day, points: finalRounds().map((r) => scoreGuess(r.guess, r.church).points), link: gameLink() }));
   $('quit').addEventListener('click', () => { location.hash = '#/'; });
   $('open-map').addEventListener('click', openMap);
