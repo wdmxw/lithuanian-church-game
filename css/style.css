@@ -354,3 +354,31 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 .box textarea { width: 100%; margin: 14px 0; padding: 12px 14px; border: 2px solid var(--violet); border-radius: 12px; background: rgb(0 0 0 / .35); color: inherit; font: inherit; resize: none; }
 .box p { margin-top: 12px; color: var(--soft); }
 .box-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+/* Challenging a friend */
+[data-screen="challenge"] #challenge-page { display: block; }
+#challenge-page h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); overflow-wrap: anywhere; }
+#challenge-page p { margin-top: 12px; }
+#ch-facts { font-weight: 800; }
+.v-winner { color: var(--yellow); font-weight: 900; font-style: italic; font-size: 1.2rem; overflow-wrap: anywhere; }
+.versus { margin-top: 6px; table-layout: fixed; }
+.versus :is(td, th) { padding: 5px 6px; border-top: 1px solid var(--line); text-align: right; vertical-align: top; overflow: hidden; text-overflow: ellipsis; }
+.versus :is(td, th):not(:first-child) { width: 6.2em; }
+.versus thead th { border-top: 0; color: var(--soft); }
+.versus th:first-child { text-align: left; font-size: .9rem; font-weight: 400; color: #fff; }
+.versus thead th:first-child { color: var(--soft); font-weight: 700; }
+.versus td b { display: block; line-height: 1.25; }
+.versus td small { color: var(--soft); }
+.versus .best b { color: var(--yellow); }
+.versus tfoot th:first-child { font-weight: 800; }
+.versus button { display: block; width: 100%; min-height: 34px; padding: 0; border: 0; background: none; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.versus button:hover { text-decoration: underline; text-underline-offset: 4px; }
+#ch-versus .versus { margin-top: 14px; }
+#ch-versus .versus tbody th { white-space: normal; }
+.pin-other span { background: #d9477a; }
+#name-form { margin-top: 14px; }
+#name-form label { display: block; margin-bottom: 6px; font-weight: 800; }
+#name-input { width: 100%; height: 48px; padding: 0 16px; border: 2px solid var(--violet); border-radius: 60px; background: rgb(0 0 0 / .35); }
+#name-input::placeholder { color: #a7a1c9; }
+@media (max-height: 760px) and (min-width: 761px) { #final-panel:has(#versus:not([hidden])) { max-height: 74dvh; overflow-y: auto; } }
+#name-input { user-select: text; -webkit-user-select: text; }

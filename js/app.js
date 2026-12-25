@@ -1,4 +1,6 @@
 import { DAILY, LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, addDays, dailyChurches, dayOf, hintCircle, isOnLevel, nameTaken, scoreGuess, seeded } from './scoring.js';
+import { decode, encode, newSeed, readChallenges, shortName } from './challenge.js';
+import { askName, challengeLink, drawIntro, drawProblem, drawReply, replyLink, versus } from './challenge-page.js';
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
@@ -44,6 +46,7 @@ function show(screen) {
 function route() {
   const name = location.hash.replace(/^#\/?/, '');
   if (name === 'game') return game ? show('game') : void (location.hash = '#/');
+  if (/^[cr]\//.test(name)) return openLink(...name.split('/'));
   if (name === 'leaderboard') { show('leaderboard'); return drawBoard(); }
   if (name === 'stats') { show('stats'); return drawStats(); }
   if (name === 'credits') { show('credits'); return drawCredits(); }
@@ -63,6 +66,7 @@ function drawResume() {
   if (saved) $('resume').textContent = isFinished(saved)
     ? t('resume.upload', { score: total(saved), level: t(`level.${saved.level}`) })
     : t('resume.level', { level: t(`level.${saved.level}`) });
+  $('resume-challenge').hidden = !savedChallenges().some((g) => !isFinished(g));
 }
 
 /** After a change of language: writes the texts again. The game itself is not touched. */
@@ -72,12 +76,13 @@ function redraw() {
   drawDaily();
   drawResume();
   drawTopScores();
+  if (document.body.dataset.screen === 'challenge') route();
   if (document.body.dataset.screen === 'leaderboard') drawBoardTables();
   if (document.body.dataset.screen === 'stats') drawStats();
   if ($('credit-list').childElementCount) { $('credit-list').replaceChildren(); drawCredits(); }
   if (document.body.dataset.screen === 'collection') drawCollection(location.hash.split('/')[2]);
   if (game && !$('result').hidden) {
-    if ($('result').dataset.view === 'round') drawRoundFacts(); else drawFinalRounds();
+    if ($('result').dataset.view === 'round') drawRoundFacts(); else if (game.code) drawVersus(); else drawFinalRounds();
   }
 }
 
@@ -267,7 +272,7 @@ function savedDaily() {
   const g = local.get('daily', null);
   return g?.day === dayOf() && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) ? g : null;
 }
-const saveGame = () => local.set(game.level === 'daily' ? 'daily' : 'game', game);
+const saveGame = () => (game.code ? saveChallenge(game) : local.set(game.level === 'daily' ? 'daily' : 'game', game));
 const current = () => game.rounds[game.index];
 
 function pickChurches() {
@@ -283,7 +288,7 @@ function pickChurches() {
 
 function newGame() {
   game = {
-    id: newId(), level: settings.level, limit: settings.limit, index: 0, hint: null, counted: true,
+    id: newId(), level: settings.level, limit: settings.limit, seed: newSeed(), index: 0, hint: null, counted: true,
     rounds: pickChurches().map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
   };
   saveGame();
@@ -330,7 +335,7 @@ function resumeGame(saved) {
 }
 
 async function openGame() {
-  location.hash = '#/game';
+  location.hash = game.code ? `#/c/${game.code}/play` : '#/game';
   show('game');
   try {
     viewer ??= new PhotoViewer($('photo'));
@@ -384,7 +389,9 @@ function frameMap() {
 function useHint() {
   const r = current();
   if (game.hint || r.done || !r.startedAt) return;
-  game.hint = { round: game.index, circle: hintCircle(byId.get(r.church), game.day && seeded(`hint ${game.day} ${r.church}`)) }; // the same for everyone in the daily challenge
+  if (!game.day) game.seed ??= newSeed(); // a game started before there were challenges
+  // The same circle for everyone in the daily challenge, and for a friend who is challenged.
+  game.hint = { round: game.index, circle: hintCircle(byId.get(r.church), seeded(`hint ${game.day ?? game.seed} ${r.church}`)) };
   saveGame();
   $('hint-btn').hidden = true;
   drawCircle(guessMap, game.hint.circle);
@@ -593,10 +600,16 @@ function showFinal() {
   $('f-streak').hidden = game.level !== 'daily' || !streak.current;
   say($('f-streak'), () => streakText(streak.current) + (streak.longest > streak.current ? ` · ${t('streak.longest', { n: streak.longest })}` : ''));
   const daily = game.level === 'daily';
-  $('again').hidden = daily;
+  $('again').hidden = daily || !!game.code;
+  $('save').hidden = $('f-rounds').hidden = !!game.code;
+  if ($('f-share')) $('f-share').hidden = !!game.code;
+  $('versus').hidden = $('f-versus').hidden = !game.code;
+  // An old game's hint was drawn at random, so a friend could not get the same one.
+  $('f-challenge').hidden = daily || !!game.code || (!!game.hint && game.seed === undefined);
   say($('f-sub'), () => t('final.sub', {
     what: daily ? t('daily.title') : t('final.level', { level: t(`level.${game.level}`) }), max: MAX_TOTAL, time: fmtTime(rounds.reduce((s, r) => s + r.ms, 0)),
   }));
+  if (game.code) { drawVersus(); return showBoth(challengeData(), [0, 1, 2, 3, 4]); }
   drawFinalRounds();
   results.show(rounds, { padding: finalPadding(), numbered: true });
   boardLevel = game.level;
@@ -617,6 +630,7 @@ function saveError(message) {
 let method = 'none';
 async function upload(e) {
   e.preventDefault();
+  if (game.code) return; // the friend might know the answers already
   const g = game;
   const name = cleanName($('player').value);
   const raw = {
@@ -643,6 +657,79 @@ async function upload(e) {
     return setSaved(true, () => rich(t('save.done')));
   }
   saveError('Uploading is not set up on this site. See the README.');
+}
+
+/* ---------- Challenging a friend ---------- */
+
+/** Challenges have their own place, so they never overwrite a normal game. */
+const savedChallenges = () => readChallenges(local.get('challenges', []), churches);
+const saveChallenge = (g) => local.set('challenges', [...savedChallenges().filter((c) => c.id !== g.id), g].slice(-10));
+const helpers = { el, fmtDistance, fmtTime, fmtLimit };
+
+/** Opens a link: #/c/… is a challenge, #/c/…/play the game itself, #/r/… a friend's result. */
+function openLink(kind, code, part) {
+  if (kind === 'c' && part === 'play' && game?.code === code) return show('game');
+  const data = decode(code, churches);
+  const saved = savedChallenges().find((g) => g.code === code);
+  // After a refresh the game goes on by itself.
+  if (part === 'play' && saved && !data.error) return resumeGame(saved);
+  show('challenge');
+  if (data.error || !!data.friend !== (kind === 'r')) return drawProblem(data.error ?? 'broken');
+  if (kind === 'r') {
+    // The friend who made the link may open it too.
+    const mine = savedChallenges().some((g) => g.seed === data.seed && g.rounds.every((r, i) => r.church === data.churches[i].id));
+    return drawReply(data, mine ? 'friend' : 'challenger', helpers);
+  }
+  drawIntro(data, saved, fmtLimit);
+  $('ch-play').onclick = () => {
+    const again = savedChallenges().find((g) => g.code === code);
+    if (again) resumeGame(again); else playChallenge(code, data);
+  };
+}
+function playChallenge(code, { level, limit, seed, churches: list }) {
+  game = {
+    id: newId(), code, level, limit, seed, index: 0, hint: null, counted: true,
+    rounds: list.map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
+  };
+  saveGame();
+  countGame('start', game.level);
+  openGame();
+}
+/** The challenge with this player's own result, in the same form as from a reply link. */
+function challengeData() {
+  const { challenger } = decode(game.code, churches);
+  return decode(encode({ ...game, rounds: game.rounds.map((r, i) => ({ church: r.church, ...challenger.rounds[i] })) }, challenger.name, { rounds: game.rounds, name: '' }), churches);
+}
+function drawVersus() {
+  const data = challengeData();
+  $('versus').replaceChildren(...versus(data, 'friend', { ...helpers, onPick: (i) => showBoth(data, [i]) }));
+}
+/** Both players' guesses on the map. The other player's pins have another colour. */
+function showBoth(data, indexes) {
+  const rounds = ({ rounds }) => indexes.map((i) => ({ church: data.churches[i], guess: rounds[i].guess }));
+  results.show([...rounds(data.friend), ...rounds(data.challenger)], { padding: finalPadding() });
+  const pins = results.markers.map((m) => m.getElement()).filter((n) => n.classList.contains('pin-guess'));
+  const mine = indexes.filter((i) => data.friend.rounds[i].guess).length;
+  for (const pin of pins.slice(mine)) { pin.classList.add('pin-other'); mark(pin, 'title', 'versus.their-guess'); }
+}
+/** Asks for a name, then shares the text with the link. The name is remembered for the next time. */
+function sendLink(button, title, text) {
+  askName(button, title, local.get('challenge-name', local.get('name', '')), (typed) => {
+    const name = shortName(typed);
+    local.set('challenge-name', name);
+    return text(name);
+  });
+}
+function sendChallenge() {
+  const g = game;
+  if (g.seed === undefined) { g.seed = newSeed(); saveGame(); }
+  sendLink($('challenge'), t('challenge.make'), (name) => `${t('challenge.message', { level: t(`level.${g.level}`) })}\n${challengeLink(encode(g, name))}`);
+}
+function sendReply() {
+  const g = game;
+  const { challenger } = decode(g.code, churches);
+  const rounds = g.rounds.map((r, i) => ({ church: r.church, ...challenger.rounds[i] }));
+  sendLink($('send-back'), t('challenge.send-back'), (name) => `${t('challenge.reply-message')}\n${replyLink(encode({ ...g, rounds }, challenger.name, { rounds: g.rounds, name }))}`);
 }
 
 /* ---------- Controls ---------- */
@@ -685,11 +772,15 @@ function setMapSize(step) {
 function bind() {
   $('setup').addEventListener('submit', (e) => { e.preventDefault(); newGame(); });
   $('resume').addEventListener('click', () => { const saved = savedGame(); if (saved) resumeGame(saved); });
+  $('resume-challenge').addEventListener('click', () => { const g = savedChallenges().findLast((g) => !isFinished(g)); if (g) resumeGame(g); });
   $('daily-play').addEventListener('click', playDaily);
   $('daily-all').addEventListener('click', () => { boardLevel = 'daily'; });
   $('my-delete').addEventListener('click', () => $('delete-box').showModal());
   $('delete-yes').addEventListener('click', deleteStats);
   $('top-all').addEventListener('click', () => { boardLevel = settings.level; });
+  $('challenge').addEventListener('click', sendChallenge);
+  $('send-back').addEventListener('click', sendReply);
+  for (const id of ['challenge', 'send-back']) say($(id).querySelector('span'), () => t($(id).querySelector('span').dataset.label));
   setInterval(() => { if (document.body.dataset.screen === 'home') drawDaily(); }, 30_000);
   $('guess-btn').addEventListener('click', () => current().guess && finishRound());
   $('next').addEventListener('click', nextRound);

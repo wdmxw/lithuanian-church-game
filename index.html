@@ -83,6 +83,7 @@
       </fieldset>
       <button class="btn green big" type="submit" data-t="play">Play</button>
       <button class="btn purple" type="button" id="resume" hidden>Continue last game</button>
+      <button class="btn purple" type="button" id="resume-challenge" data-t="challenge.resume" hidden>Continue the challenge</button>
     </form>
     <section class="card">
       <div class="card-head"><h2 id="top-title"></h2><a href="#/leaderboard" id="top-all" data-t="see-all">See all</a></div>
@@ -188,6 +189,19 @@
   </div>
 </main>
 
+<main id="challenge-page" class="screen">
+  <div class="page">
+    <section class="card">
+      <h1 id="ch-title"></h1>
+      <p class="sub" id="ch-text"></p>
+      <p id="ch-facts"></p>
+      <div id="ch-versus"></div>
+      <div class="box-buttons"><button class="btn green big" id="ch-play" type="button"></button><a class="btn dark" href="#/" data-t="home">Home</a></div>
+      <p class="hint" id="ch-note"></p>
+    </section>
+  </div>
+</main>
+
 <main id="privacy" class="screen">
   <div class="page">
     <h1 data-t="privacy.title">Privacy</h1>
@@ -206,6 +220,10 @@
     <section class="card">
       <h2 data-t="privacy.board">Leaderboard</h2>
       <p data-t="privacy.board-1">If you press Upload, the name you typed, your guesses, times and the date become public in the <a href="https://github.com/wdmxw/lithuanian-church-game" target="_blank" rel="noopener">game's files on GitHub</a>. Use a nickname if you like.</p>
+    </section>
+    <section class="card">
+      <h2 data-t="challenge.make">Challenge a friend</h2>
+      <p data-t="privacy.browser-3">Challenges you play are kept in this browser too. If you challenge a friend or send a result back, the link itself holds your guesses, times and the name you typed, if any. Anyone who has the link can see them.</p>
     </section>
     <section class="card">
       <h2 data-t="privacy.browser">In your browser</h2>
@@ -290,7 +308,12 @@
         <p class="streak" id="f-streak" hidden></p>
       </div>
       <ol class="f-rounds" id="f-rounds"></ol>
+      <div id="versus" hidden></div>
       <div class="f-side">
+        <div id="f-versus" hidden>
+          <div class="f-actions"><button class="btn green" id="send-back" type="button" aria-live="polite"><span data-label="challenge.send-back">Send my result back</span></button></div>
+          <p class="hint" data-t="challenge.no-upload">A challenge can't go on the leaderboard, because you might already know the answers.</p>
+        </div>
         <form id="save">
           <label for="player" data-t="save.title">Save to the leaderboard</label>
           <div class="save-row"><input id="player" maxlength="20" autocomplete="nickname" placeholder="Your name" data-t-placeholder="save.name" required><button class="btn purple" type="submit" data-t="save.upload">Upload</button></div>
@@ -298,9 +321,19 @@
         </form>
         <div class="f-actions" id="f-share"><button class="btn purple" id="share" type="button" aria-live="polite"><span data-label="share">Share</span></button></div>
         <div class="f-actions"><button class="btn green" id="again" type="button" data-t="again">Play again</button><a class="btn dark" href="#/" data-t="home">Home</a></div>
+        <div class="f-actions" id="f-challenge"><button class="btn purple" id="challenge" type="button" aria-live="polite"><span data-label="challenge">Challenge a friend</span></button></div>
       </div>
     </div>
   </section>
+  <dialog class="card box" id="name-box" aria-labelledby="name-title">
+    <h2 id="name-title"></h2>
+    <form method="dialog" id="name-form">
+      <label for="name-input" data-t="challenge.name">Your name (you can leave it empty)</label>
+      <input id="name-input" maxlength="20" autocomplete="nickname" placeholder="Your name" data-t-placeholder="save.name">
+      <p class="hint" data-t="challenge.link-about">The link holds your guesses, times and this name.</p>
+      <div class="box-buttons"><button class="btn green" data-t="challenge.share">Share the link</button><button class="btn dark" type="button" id="name-cancel" data-t="cancel">Cancel</button></div>
+    </form>
+  </dialog>
 </main>
 
 <dialog class="card box" id="share-box" aria-labelledby="share-title">
