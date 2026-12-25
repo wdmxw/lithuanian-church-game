@@ -13,7 +13,7 @@ import { describeDevice } from './device.js';
 
 const DAY = 86_400_000;
 export const KEEP_DAYS = 30;
-export const BAN_DAYS = 180;
+export const BAN_DAYS = 30;
 const MAX_LENGTH = 900;
 const MAX_PROTEST = 500;
 

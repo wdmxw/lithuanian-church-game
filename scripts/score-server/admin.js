@@ -31,7 +31,7 @@ export const ADMIN_PAGE = String.raw`<!DOCTYPE html>
   <h2 id="bans-title">Banned</h2>
   <div class="wide"><table><tbody id="bans"></tbody></table></div>
   <h2>All scores</h2>
-  <p>Kept for 30 days. A ban blocks uploads from that connection for 6 months. It can also block others on the same Wi-Fi. Press a player to see each round.</p>
+  <p>Kept for 30 days. A ban blocks uploads from that connection for 1 month. It can also block others on the same Wi-Fi. Press a player to see each round.</p>
   <div class="wide"><table><thead><tr><th>Sent</th><th>Name</th><th>Board</th><th>Points</th><th>Time taken</th><th>Device</th><th>IP address</th><th></th></tr></thead><tbody id="scores"></tbody></table></div>
 </div>
 <script>

@@ -223,7 +223,7 @@ test('old scores and bans are deleted, as the Privacy page says', async (t) => {
   assert.deepEqual(await upload(game('back', 'Back')), { ok: true });
   await worker.scheduled({}, env);
   assert.equal(db.prepare('SELECT count(*) AS n FROM bans').get().n, 0);
-  assert.match(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), new RegExp(`deleted after ${KEEP_DAYS} days.*up to ${BAN_DAYS / 30} months`));
+  assert.match(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), new RegExp(`deleted after ${KEEP_DAYS} days.*up to ${BAN_DAYS / 30} month\\.`));
 });
 
 test('the answers of the score server are translated', () => {
