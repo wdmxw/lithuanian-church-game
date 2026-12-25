@@ -1,5 +1,6 @@
 // Leaderboard reading and uploading, plus things kept in this browser.
 import { CONFIG, githubRepo } from './config.js';
+import { deviceDetails } from './device.js';
 import { addEntry, newResults, rank } from './scoring.js';
 
 const KEY = 'kur-baznycia:';
@@ -49,10 +50,12 @@ export function rememberUpload(entry) {
 }
 
 export async function sendOnline(raw) {
+  // Only the score server gets these. It does not pass them on.
+  const body = CONFIG.scoreUrl ? { ...raw, device: await deviceDetails() } : raw;
   let j;
   try {
     // Sent as plain text: Google's scripts do not answer the check browsers make before sending JSON.
-    const r = await fetch(CONFIG.scoreUrl || CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify(raw), signal: AbortSignal.timeout(30_000) });
+    const r = await fetch(CONFIG.scoreUrl || CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify(body), signal: AbortSignal.timeout(30_000) });
     j = await r.json();
   } catch { throw new Error('The upload did not go through. Check your connection and press Upload again.'); }
   if (!j.ok) throw Object.assign(new Error(j.error || 'The result could not be saved. Press Upload again.'), { blocked: j.blocked });

@@ -6,6 +6,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { CONFIG } from '../js/config.js';
 import { errorText, setLang } from '../js/i18n.js';
 import worker, { BAN_DAYS, KEEP_DAYS, network } from '../scripts/score-server/worker.js';
+import { describeDevice } from '../scripts/score-server/device.js';
+import { deviceDetails } from '../js/device.js';
 import { googleScript } from './google-script.js';
 
 const { churches } = JSON.parse(fs.readFileSync(new URL('../data/churches.json', import.meta.url)));
@@ -62,6 +64,45 @@ test('a result is passed on, and only the owner sees who sent it', async (t) => 
   for (const key of ['', 'wrong', 'owner-secret2']) assert.equal((await admin(null, key)).status, 401);
   assert.equal((await admin({ action: 'ban', id: s.id }, 'wrong')).status, 401);
   assert.equal((await call('/other')).status, 404);
+});
+
+test('the device is shown to the owner and never passed on', async (t) => {
+  const { google, sent, upload, admin } = setup(t);
+  const android = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36';
+  const device = { model: 'SM-S921B', version: '16.0.0', browser: '143.0.7499.52' };
+  assert.deepEqual(await upload({ ...game('ona1', 'Ona'), device }, undefined, android), { ok: true });
+  for (const [i, odd] of [null, 'x', 5, [], { model: { a: 1 } }, { model: 'x'.repeat(200) }].entries()) assert.deepEqual(await upload({ ...game(`odd${i}`, 'Odd'), device: odd }), { ok: true });
+  const { scores } = (await admin()).body;
+  assert.deepEqual(scores.find((s) => s.name === 'Ona').about, { model: 'SM-S921B', system: 'Android 16', browser: 'Chrome 143.0.7499.52', odd: false });
+  assert.ok(![...sent, JSON.stringify(google.get())].some((text) => /device|SM-S921B/.test(text)));
+});
+
+test('what devices say about themselves', () => {
+  const read = (ua, details) => { const { model, system, browser } = describeDevice(ua, details); return [model, system, browser].join(' | '); };
+  const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ';
+  const windows = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+  for (const [ua, expected, details] of [
+    [iphone + 'Mobile/24B156 [FBAN/FBIOS;FBAV/591.0.0.42.107;FBDV/iPhone14,7;FBSN/iOS;FBSV/27.2.1]', 'iPhone 14 | iOS 27.2.1 | Facebook app 591.0.0.42.107'],
+    [iphone + 'Mobile/24B156 [FBAN/MessengerForiOS;FBAV/500.1;FBDV/iPhone99,1;FBSV/27.2]', 'iPhone (99,1) | iOS 27.2 | Messenger 500.1'],
+    [iphone + 'Mobile/24B156 Instagram 400.0.0.1 (iPhone16,1; iOS 27_2_1; lt_LT)', 'iPhone 15 Pro | iOS 27.2.1 | Instagram app 400.0.0.1'],
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.1 Mobile/15E148 Safari/604.1', 'iPhone | iOS 27.1 | Safari 27.1'],
+    [iphone + 'Mobile/24B156', 'iPhone | iOS 27.2.1 | Another app'],
+    ['Mozilla/5.0 (Linux; Android 15; SM-A546B Build/AP3A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.1.2 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/590.0;]', 'SM-A546B | Android 15 | Facebook app 590'],
+    ['Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36', 'Android, model not given | Android | Chrome 143'],
+    ['Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0', 'Android, model not given | Android 15 | Firefox 146'],
+    [windows, 'Windows computer | Windows 10 or 11 | Chrome 143'],
+    [windows, 'Windows computer | Windows 11 | Chrome 143.0.7499.52', { model: '', version: '19.0.0', browser: '143.0.7499.52' }],
+    [windows + ' Edg/143.0.0.0', 'Windows computer | Windows 10 | Edge 143.0.3650.1', { version: '10.0.0', browser: '143.0.3650.1' }],
+    ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15', 'Mac | macOS | Safari 26.1'],
+    ['python-requests/2.32', 'Not a normal browser |  | python-requests/2.32'], ['', 'Not a normal browser |  | nothing sent'],
+  ]) assert.equal(read(ua, details), expected, ua);
+});
+
+test('the game asks the browser for its model and version', async () => {
+  const browser = { getHighEntropyValues: async () => ({ model: 'Pixel 9', platformVersion: '16.0.0', fullVersionList: [{ brand: 'Not=A?Brand', version: '8' }, { brand: 'Chromium', version: '143.0.1' }, { brand: 'Google Chrome', version: '143.0.2' }] }) };
+  assert.deepEqual(await deviceDetails(browser), { model: 'Pixel 9', version: '16.0.0', browser: '143.0.2' });
+  assert.equal(await deviceDetails(undefined), undefined); // Safari and Firefox
+  assert.equal(await deviceDetails({ getHighEntropyValues: () => Promise.reject(new Error('no')) }), undefined);
 });
 
 test('without its key the list stays closed', async (t) => {

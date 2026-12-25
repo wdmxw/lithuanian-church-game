@@ -38,11 +38,6 @@ const STORE = 'score-admin-key';
 const given = location.hash.match(/^#key=([\w-]+)$/);
 if (given) { localStorage.setItem(STORE, given[1]); history.replaceState(null, '', location.pathname); }
 
-function device(ua) {
-  const system = [[/iPhone/, 'iPhone'], [/iPad/, 'iPad'], [/Android/, 'Android'], [/Windows/, 'Windows'], [/CrOS/, 'Chromebook'], [/Mac OS/, 'Mac'], [/Linux/, 'Linux']].find(([re]) => re.test(ua));
-  const browser = [[/Edg/, 'Edge'], [/OPR|Opera/, 'Opera'], [/SamsungBrowser/, 'Samsung Internet'], [/FBAN|FBAV|Messenger/, 'Facebook or Messenger'], [/Instagram/, 'Instagram'], [/Firefox|FxiOS/, 'Firefox'], [/Chrome|CriOS/, 'Chrome'], [/Safari/, 'Safari']].find(([re]) => re.test(ua));
-  return system && browser ? system[1] + ', ' + browser[1] : 'Not a normal browser';
-}
 function el(tag, props, ...children) { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; }
 const when = (ms) => new Date(ms).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const seconds = (ms) => (ms / 1000).toFixed(ms < 10000 ? 2 : 0) + ' s';
@@ -64,7 +59,7 @@ function draw({ scores, bans }) {
       el('td', {}, s.level, ...(s.day ? [el('small', {}, s.day)] : [])),
       el('td', {}, s.points === null ? 'Not valid' : s.points.toLocaleString('en-US')),
       el('td', {}, s.ms === null ? '' : seconds(s.ms), ...(s.fastest === null ? [] : [el('small', { className: s.fastest < 1000 ? 'bad' : '' }, 'fastest round ' + seconds(s.fastest))])),
-      el('td', { title: s.device }, device(s.device), ...(device(s.device).startsWith('Not') ? [el('small', { className: 'bad' }, s.device.slice(0, 40) || 'nothing sent')] : [])),
+      el('td', { title: s.device }, s.about.model, el('small', {}, s.about.system), el('small', { className: s.about.odd ? 'bad' : '' }, s.about.browser)),
       el('td', {}, s.ip),
       el('td', {}, flag, ban));
   }));

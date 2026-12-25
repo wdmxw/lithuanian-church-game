@@ -8,6 +8,7 @@ import churchFile from '../../data/churches.json' with { type: 'json' };
 import { CONFIG } from '../../js/config.js';
 import { buildEntry } from '../../js/scoring.js';
 import { ADMIN_PAGE } from './admin.js';
+import { describeDevice } from './device.js';
 
 const DAY = 86_400_000;
 export const KEEP_DAYS = 30;
@@ -37,10 +38,12 @@ export default {
 /** A result from the game. The messages are translated in js/texts.js. */
 async function receive(request, env) {
   const text = await request.text();
-  if (text.length > MAX_LENGTH) return { error: 'Result is too large.' };
-  let raw;
-  try { raw = JSON.parse(text); } catch { return { error: 'Result is not readable.' }; }
+  if (text.length > MAX_LENGTH + 400) return { error: 'Result is too large.' };
+  let raw, details;
+  // The device details are for the owner only, so they are taken out before anything is passed on.
+  try { ({ device: details, ...raw } = JSON.parse(text)); } catch { return { error: 'Result is not readable.' }; }
   if (typeof raw?.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id) || !Array.isArray(raw.rounds)) return { error: 'Result is not readable.' };
+  if (JSON.stringify(raw).length > MAX_LENGTH) return { error: 'Result is too large.' };
   try {
     const now = Date.now();
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -53,8 +56,9 @@ async function receive(request, env) {
     try { entry = buildEntry(raw, churchFile.churches, new Date(now)); } catch { /* shown as not valid */ }
     const cut = (value, length) => String(value ?? '').slice(0, length);
     // Kept first, so nothing gets on the leaderboard without it.
-    await env.DB.prepare('INSERT OR IGNORE INTO scores (id, time, ip, net, device, name, level, day, points, ms, fastest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(raw.id, now, ip, net, cut(request.headers.get('User-Agent'), 300), entry?.name ?? cut(raw.name, 40), cut(raw.level, 10), entry?.day ?? null,
+    await env.DB.prepare('INSERT OR IGNORE INTO scores (id, time, ip, net, device, details, name, level, day, points, ms, fastest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(raw.id, now, ip, net, cut(request.headers.get('User-Agent'), 500),
+        JSON.stringify({ model: cut(details?.model, 60), version: cut(details?.version, 30), browser: cut(details?.browser, 30) }), entry?.name ?? cut(raw.name, 40), cut(raw.level, 10), entry?.day ?? null,
         entry?.score ?? null, entry?.timeMs ?? null, entry ? Math.min(...entry.rounds.map((r) => r.ms)) : null).run();
 
     const answer = await fetch(CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify({ ...raw, key: env.INBOX_KEY }), signal: AbortSignal.timeout(25_000) });
@@ -105,7 +109,7 @@ async function list(env) {
     env.DB.prepare('SELECT * FROM scores WHERE time > ? ORDER BY time DESC LIMIT 1000').bind(now - KEEP_DAYS * DAY),
     env.DB.prepare('SELECT bans.*, protests.text, protests.time, protests.kept FROM bans LEFT JOIN protests USING (net) WHERE until > ? ORDER BY since DESC').bind(now),
   ]);
-  return { scores: scores.results, bans: bans.results };
+  return { scores: scores.results.map((s) => ({ ...s, about: describeDevice(s.device, JSON.parse(s.details || '{}')) })), bans: bans.results };
 }
 
 async function change(what, env) {
