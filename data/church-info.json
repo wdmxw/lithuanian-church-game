@@ -1,0 +1,1689 @@
+{
+  "about": "Names, places and facts about the churches, shown in the collection and after a guess. Every church has at least one source; anything that could not be confirmed is left out.",
+  "counties": {
+    "alytus": {"en":"Alytus County","lt":"Alytaus apskritis"},
+    "kaunas": {"en":"Kaunas County","lt":"Kauno apskritis"},
+    "klaipeda": {"en":"Klaipėda County","lt":"Klaipėdos apskritis"},
+    "marijampole": {"en":"Marijampolė County","lt":"Marijampolės apskritis"},
+    "panevezys": {"en":"Panevėžys County","lt":"Panevėžio apskritis"},
+    "siauliai": {"en":"Šiauliai County","lt":"Šiaulių apskritis"},
+    "taurage": {"en":"Tauragė County","lt":"Tauragės apskritis"},
+    "telsiai": {"en":"Telšiai County","lt":"Telšių apskritis"},
+    "utena": {"en":"Utena County","lt":"Utenos apskritis"},
+    "vilnius": {"en":"Vilnius County","lt":"Vilniaus apskritis"}
+  },
+  "municipalities": {
+    "akmene-r": {"en":"Akmenė District","lt":"Akmenės rajono savivaldybė","county":"siauliai"},
+    "alytus-m": {"en":"Alytus City","lt":"Alytaus miesto savivaldybė","county":"alytus"},
+    "alytus-r": {"en":"Alytus District","lt":"Alytaus rajono savivaldybė","county":"alytus"},
+    "anyksciai-r": {"en":"Anykščiai District","lt":"Anykščių rajono savivaldybė","county":"utena"},
+    "birstonas": {"en":"Birštonas Municipality","lt":"Birštono savivaldybė","county":"kaunas"},
+    "birzai-r": {"en":"Biržai District","lt":"Biržų rajono savivaldybė","county":"panevezys"},
+    "druskininkai": {"en":"Druskininkai Municipality","lt":"Druskininkų savivaldybė","county":"alytus"},
+    "elektrenai": {"en":"Elektrėnai Municipality","lt":"Elektrėnų savivaldybė","county":"vilnius"},
+    "ignalina-r": {"en":"Ignalina District","lt":"Ignalinos rajono savivaldybė","county":"utena"},
+    "joniskis-r": {"en":"Joniškis District","lt":"Joniškio rajono savivaldybė","county":"siauliai"},
+    "jurbarkas-r": {"en":"Jurbarkas District","lt":"Jurbarko rajono savivaldybė","county":"taurage"},
+    "kaisiadorys-r": {"en":"Kaišiadorys District","lt":"Kaišiadorių rajono savivaldybė","county":"kaunas"},
+    "kaunas-m": {"en":"Kaunas City","lt":"Kauno miesto savivaldybė","county":"kaunas"},
+    "kaunas-r": {"en":"Kaunas District","lt":"Kauno rajono savivaldybė","county":"kaunas"},
+    "kedainiai-r": {"en":"Kėdainiai District","lt":"Kėdainių rajono savivaldybė","county":"kaunas"},
+    "kelme-r": {"en":"Kelmė District","lt":"Kelmės rajono savivaldybė","county":"siauliai"},
+    "klaipeda-m": {"en":"Klaipėda City","lt":"Klaipėdos miesto savivaldybė","county":"klaipeda"},
+    "klaipeda-r": {"en":"Klaipėda District","lt":"Klaipėdos rajono savivaldybė","county":"klaipeda"},
+    "kretinga-r": {"en":"Kretinga District","lt":"Kretingos rajono savivaldybė","county":"klaipeda"},
+    "kupiskis-r": {"en":"Kupiškis District","lt":"Kupiškio rajono savivaldybė","county":"panevezys"},
+    "lazdijai-r": {"en":"Lazdijai District","lt":"Lazdijų rajono savivaldybė","county":"alytus"},
+    "marijampole": {"en":"Marijampolė Municipality","lt":"Marijampolės savivaldybė","county":"marijampole"},
+    "mazeikiai-r": {"en":"Mažeikiai District","lt":"Mažeikių rajono savivaldybė","county":"telsiai"},
+    "moletai-r": {"en":"Molėtai District","lt":"Molėtų rajono savivaldybė","county":"utena"},
+    "neringa": {"en":"Neringa Municipality","lt":"Neringos savivaldybė","county":"klaipeda"},
+    "pakruojis-r": {"en":"Pakruojis District","lt":"Pakruojo rajono savivaldybė","county":"siauliai"},
+    "palanga-m": {"en":"Palanga City","lt":"Palangos miesto savivaldybė","county":"klaipeda"},
+    "panevezys-m": {"en":"Panevėžys City","lt":"Panevėžio miesto savivaldybė","county":"panevezys"},
+    "panevezys-r": {"en":"Panevėžys District","lt":"Panevėžio rajono savivaldybė","county":"panevezys"},
+    "pasvalys-r": {"en":"Pasvalys District","lt":"Pasvalio rajono savivaldybė","county":"panevezys"},
+    "plunge-r": {"en":"Plungė District","lt":"Plungės rajono savivaldybė","county":"telsiai"},
+    "prienai-r": {"en":"Prienai District","lt":"Prienų rajono savivaldybė","county":"kaunas"},
+    "radviliskis-r": {"en":"Radviliškis District","lt":"Radviliškio rajono savivaldybė","county":"siauliai"},
+    "raseiniai-r": {"en":"Raseiniai District","lt":"Raseinių rajono savivaldybė","county":"kaunas"},
+    "rietavas": {"en":"Rietavas Municipality","lt":"Rietavo savivaldybė","county":"telsiai"},
+    "rokiskis-r": {"en":"Rokiškis District","lt":"Rokiškio rajono savivaldybė","county":"panevezys"},
+    "salcininkai-r": {"en":"Šalčininkai District","lt":"Šalčininkų rajono savivaldybė","county":"vilnius"},
+    "siauliai-m": {"en":"Šiauliai City","lt":"Šiaulių miesto savivaldybė","county":"siauliai"},
+    "silale-r": {"en":"Šilalė District","lt":"Šilalės rajono savivaldybė","county":"taurage"},
+    "silute-r": {"en":"Šilutė District","lt":"Šilutės rajono savivaldybė","county":"klaipeda"},
+    "sirvintos-r": {"en":"Širvintos District","lt":"Širvintų rajono savivaldybė","county":"vilnius"},
+    "skuodas-r": {"en":"Skuodas District","lt":"Skuodo rajono savivaldybė","county":"klaipeda"},
+    "svencionys-r": {"en":"Švenčionys District","lt":"Švenčionių rajono savivaldybė","county":"vilnius"},
+    "taurage-r": {"en":"Tauragė District","lt":"Tauragės rajono savivaldybė","county":"taurage"},
+    "telsiai-r": {"en":"Telšiai District","lt":"Telšių rajono savivaldybė","county":"telsiai"},
+    "trakai-r": {"en":"Trakai District","lt":"Trakų rajono savivaldybė","county":"vilnius"},
+    "ukmerge-r": {"en":"Ukmergė District","lt":"Ukmergės rajono savivaldybė","county":"vilnius"},
+    "utena-r": {"en":"Utena District","lt":"Utenos rajono savivaldybė","county":"utena"},
+    "varena-r": {"en":"Varėna District","lt":"Varėnos rajono savivaldybė","county":"alytus"},
+    "vilkaviskis-r": {"en":"Vilkaviškis District","lt":"Vilkaviškio rajono savivaldybė","county":"marijampole"},
+    "vilnius-m": {"en":"Vilnius City","lt":"Vilniaus miesto savivaldybė","county":"vilnius"},
+    "vilnius-r": {"en":"Vilnius District","lt":"Vilniaus rajono savivaldybė","county":"vilnius"},
+    "visaginas": {"en":"Visaginas Municipality","lt":"Visagino savivaldybė","county":"utena"},
+    "zarasai-r": {"en":"Zarasai District","lt":"Zarasų rajono savivaldybė","county":"utena"}
+  },
+  "styles": {
+    "baroque": {"en":"Baroque","lt":"Barokas"},
+    "contemporary": {"en":"Contemporary","lt":"Šiuolaikinė architektūra"},
+    "folk": {"en":"Folk architecture","lt":"Liaudies architektūra"},
+    "gothic": {"en":"Gothic","lt":"Gotika"},
+    "historicism": {"en":"Historicism","lt":"Istorizmas"},
+    "modernism": {"en":"Modernism","lt":"Modernizmas"},
+    "neobaroque": {"en":"Neo-Baroque","lt":"Neobarokas"},
+    "neobyzantine": {"en":"Neo-Byzantine","lt":"Neobizantinis stilius"},
+    "neoclassicism": {"en":"Neoclassicism","lt":"Klasicizmas"},
+    "neogothic": {"en":"Neo-Gothic","lt":"Neogotika"},
+    "neoromanesque": {"en":"Neo-Romanesque","lt":"Neoromanika"},
+    "postmodernism": {"en":"Postmodernism","lt":"Postmodernizmas"},
+    "renaissance": {"en":"Renaissance","lt":"Renesansas"},
+    "suzdal": {"en":"Suzdal style","lt":"Suzdalės stilius"}
+  },
+  "churches": {
+    "25411318": {
+      "name": {"en":"Minor Basilica of the Visitation of the Blessed Virgin Mary, Žemaičių Kalvarija","lt":"Žemaičių Kalvarijos Švč. Mergelės Marijos Apsilankymo mažoji bazilika"},
+      "municipality": "plunge-r",
+      "built": {"en":"1780–1822","lt":"1780–1822 m."},
+      "styles": ["baroque","neoclassicism"],
+      "architect": {"en":"Augustinas Kosakauskas","lt":"Augustinas Kosakauskas"},
+      "facts": [
+        {"en":"One of the largest Catholic feasts in Lithuania is held here every year.","lt":"Čia kasmet vyksta vieni didžiausių Lietuvoje atlaidų."},
+        {"en":"In 1637–1639 nineteen Stations of the Cross chapels were built around the town, and it became famous across Samogitia.","lt":"1637–1639 m. apylinkėse pastatyta 19 Kryžiaus kelio koplyčių, ir vietovė išgarsėjo visoje Žemaitijoje."},
+        {"en":"The historian Simonas Daukantas and the future bishop Motiejus Valančius went to the school run by the monks here.","lt":"Vienuolių mokykloje mokėsi istorikas Simonas Daukantas ir būsimasis vyskupas Motiejus Valančius."},
+        {"en":"The church burned down in 1896 together with its archive and library, and was repaired by 1902.","lt":"1896 m. bažnyčia sudegė kartu su archyvu ir biblioteka, o iki 1902 m. buvo sutvarkyta."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%BDemai%C4%8Di%C5%B3_Kalvarijos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Apsilankymo_bazilika"}
+      ]
+    },
+    "96597624": {
+      "name": {"en":"Church of the Nativity of the Blessed Virgin Mary, Labanoras","lt":"Labanoro Švč. Mergelės Marijos Gimimo bažnyčia"},
+      "municipality": "svencionys-r",
+      "built": {"en":"2010–2011","lt":"2010–2011 m."},
+      "facts": [
+        {"en":"It burned down completely one night in December 2009 and was rebuilt in wood by 2011.","lt":"2009 m. gruodžio naktį ji visiškai sudegė, o 2011 m. vėl stovėjo – atstatyta iš medžio."},
+        {"en":"Only the old bell tower survived the fire.","lt":"Per gaisrą išliko tik senoji varpinė."},
+        {"en":"The church that burned was built in 1818–1820, and had been restored just before the fire.","lt":"Sudegusi bažnyčia buvo pastatyta 1818–1820 m. ir prieš pat gaisrą restauruota."},
+        {"en":"A church in Labanoras is already on a list of parishes from 1521.","lt":"Labanoro bažnyčia minima jau 1521 m. bažnyčių sąraše."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Labanoro_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Gimimo_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "c9986c65": {
+      "name": {"en":"Church of the Blessed Virgin Mary, Help of Christians, Alytus","lt":"Alytaus Švč. Mergelės Marijos Krikščionių Pagalbos bažnyčia"},
+      "municipality": "alytus-m",
+      "built": {"en":"1991–2001","lt":"1991–2001 m."},
+      "styles": ["contemporary"],
+      "architect": {"en":"Kęstutis Kisielius, Kęstutis Pempė, Gytis Ramunis","lt":"Kęstutis Kisielius, Kęstutis Pempė, Gytis Ramunis"},
+      "facts": [
+        {"en":"Its outside takes after the churches of Scandinavia.","lt":"Iš išorės ji primena Skandinavijos bažnyčias."},
+        {"en":"Before it was built, the parish held its first Masses in a school sports hall.","lt":"Kol bažnyčios nebuvo, pirmosios parapijos mišios vyko mokyklos sporto salėje."},
+        {"en":"It is also called the Vidzgiris church, after its neighbourhood.","lt":"Pagal mikrorajoną ji dar vadinama Vidzgirio bažnyčia."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Alytaus_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Krik%C5%A1%C4%8Dioni%C5%B3_Pagalbos_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Blessed_Virgin_Mary%2C_Help_of_Christians%2C_Alytus"}
+      ]
+    },
+    "d15641d1": {
+      "name": {"en":"Church of St. Matthew the Apostle and Evangelist, Anykščiai","lt":"Anykščių Šv. apaštalo evangelisto Mato bažnyčia"},
+      "municipality": "anyksciai-r",
+      "built": {"en":"1899–1909","lt":"1899–1909 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Nikolai Andreyev","lt":"Nikolajus Andrejevas"},
+      "facts": [
+        {"en":"Its two 79-metre towers make it the tallest church in Lithuania.","lt":"Du 79 metrų bokštai – ji aukščiausia bažnyčia Lietuvoje."},
+        {"en":"Before the First World War the towers were even taller, about 84 metres. They were damaged in the war and rebuilt in 1928.","lt":"Iki Pirmojo pasaulinio karo bokštai buvo dar aukštesni – apie 84 metrus. Per karą jie apgriauti, o 1928 m. atstatyti."},
+        {"en":"The previous church on this spot, white and without a tower, stood for more than a century.","lt":"Ankstesnė šios vietos bažnyčia buvo balta, be bokštų ir stovėjo daugiau nei šimtą metų."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Anyk%C5%A1%C4%8Di%C5%B3_%C5%A1v._apa%C5%A1talo_evangelisto_Mato_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Anyk%C5%A1%C4%8Diai_Church"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=32802"}
+      ]
+    },
+    "b64eea52": {
+      "name": {"en":"Church of St. Anthony of Padua, Birštonas","lt":"Birštono Šv. Antano Paduviečio bažnyčia"},
+      "municipality": "birstonas",
+      "built": {"en":"1909","lt":"1909 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Vaclovas Michnevičius","lt":"Vaclovas Michnevičius"},
+      "facts": [
+        {"en":"In 1957 Vincentas Sladkevičius, later a cardinal, was made a bishop in the rectory here.","lt":"1957 m. čia, klebonijoje, vyskupu įšventintas Vincentas Sladkevičius, vėliau tapęs kardinolu."},
+        {"en":"It is thought to be the fourth church in the town’s history.","lt":"Manoma, kad tai ketvirtoji bažnyčia miesto istorijoje."},
+        {"en":"Bishop Teofilius Matulionis settled here in 1956 after years in Soviet prisons.","lt":"1956 m. čia apsigyveno iš sovietų kalėjimų grįžęs vyskupas Teofilius Matulionis."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Bir%C5%A1tono_%C5%A1v._Antano_Paduvie%C4%8Dio_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "013185a0": {
+      "name": {"en":"Evangelical Reformed Church, Biržai","lt":"Biržų evangelikų reformatų bažnyčia"},
+      "municipality": "birzai-r",
+      "built": {"en":"1867–1874","lt":"1867–1874 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Heinrich Schell","lt":"Heinrichas Schellis"},
+      "facts": [
+        {"en":"Its Neo-Gothic interior has survived as a whole: pulpit, pews, tables and organ loft, all of wood.","lt":"Čia išliko vientisas neogotikinis interjeras: sakykla, suolai, stalai ir vargonų pakyla – viskas iš medžio."},
+        {"en":"The Reformed community in Biržai was started by the Radziwiłł family. Its church is first mentioned in 1584.","lt":"Biržų reformatų parapiją įkūrė Radvilos. Jų bažnyčia pirmą kartą paminėta 1584 m."},
+        {"en":"The architect came from Riga, and the parishioners paid for the building themselves.","lt":"Architektas buvo iš Rygos, o už statybas sumokėjo patys parapijiečiai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Bir%C5%BE%C5%B3_evangelik%C5%B3_reformat%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=36650"}
+      ]
+    },
+    "e031ee2b": {
+      "name": {"en":"Church of St. John the Baptist, Biržai","lt":"Biržų Šv. Jono Krikštytojo bažnyčia"},
+      "municipality": "birzai-r",
+      "built": {"en":"1853–1861","lt":"1853–1861 m."},
+      "architect": {"en":"Tomas Tišeckis","lt":"Tomas Tišeckis"},
+      "facts": [
+        {"en":"Its predecessor in the 18th century was a wooden church with five towers.","lt":"XVIII a. jos pirmtakė buvo medinė ir turėjo net penkis bokštus."},
+        {"en":"Count Jan Tyszkiewicz, whose family owned Biržai, paid for the present church.","lt":"Dabartinę bažnyčią pastatydino grafas Jonas Tiškevičius – Biržai tada priklausė jo giminei."},
+        {"en":"In 1589 the Protestant Radziwiłłs tore down the Catholic church that stood in the town.","lt":"1589 m. protestantai Radvilos nugriovė mieste stovėjusią katalikų bažnyčią."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Bir%C5%BE%C5%B3_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1309"}
+      ]
+    },
+    "ecf83603": {
+      "name": {"en":"Evangelical Lutheran Church, Būtingė","lt":"Būtingės evangelikų liuteronų bažnyčia"},
+      "municipality": "palanga-m",
+      "built": {"en":"1824","lt":"1824 m."},
+      "styles": ["neoclassicism"],
+      "facts": [
+        {"en":"It is the fifth church of its parish. A storm carried the first one into the sea.","lt":"Tai jau penktoji parapijos bažnyčia. Pirmąją audra nunešė į jūrą."},
+        {"en":"The parish was founded around 1560 and is one of the four oldest Lutheran parishes in Lithuania.","lt":"Parapija įkurta apie 1560 m. – tai viena iš keturių seniausių liuteronų parapijų Lietuvoje."},
+        {"en":"A model of a sailing ship used to hang in the porch. A sculptor made a new one in 2000.","lt":"Bažnyčios prieangyje kadaise kabojo burlaivio modelis. 2000 m. skulptorius jį atkūrė."},
+        {"en":"The tower was added in 1866.","lt":"Bokštas pristatytas tik 1866 m."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/B%C5%ABting%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=32574"}
+      ]
+    },
+    "b51119f7": {
+      "name": {"en":"Church of the Icon of the Mother of God “Joy of All Who Sorrow”, Druskininkai","lt":"Druskininkų Dievo Motinos ikonos „Visų liūdinčiųjų Džiaugsmas“ cerkvė"},
+      "municipality": "druskininkai",
+      "built": {"en":"1861–1865","lt":"1861–1865 m."},
+      "facts": [
+        {"en":"It was built when Druskininkai had become a popular spa visited by many wealthy Russians.","lt":"Ji pastatyta tada, kai Druskininkai tapo populiariu kurortu, kur ilsėjosi daug turtingų rusų."},
+        {"en":"The building was organised by Yakov Rozhnov, vice-governor of Grodno, who also gave his own money.","lt":"Statybomis rūpinosi Gardino vicegubernatorius Jakovas Rožnovas – jis davė ir savo pinigų."},
+        {"en":"A temporary church was set up in his house in 1857.","lt":"Dar 1857 m. jo name veikė laikina cerkvė."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Druskinink%C5%B3_Dievo_Motinos_ikonos_%E2%80%9EVis%C5%B3_li%C5%ABdin%C4%8Di%C5%B3j%C5%B3_D%C5%BEiaugsmas%E2%80%9C_cerkv%C4%97"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Joy_of_All_Who_Sorrow_Church%2C_Druskininkai"}
+      ]
+    },
+    "edb54f58": {
+      "name": {"en":"Church of the Holy Trinity, Dusetos","lt":"Dusetų Švč. Trejybės bažnyčia"},
+      "municipality": "zarasai-r",
+      "built": {"en":"1886–1888","lt":"1886–1888 m."},
+      "styles": ["neoromanesque"],
+      "facts": [
+        {"en":"It stands on the southern shore of Lake Sartai.","lt":"Ji stovi pietiniame Sartų ežero krante."},
+        {"en":"The brick belfry next to it is older than the church and dates from the 18th century.","lt":"Šalia stovinti mūrinė varpinė senesnė už bažnyčią – ji iš XVIII a."},
+        {"en":"A parish priest was exiled to Russia for supporting the 1863 uprising and secretly burying the rebels who fell.","lt":"Vienas klebonas ištremtas į Rusiją už tai, kad rėmė 1863 m. sukilimą ir slapta laidojo žuvusius sukilėlius."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Duset%C5%B3_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "d4cd3db4": {
+      "name": {"en":"Church of the Blessed Virgin Mary, Queen of Martyrs, Elektrėnai","lt":"Elektrėnų Švč. Mergelės Marijos Kankinių Karalienės bažnyčia"},
+      "municipality": "elektrenai",
+      "built": {"en":"1990–1996","lt":"1990–1996 m."},
+      "styles": ["modernism"],
+      "architect": {"en":"H. K. Šilgalis","lt":"H. K. Šilgalis"},
+      "facts": [
+        {"en":"The first Mass of the parish was held in the town canteen.","lt":"Pirmosios parapijos mišios aukotos miesto valgykloje."},
+        {"en":"About 2,000 people signed a request in 1988 to allow a parish and a church here.","lt":"1988 m. apie 2000 žmonių pasirašė prašymą leisti čia įkurti parapiją ir statyti bažnyčią."},
+        {"en":"In 1997 a storm knocked down two of its decorative pillars. They were put back in 2004.","lt":"1997 m. audra nuvertė du puošybinius pilonus. Jie atstatyti 2004 m."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Elektr%C4%97n%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Kankini%C5%B3_Karalien%C4%97s_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "44a0b7b1": {
+      "name": {"en":"Church of St. Michael the Archangel, Gargždai","lt":"Gargždų Šv. arkangelo Mykolo bažnyčia"},
+      "municipality": "klaipeda-r",
+      "built": {"en":"1989–1990","lt":"1989–1990 m."},
+      "styles": ["postmodernism"],
+      "architect": {"en":"Vladas Lučinskas","lt":"Vladas Lučinskas"},
+      "facts": [
+        {"en":"The clock on its 53-metre tower was a gift from Lithuanians in Australia.","lt":"Laikrodį 53 metrų bokštui padovanojo Australijos lietuviai."},
+        {"en":"It stands where the old church burned down on 22 June 1941.","lt":"Ji stovi senosios bažnyčios vietoje. Ta sudegė 1941 m. birželio 22 d."},
+        {"en":"Its organ was built around 1965 for a church in Hamburg and came here in 1997.","lt":"Vargonai apie 1965 m. pastatyti vienai Hamburgo bažnyčiai, o čia atvežti 1997 m."},
+        {"en":"The stone belfry beside it is from the 19th century.","lt":"Šalia stovinti akmeninė varpinė – iš XIX a."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Garg%C5%BEd%C5%B3_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Michael_the_Archangel%2C_Garg%C5%BEdai"}
+      ]
+    },
+    "4743482c": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary, Joniškis","lt":"Joniškio Švč. Mergelės Marijos Ėmimo į dangų bažnyčia"},
+      "municipality": "joniskis-r",
+      "built": {"en":"rebuilt around 1895–1901","lt":"perstatyta apie 1895–1901 m."},
+      "styles": ["historicism"],
+      "facts": [
+        {"en":"Since the 17th century it has been known for the cult of St. Martinian, whose relics are kept here.","lt":"Nuo XVII a. ji garsėja šv. Martinijono kultu – čia saugomos jo relikvijos."},
+        {"en":"The first church in Joniškis was built in 1526, where the village of Kalnelis is today.","lt":"Pirmoji Joniškio bažnyčia pastatyta 1526 m. ten, kur dabar Kalnelio kaimas."},
+        {"en":"The town put up a bust of the priest Liudvikas Šiaučiūnas, who had the church built, in 1931.","lt":"1931 m. prie bažnyčios pastatytas biustas jos statytojui klebonui Liudvikui Šiaučiūnui."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Joni%C5%A1kio_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=2482"}
+      ]
+    },
+    "2a02a359": {
+      "name": {"en":"Evangelical Lutheran Church, Juodkrantė","lt":"Juodkrantės evangelikų liuteronų bažnyčia"},
+      "municipality": "neringa",
+      "built": {"en":"1884–1885","lt":"1884–1885 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Friedrich August Stüler","lt":"Friedrichas Augustas Stüleris"},
+      "facts": [
+        {"en":"In Soviet times it housed a museum of miniatures.","lt":"Sovietmečiu čia veikė miniatiūrų muziejus."},
+        {"en":"The earlier wooden church burned down on Midsummer Day in 1878.","lt":"Ankstesnė medinė bažnyčia sudegė per Jonines, 1878 m."},
+        {"en":"Lutherans and Catholics share it today.","lt":"Dabar čia meldžiasi ir liuteronai, ir katalikai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Juodkrant%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=16009"}
+      ]
+    },
+    "61a100f4": {
+      "name": {"en":"Church of the Holy Trinity, Jurbarkas","lt":"Jurbarko Švč. Trejybės bažnyčia"},
+      "municipality": "jurbarkas-r",
+      "built": {"en":"1901–1907","lt":"1901–1907 m."},
+      "styles": ["neogothic"],
+      "facts": [
+        {"en":"Its 21-metre spires were lifted back onto the towers only in 1992, half a century after a fire.","lt":"21 metro ilgio smailės ant bokštų grįžo tik 1992 m. – praėjus pusei amžiaus po gaisro."},
+        {"en":"A fire in 1940 destroyed the roof, the spires and the inside.","lt":"Per 1940 m. gaisrą sudegė stogas, smailės ir bažnyčios vidus."},
+        {"en":"The first church in Jurbarkas was built in 1430.","lt":"Pirmoji Jurbarko bažnyčia pastatyta 1430 m."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Jurbarko_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=34358"}
+      ]
+    },
+    "1f45ddc2": {
+      "name": {"en":"Cathedral of the Transfiguration of Christ, Kaišiadorys","lt":"Kaišiadorių Kristaus Atsimainymo katedra"},
+      "municipality": "kaisiadorys-r",
+      "built": {"en":"completed in 1932","lt":"baigta 1932 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Vaclovas Michnevičius","lt":"Vaclovas Michnevičius"},
+      "facts": [
+        {"en":"Three different designs were drawn up before it was finally built.","lt":"Kol bažnyčia iškilo, parengti net trys skirtingi projektai."},
+        {"en":"The first church in Kaišiadorys was set up in a former grain store in 1907.","lt":"Pirmoji Kaišiadorių bažnyčia 1907 m. įrengta buvusiame grūdų sandėlyje."},
+        {"en":"The Blessed Teofilius Matulionis, bishop of Kaišiadorys, is buried in the cathedral.","lt":"Katedroje palaidotas palaimintasis Teofilius Matulionis, Kaišiadorių vyskupas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kai%C5%A1iadori%C5%B3_Kristaus_Atsimainymo_katedra"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Kai%C5%A1iadorys_Cathedral"}
+      ]
+    },
+    "d927a7e1": {
+      "name": {"en":"Cathedral of the Annunciation of the Mother of God, Kaunas","lt":"Kauno Apreiškimo Švč. Dievo Motinai soboras"},
+      "municipality": "kaunas-m",
+      "built": {"en":"1932–1935","lt":"1932–1935 m."},
+      "styles": ["suzdal"],
+      "architect": {"en":"Edmundas Frykas","lt":"Edmundas Frykas"},
+      "facts": [
+        {"en":"It was built because the Orthodox cathedral on Laisvės alėja had become a Catholic church.","lt":"Ji pastatyta, nes stačiatikių soboras Laisvės alėjoje tapo katalikų bažnyčia."},
+        {"en":"It has five domes and shares one churchyard with an older Orthodox church from 1862.","lt":"Ji turi penkis kupolus, o tame pačiame šventoriuje stovi senesnė, 1862 m. cerkvė."},
+        {"en":"The opening celebrations in April 1935 lasted two days.","lt":"1935 m. balandį šventinimo iškilmės truko dvi dienas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_Aprei%C5%A1kimo_%C5%A0v%C4%8D._Dievo_Motinai_soboras"}
+      ]
+    },
+    "f3365674": {
+      "name": {"en":"Basilica of the Resurrection of Christ, Kaunas","lt":"Kauno Kristaus Prisikėlimo bazilika"},
+      "municipality": "kaunas-m",
+      "built": {"en":"from 1934, completed around 2005","lt":"nuo 1934 m., baigta apie 2005 m."},
+      "styles": ["modernism"],
+      "architect": {"en":"Karolis Reisonas","lt":"Karolis Reisonas"},
+      "facts": [
+        {"en":"In Soviet times it was a radio factory, with extra floors built inside.","lt":"Sovietmečiu čia veikė radijo gamykla, o viduje buvo įrengti papildomi aukštai."},
+        {"en":"It was planned as a thank-you to God for Lithuania’s regained freedom.","lt":"Ji sumanyta kaip padėka Dievui už atgautą Lietuvos laisvę."},
+        {"en":"The tower is 70 metres high.","lt":"Bokšto aukštis – 70 metrų."},
+        {"en":"The first design had an 83-metre tower with a statue of Christ on top, but it was too expensive.","lt":"Pirmame projekte buvo 83 metrų bokštas su Kristaus statula, bet jis pasirodė per brangus."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_Kristaus_Prisik%C4%97limo_bazilika"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Christ's_Resurrection_Basilica%2C_Kaunas"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=16005"}
+      ]
+    },
+    "6b54e618": {
+      "name": {"en":"Church of St. Gertrude, Kaunas","lt":"Kauno Šv. Gertrūdos bažnyčia"},
+      "municipality": "kaunas-m",
+      "built": {"en":"around the late 15th century","lt":"apie XV a. pabaigą"},
+      "styles": ["gothic"],
+      "facts": [
+        {"en":"It hides in a small courtyard off Laisvės alėja and was nearly torn down in 1988.","lt":"Ji slepiasi mažame kieme prie Laisvės alėjos, o 1988 m. vos nebuvo nugriauta."},
+        {"en":"For a long time a hospital run by monks, and later by nuns, stood beside it.","lt":"Šalia jos ilgai veikė ligoninė – iš pradžių ją prižiūrėjo vienuoliai, vėliau seserys šaritės."},
+        {"en":"People protested against the plan to demolish it. It was restored, and Mass has been held here again since 1991.","lt":"Visuomenė pasipriešino griovimui. Bažnyčia restauruota, ir nuo 1991 m. joje vėl vyksta pamaldos."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._Gertr%C5%ABdos_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Gertrude%2C_Kaunas"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=820"}
+      ]
+    },
+    "e4420033": {
+      "name": {"en":"Church of St. George the Martyr, Kaunas","lt":"Kauno Šv. Jurgio Kankinio bažnyčia"},
+      "municipality": "kaunas-m",
+      "built": {"en":"late 15th – early 16th century","lt":"XV a. pabaiga – XVI a. pradžia"},
+      "styles": ["gothic"],
+      "facts": [
+        {"en":"Napoleon’s army kept weapons and gunpowder here in 1812.","lt":"1812 m. Napoleono kariuomenė čia laikė ginklus ir paraką."},
+        {"en":"After the Second World War it was used as a medicine warehouse.","lt":"Po Antrojo pasaulinio karo joje buvo vaistų sandėlis."},
+        {"en":"The monks got it back in 2005, in very bad condition.","lt":"Vienuoliai ją atgavo 2005 m., labai prastos būklės."},
+        {"en":"The walls of the nave are 1.3 metres thick.","lt":"Navų sienos yra 1,3 metro storio."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._Jurgio_Kankinio_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._George_the_Martyr%2C_Kaunas"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=22349"}
+      ]
+    },
+    "c7ca6286": {
+      "name": {"en":"Church of St. Francis Xavier, Kaunas","lt":"Kauno Šv. Pranciškaus Ksavero bažnyčia"},
+      "municipality": "kaunas-m",
+      "built": {"en":"completed around 1720","lt":"baigta apie 1720 m."},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"The poet Adam Mickiewicz taught at the school next door in 1819–1823.","lt":"1819–1823 m. šalia esančioje mokykloje dirbo poetas Adomas Mickevičius."},
+        {"en":"In the 19th century it was turned into an Orthodox cathedral of St. Alexander Nevsky.","lt":"XIX a. ji paversta stačiatikių Aleksandro Neviškio soboru."},
+        {"en":"A fire in 1732 brought down the roof, the vaults and a tower.","lt":"Per 1732 m. gaisrą sugriuvo stogas, skliautai ir bokštas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._Pranci%C5%A1kaus_Ksavero_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Francis_Xavier%2C_Kaunas"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=22366"}
+      ]
+    },
+    "0c7bb424": {
+      "name": {"en":"Archcathedral Basilica of Sts. Peter and Paul, Kaunas","lt":"Kauno Šv. apaštalų Petro ir Povilo arkikatedra bazilika"},
+      "municipality": "kaunas-m",
+      "built": {"en":"early 15th century, rebuilt many times","lt":"XV a. pradžia, vėliau daug kartų perstatyta"},
+      "styles": ["gothic","renaissance","baroque"],
+      "facts": [
+        {"en":"It is the largest Gothic building in Lithuania.","lt":"Tai didžiausias gotikinis pastatas Lietuvoje."},
+        {"en":"The poet Maironis is buried in a mausoleum by its outer wall.","lt":"Prie išorinės sienos stovi poeto Maironio mauzoliejus."},
+        {"en":"For about 120 years it stood unfinished.","lt":"Apie 120 metų ji stovėjo nebaigta."},
+        {"en":"The main tower is 55 metres high.","lt":"Didžiojo bokšto aukštis – 55 metrai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_arkikatedra_bazilika"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Kaunas_Archcathedral_Basilica"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=842"}
+      ]
+    },
+    "30cffcbc": {
+      "name": {"en":"Church of St. Michael the Archangel (Garrison Church), Kaunas","lt":"Kauno Šv. arkangelo Mykolo (Įgulos) bažnyčia"},
+      "municipality": "kaunas-m",
+      "built": {"en":"1891–1895","lt":"1891–1895 m."},
+      "styles": ["neobyzantine"],
+      "architect": {"en":"Konstantin Limarenko, David Grimm","lt":"Konstantinas Limarenka, Davidas Grimas"},
+      "facts": [
+        {"en":"It was built as an Orthodox church for the soldiers of Kaunas Fortress.","lt":"Ji pastatyta kaip stačiatikių soboras Kauno tvirtovės kariams."},
+        {"en":"Before this part of the city was built, there was a marsh here where people hunted ducks.","lt":"Kol miestas čia neatsikraustė, šioje vietoje tyvuliavo pelkė, kurioje žmonės medžiojo antis."},
+        {"en":"In Soviet times it was a gallery of sculpture and stained glass.","lt":"Sovietmečiu čia veikė skulptūros ir vitražo galerija."},
+        {"en":"The 16-metre main dome was the first of its kind in Lithuania made of reinforced concrete.","lt":"Didysis 16 metrų skersmens kupolas – pirmasis toks gelžbetoninis Lietuvoje."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Michael_the_Archangel%2C_Kaunas"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=20904"}
+      ]
+    },
+    "a712893e": {
+      "name": {"en":"Church of the Sacred Heart of Jesus, Kaunas","lt":"Kauno Švč. Jėzaus Širdies bažnyčia"},
+      "municipality": "kaunas-m",
+      "built": {"en":"1935–1938","lt":"1935–1938 m."},
+      "styles": ["modernism"],
+      "architect": {"en":"Algirdas Šalkauskis","lt":"Algirdas Šalkauskis"},
+      "facts": [
+        {"en":"Before it opened, the parish prayed in a former gunpowder store of the tsar’s army.","lt":"Kol ją pastatė, parapija meldėsi buvusiame carinės kariuomenės parako sandėlyje."},
+        {"en":"Its curved ceiling is made up of 121 diamond-shaped panels.","lt":"Išlenktas lubų skliautas sudarytas iš 121 rombo."},
+        {"en":"The angels above the altar were painted by Liudas Truikys in 1938.","lt":"Angelus virš altoriaus 1938 m. nutapė Liudas Truikys."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_%C5%A0v%C4%8D._J%C4%97zaus_%C5%A0irdies_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Most_Sacred_Heart_of_Jesus%2C_Kaunas"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=39512"}
+      ]
+    },
+    "aeba42de": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary (Vytautas the Great Church), Kaunas","lt":"Kauno Švč. Mergelės Marijos Ėmimo į dangų (Vytauto Didžiojo) bažnyčia"},
+      "municipality": "kaunas-m",
+      "built": {"en":"around 1400","lt":"apie 1400 m."},
+      "styles": ["gothic"],
+      "facts": [
+        {"en":"It is the oldest church in Kaunas and the only Gothic one in Lithuania shaped like a cross.","lt":"Tai seniausia Kauno bažnyčia ir vienintelė gotikinė Lietuvoje, kurios planas – kryžius."},
+        {"en":"The story goes that Grand Duke Vytautas promised to build it after he nearly drowned fleeing a lost battle.","lt":"Pasakojama, kad kunigaikštis Vytautas pažadėjo ją pastatyti, kai po pralaimėto mūšio vos nenuskendo."},
+        {"en":"Next to it was a station that measured the water level in the Nemunas, opened in 1877.","lt":"1877 m. prie bažnyčios pradėjo veikti stotis, matavusi Nemuno vandens lygį."},
+        {"en":"The writer Juozas Tumas-Vaižgantas was its rector and is buried inside.","lt":"Čia dirbo ir yra palaidotas rašytojas Juozas Tumas-Vaižgantas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kauno_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_Vytautas_the_Great"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=825"}
+      ]
+    },
+    "7e83e3f4": {
+      "name": {"en":"Church of the Blessed Virgin Mary of the Scapular, Kernavė","lt":"Kernavės Švč. Mergelės Marijos Škaplierinės bažnyčia"},
+      "municipality": "sirvintos-r",
+      "built": {"en":"1910–1920","lt":"1910–1920 m."},
+      "styles": ["neogothic"],
+      "facts": [
+        {"en":"Kernavė’s previous church did not disappear: in 1933 it was moved to the village of Krivonys.","lt":"Senoji Kernavės bažnyčia nedingo – 1933 m. ji perkelta į Krivonis."},
+        {"en":"The foundations of the very first church can still be seen beside it.","lt":"Šalia dar matyti pačios pirmosios bažnyčios pamatai."},
+        {"en":"The priest and writer Nikodemas Švogžlys-Milžinas worked here for years and founded a museum.","lt":"Čia ilgai dirbo kunigas ir rašytojas Nikodemas Švogžlys-Milžinas – jis įkūrė muziejų."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kernav%C4%97s_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C5%A0kaplierin%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=49101"}
+      ]
+    },
+    "0bc8ab01": {
+      "name": {"en":"Church of the Protection of the Mother of God and St. Nicholas, Klaipėda","lt":"Klaipėdos Dievo Motinos Globos ir šv. Mikalojaus cerkvė"},
+      "municipality": "klaipeda-m",
+      "built": {"en":"completed in 2013","lt":"baigta 2013 m."},
+      "styles": ["contemporary"],
+      "facts": [
+        {"en":"It is one of the newest churches in the game, completed in 2013.","lt":"Tai viena naujausių žaidimo šventovių – baigta 2013 m."},
+        {"en":"It is dedicated both to the Protection of the Mother of God and to St. Nicholas.","lt":"Ji skirta ir Dievo Motinos Globai, ir šventajam Mikalojui."},
+        {"en":"Services are held here every day.","lt":"Pamaldos čia vyksta kasdien."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Klaip%C4%97dos_Mykolo_Apvaizdos_cerkv%C4%97"}
+      ]
+    },
+    "bb7630dc": {
+      "name": {"en":"Church of the Immaculate Conception of the Blessed Virgin Mary, Kražiai","lt":"Kražių Švč. Mergelės Marijos Nekaltojo Prasidėjimo bažnyčia"},
+      "municipality": "kelme-r",
+      "built": {"en":"1757–1763","lt":"1757–1763 m."},
+      "styles": ["baroque"],
+      "architect": {"en":"Tomas Žebrauskas","lt":"Tomas Žebrauskas"},
+      "facts": [
+        {"en":"In 1893 people guarded it day and night to stop the tsar’s officials from closing it.","lt":"1893 m. žmonės ją saugojo dieną naktį, kad caro valdžia neuždarytų."},
+        {"en":"Cossacks attacked the defenders. Nine people were killed or died of their wounds, and the event is known as the Kražiai massacre.","lt":"Gynėjus užpuolė kazokai. Žuvo ir nuo žaizdų mirė devyni žmonės, o įvykis vadinamas Kražių skerdynėmis."},
+        {"en":"The church was closed but not torn down, and was returned to the faithful in 1908.","lt":"Bažnyčia buvo uždaryta, bet nenugriauta, ir 1908 m. grąžinta tikintiesiems."},
+        {"en":"One pew from that time has been left at the back.","lt":"Bažnyčios gale paliktas vienas tų laikų suolas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kra%C5%BEi%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Nekaltojo_Prasid%C4%97jimo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=10510"}
+      ]
+    },
+    "2b9c4820": {
+      "name": {"en":"Basilica of the Assumption of the Blessed Virgin Mary, Krekenava","lt":"Krekenavos Švč. Mergelės Marijos Ėmimo į dangų bazilika"},
+      "municipality": "panevezys-r",
+      "built": {"en":"1896–1902","lt":"1896–1902 m."},
+      "styles": ["historicism","neogothic"],
+      "architect": {"en":"Ustinas Golinevičius","lt":"Ustinas Golinevičius"},
+      "facts": [
+        {"en":"The poet Maironis lived and wrote in the rectory here in 1915–1918.","lt":"1915–1918 m. čia, klebonijoje, gyveno ir kūrė poetas Maironis."},
+        {"en":"The governor first allowed only a wooden church, and closed the brickworks that made its bricks.","lt":"Gubernatorius iš pradžių leido tik medinę bažnyčią ir uždarė plytinę, kuri degė jai plytas."},
+        {"en":"The Pope named it a minor basilica in 2011.","lt":"2011 m. popiežius jai suteikė mažosios bazilikos titulą."},
+        {"en":"The August Assumption feast here is on Lithuania’s list of intangible heritage.","lt":"Čia vykstantys Žolinės atlaidai įrašyti į nematerialaus kultūros paveldo sąvadą."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Krekenavos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_bazilika"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=32375"}
+      ]
+    },
+    "7f106a5a": {
+      "name": {"en":"Church of the Annunciation to the Blessed Virgin Mary, Kretinga","lt":"Kretingos Viešpaties Apreiškimo Švč. Mergelei Marijai bažnyčia"},
+      "municipality": "kretinga-r",
+      "built": {"en":"1610–1617","lt":"1610–1617 m."},
+      "styles": ["gothic","renaissance"],
+      "facts": [
+        {"en":"It is the oldest surviving church in Samogitia.","lt":"Tai seniausia išlikusi bažnyčia Žemaitijoje."},
+        {"en":"It was founded by Jan Karol Chodkiewicz, a famous commander of the Grand Duchy.","lt":"Ją pastatydino garsus LDK karvedys Jonas Karolis Chodkevičius."},
+        {"en":"The tower was destroyed in the war and rebuilt only in 1982.","lt":"Per karą sugriautas bokštas atstatytas tik 1982 m."},
+        {"en":"The Franciscans came back here in 1989, and St. Anthony’s feast draws many pilgrims.","lt":"1989 m. čia grįžo pranciškonai, o į šv. Antano atlaidus suvažiuoja daug žmonių."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kretingos_Vie%C5%A1paties_Aprei%C5%A1kimo_%C5%A0v%C4%8D._Mergelei_Marijai_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Lord's_Revelation_to_Virgin_Mary%2C_Kretinga"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=27495"}
+      ]
+    },
+    "427d5ceb": {
+      "name": {"en":"Church of the Ascension of Christ, Kupiškis","lt":"Kupiškio Kristaus Žengimo į dangų bažnyčia"},
+      "municipality": "kupiskis-r",
+      "built": {"en":"1900–1914","lt":"1900–1914 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Konstantinas Rončevskis","lt":"Konstantinas Rončevskis"},
+      "facts": [
+        {"en":"It was built around the old wooden church, which was taken down only in 1903.","lt":"Ji pradėta statyti aplink senąją medinę bažnyčią – ta nugriauta tik 1903 m."},
+        {"en":"Its side buttresses end in small crosses, 21 in all.","lt":"Šonines atramas vainikuoja nedideli kryžiai – iš viso 21."},
+        {"en":"The poet Antanas Strazdas served as a priest in Kupiškis.","lt":"Kupiškyje kunigavo poetas Antanas Strazdas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Kupi%C5%A1kio_Kristaus_%C5%BDengimo_%C4%AF_Dang%C5%B3_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "e898ec8e": {
+      "name": {"en":"Evangelical Reformed Church, Kėdainiai","lt":"Kėdainių evangelikų reformatų bažnyčia"},
+      "municipality": "kedainiai-r",
+      "built": {"en":"around 1631–1652","lt":"apie 1631–1652 m."},
+      "styles": ["renaissance"],
+      "facts": [
+        {"en":"Dukes of the Radziwiłł family lie in decorated coffins in its crypt.","lt":"Bažnyčios rūsyje, puošniuose sarkofaguose, ilsisi kunigaikščiai Radvilos."},
+        {"en":"In Soviet times it was used as a sports hall.","lt":"Sovietmečiu čia buvo sporto salė."},
+        {"en":"The carved oak pulpit from the 17th century has survived.","lt":"Išliko XVII a. ąžuolinė sakykla su sudėtingais drožiniais."},
+        {"en":"Concerts are held here because of the special acoustics.","lt":"Dėl ypatingos akustikos čia rengiami koncertai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/K%C4%97daini%C5%B3_evangelik%C5%B3_reformat%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=36619"}
+      ]
+    },
+    "c17e85dc": {
+      "name": {"en":"Church of St. George, Kėdainiai","lt":"Kėdainių Šv. Jurgio bažnyčia"},
+      "municipality": "kedainiai-r",
+      "built": {"en":"15th century","lt":"XV a."},
+      "styles": ["gothic"],
+      "facts": [
+        {"en":"It is the oldest building in Kėdainiai.","lt":"Tai seniausias Kėdainių pastatas."},
+        {"en":"In the 16th century it was given to the Protestants. Catholics got it back in 1627 after a long court case.","lt":"XVI a. ji atiteko protestantams. Katalikai ją atgavo 1627 m. po ilgo bylinėjimosi."},
+        {"en":"It was rebuilt and made lower in 1758.","lt":"1758 m. ji perstatyta ir pažeminta."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/K%C4%97daini%C5%B3_%C5%A1v._Jurgio_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=978"}
+      ]
+    },
+    "1ef3b1d0": {
+      "name": {"en":"Church of St. Anne, Lazdijai","lt":"Lazdijų Šv. Onos bažnyčia"},
+      "municipality": "lazdijai-r",
+      "built": {"en":"1894–1895","lt":"1894–1895 m."},
+      "styles": ["neobaroque"],
+      "facts": [
+        {"en":"In 1896 it was closed for a while because of fights over singing in Lithuanian.","lt":"1896 m. ji kurį laiką buvo uždaryta dėl muštynių – ne visiems patiko giedojimas lietuviškai."},
+        {"en":"It took almost 20 years to get permission to build it: the design was ready in 1867.","lt":"Leidimo statyti teko laukti beveik 20 metų, nors projektas buvo parengtas dar 1867 m."},
+        {"en":"Its organ was made by the Lithuanian master Jonas Garalevičius.","lt":"Vargonus pagamino lietuvių meistras Jonas Garalevičius."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Lazdij%C5%B3_%C5%A1v._Onos_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "87c4f9ff": {
+      "name": {"en":"Church of the Blessed Virgin Mary of the Scapular, Linkuva","lt":"Linkuvos Švč. Mergelės Marijos Škaplierinės bažnyčia"},
+      "municipality": "pakruojis-r",
+      "built": {"en":"around 1600","lt":"apie 1600 m."},
+      "styles": ["renaissance"],
+      "facts": [
+        {"en":"For two centuries Carmelite monks looked after it. They came in 1635.","lt":"Beveik du šimtus metų ja rūpinosi vienuoliai karmelitai, atvykę 1635 m."},
+        {"en":"The feast of Our Lady of the Scapular used to last a whole week in July.","lt":"Škaplierinės atlaidai čia trukdavo visą liepos savaitę."},
+        {"en":"Besides its two low towers it has six small turrets.","lt":"Be dviejų žemų bokštų, ji dar turi šešis bokštelius."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Linkuvos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C5%A0kaplierin%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=23685"}
+      ]
+    },
+    "4a64025b": {
+      "name": {"en":"Church of the Holy Trinity, Liškiava","lt":"Liškiavos Švč. Trejybės bažnyčia"},
+      "municipality": "varena-r",
+      "built": {"en":"first half of the 18th century","lt":"XVIII a. pirmoji pusė"},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"The parents of the artist and composer M. K. Čiurlionis met here: his father was the organist.","lt":"Čia susipažino M. K. Čiurlionio tėvai – tėvas buvo šios bažnyčios vargonininkas."},
+        {"en":"It stands on a hill above the Nemunas, together with a former Dominican monastery.","lt":"Ji stovi ant kalno virš Nemuno, šalia buvusio dominikonų vienuolyno."},
+        {"en":"In 1808 lightning struck the dome and burned the roof.","lt":"1808 m. žaibas trenkė į kupolą ir sudegino stogą."},
+        {"en":"Priests who had broken the rules were once locked up in the monastery.","lt":"Vienuolyne kadaise buvo kalinami nusižengę kunigai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Li%C5%A1kiavos_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Holy_Trinity%2C_Li%C5%A1kiava"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=21845"}
+      ]
+    },
+    "761b6c64": {
+      "name": {"en":"Minor Basilica of St. Michael the Archangel, Marijampolė","lt":"Marijampolės Šv. arkangelo Mykolo mažoji bazilika"},
+      "municipality": "marijampole",
+      "built": {"en":"1818–1824","lt":"1818–1824 m."},
+      "styles": ["neobaroque"],
+      "facts": [
+        {"en":"The Blessed Jurgis Matulaitis is buried here, in a chapel of his own.","lt":"Čia, atskiroje koplyčioje, ilsisi palaimintasis Jurgis Matulaitis."},
+        {"en":"The town itself grew up around the monastery that Marian monks founded here.","lt":"Pats Marijampolės miestas išaugo prie čia įsikūrusio marijonų vienuolyno."},
+        {"en":"After the church burned down in 1809, Mass was held in a wooden shed until a storm blew it down in 1818.","lt":"Kai 1809 m. bažnyčia sudegė, meldžiamasi buvo lentinėje stoginėje, kol 1818 m. ją nugriovė audra."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Marijampol%C4%97s_%C5%A1v._arkangelo_Mykolo_ma%C5%BEoji_bazilika"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=17382"}
+      ]
+    },
+    "bae8becb": {
+      "name": {"en":"Church of St. Francis of Assisi, Mažeikiai","lt":"Mažeikių Šv. Pranciškaus Asyžiečio bažnyčia"},
+      "municipality": "mazeikiai-r",
+      "built": {"en":"from 1996, completed in 2005","lt":"nuo 1996 m., baigta 2005 m."},
+      "styles": ["contemporary"],
+      "architect": {"en":"Henrikas Štaudė, Remigijus Kazlauskas","lt":"Henrikas Štaudė, Remigijus Kazlauskas"},
+      "facts": [
+        {"en":"The first Mass was held here in 1996 on the building site, above the foundations of the future altar.","lt":"Pirmosios mišios čia aukotos 1996 m. statybvietėje, virš būsimo altoriaus pamatų."},
+        {"en":"The town’s first church, with the same patron saint, stood from 1905 until it was torn down in 1984.","lt":"Pirmoji miesto bažnyčia turėjo tą patį globėją. Ji stovėjo nuo 1905 m., o 1984 m. buvo nugriauta."},
+        {"en":"A small chapel now marks the place where the old church stood.","lt":"Senosios bažnyčios vietą dabar žymi nedidelė koplyčia."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Ma%C5%BEeiki%C5%B3_%C5%A1v._Pranci%C5%A1kaus_Asy%C5%BEie%C4%8Dio_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "8f83db33": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary, Merkinė","lt":"Merkinės Švč. Mergelės Marijos Ėmimo į dangų bažnyčia"},
+      "municipality": "varena-r",
+      "styles": ["gothic","baroque"],
+      "facts": [
+        {"en":"An archaeologist searched here twice for the remains of Grand Duke Vytautas.","lt":"Čia archeologas du kartus ieškojo kunigaikščio Vytauto palaikų."},
+        {"en":"A church in Merkinė is already mentioned in 1392.","lt":"Merkinės bažnyčia minima jau 1392 m."},
+        {"en":"One fire in 1822 burned all three Catholic churches of the town.","lt":"Per vieną 1822 m. gaisrą sudegė visos trys miestelio katalikų bažnyčios."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Merkin%C4%97s_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=23581"}
+      ]
+    },
+    "97a0a69d": {
+      "name": {"en":"Church of Sts. Peter and Paul, Molėtai","lt":"Molėtų Šv. apaštalų Petro ir Povilo bažnyčia"},
+      "municipality": "moletai-r",
+      "built": {"en":"1905–1907","lt":"1905–1907 m."},
+      "styles": ["neobaroque"],
+      "facts": [
+        {"en":"Its towers were destroyed in 1944 and rebuilt only in 1977, because the local authorities stood in the way.","lt":"1944 m. sugriauti bokštai atstatyti tik 1977 m. – trukdė vietos valdžia."},
+        {"en":"You climb 18 steps to reach the door.","lt":"Prie durų veda 18 laiptelių."},
+        {"en":"The first public performance in Lithuanian in Molėtai was given during the church feast in 1912.","lt":"1912 m. per bažnyčios atlaidus Molėtuose surengtas pirmasis viešas vaidinimas lietuvių kalba."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Mol%C4%97t%C5%B3_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=17236"}
+      ]
+    },
+    "bf27899d": {
+      "name": {"en":"Church of St. Michael the Archangel, Mosėdis","lt":"Mosėdžio Šv. arkangelo Mykolo bažnyčia"},
+      "municipality": "skuodas-r",
+      "built": {"en":"1773–1783","lt":"1773–1783 m."},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"It is the oldest church in the Skuodas district.","lt":"Tai seniausia bažnyčia Skuodo rajone."},
+        {"en":"Its columns are painted to look like marble, and many details to look like gold.","lt":"Kolonos nudažytos taip, kad primintų marmurą, o daugybė detalių – kad atrodytų auksinės."},
+        {"en":"The writer Juozas Tumas-Vaižgantas served here as a priest in 1895–1898.","lt":"1895–1898 m. čia kunigavo rašytojas Juozas Tumas-Vaižgantas."},
+        {"en":"It has seven altars.","lt":"Joje yra septyni altoriai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Mos%C4%97d%C5%BEio_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=29934"}
+      ]
+    },
+    "463d1f9f": {
+      "name": {"en":"Church of the Descent of the Holy Spirit, Naujoji Akmenė","lt":"Naujosios Akmenės Šv. Dvasios Atsiuntimo bažnyčia"},
+      "municipality": "akmene-r",
+      "built": {"en":"around 1989–1999","lt":"apie 1989–1999 m."},
+      "styles": ["contemporary"],
+      "architect": {"en":"Rimantas Zimkus","lt":"Rimantas Zimkus"},
+      "facts": [
+        {"en":"A German priest who had been wounded here as a soldier in the war gave the church three bells.","lt":"Tris varpus padovanojo vokiečių kunigas, kuris per karą čia tarnavo kareiviu ir buvo sužeistas."},
+        {"en":"One wall is curved, and the entrance is in a corner.","lt":"Viena siena išlenkta, o įėjimas – kampe."},
+        {"en":"It is built of white brick and has two towers that look quite different.","lt":"Ji pastatyta iš baltų plytų ir turi du visai skirtingus bokštus."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Naujosios_Akmen%C4%97s_%C5%A0v._Dvasios_Atsiuntimo_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "a0942ae4": {
+      "name": {"en":"Evangelical Lutheran Church, Nida","lt":"Nidos evangelikų liuteronų bažnyčia"},
+      "municipality": "neringa",
+      "built": {"en":"1886–1888","lt":"1886–1888 m."},
+      "styles": ["neogothic"],
+      "facts": [
+        {"en":"An earlier church, with the whole old village of Nida, was buried by moving sand before 1675.","lt":"Ankstesnę bažnyčią kartu su visa senąja Nida iki 1675 m. užpustė smėlis."},
+        {"en":"In Soviet times it was a museum of the history of Neringa.","lt":"Sovietmečiu čia veikė Neringos istorijos muziejus."},
+        {"en":"The old fishermen’s cemetery next to it is known for its carved wooden grave markers, krikštai.","lt":"Šalia yra senosios žvejų kapinės su mediniais krikštais."},
+        {"en":"The priest who had it built, Gustav Echternach, is buried beside it.","lt":"Greta palaidotas bažnyčios statytojas kunigas Gustavas Echternachas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Nidos_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=16011"}
+      ]
+    },
+    "e23fc3db": {
+      "name": {"en":"Church of the Blessed Virgin Mary, Help of Christians, Nida","lt":"Nidos Švč. Mergelės Marijos Krikščionių Pagalbos bažnyčia"},
+      "municipality": "neringa",
+      "built": {"en":"completed in 2003","lt":"baigta 2003 m."},
+      "styles": ["contemporary"],
+      "architect": {"en":"Ričardas Krištapavičius, Algimantas Zaviša","lt":"Ričardas Krištapavičius, Algimantas Zaviša"},
+      "facts": [
+        {"en":"Its roof is made of reeds, like the old houses by the sea.","lt":"Jos stogas – nendrinis, kaip senųjų pajūrio namų."},
+        {"en":"It is the first Catholic church ever built in Nida. Before that, Catholics rented the Lutheran one.","lt":"Tai pirmoji katalikų bažnyčia Nidoje. Iki tol katalikai nuomojosi liuteronų bažnyčią."},
+        {"en":"It was first planned near the lighthouse hill, but heritage and nature officials objected.","lt":"Iš pradžių ji planuota netoli švyturio, bet pasipriešino aplinkosaugos ir paveldo specialistai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Nidos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Krik%C5%A1%C4%8Dioni%C5%B3_Pagalbos_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "86a55737": {
+      "name": {"en":"Church of St. John the Baptist, Pakruojis","lt":"Pakruojo Šv. Jono Krikštytojo bažnyčia"},
+      "municipality": "pakruojis-r",
+      "built": {"en":"completed in 1887","lt":"baigta 1887 m."},
+      "styles": ["historicism"],
+      "facts": [
+        {"en":"Permission to build it was asked for in 1873 and given only in 1885.","lt":"Leidimo ją statyti paprašyta 1873 m., o gautas jis tik 1885 m."},
+        {"en":"The Ropp family, who owned the Pakruojis manor, gave the building materials.","lt":"Statybinių medžiagų davė Pakruojo dvaro savininkai Ropai."},
+        {"en":"The writer Mikalojus Šeižys-Dagilėlis was the priest here from 1933 and wrote a history of the parish.","lt":"Nuo 1933 m. čia klebonavo rašytojas Mikalojus Šeižys-Dagilėlis, aprašęs parapijos istoriją."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Pakruojo_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "24c58afd": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary, Palanga","lt":"Palangos Švč. Mergelės Marijos Ėmimo į dangų bažnyčia"},
+      "municipality": "palanga-m",
+      "built": {"en":"around 1897–1907","lt":"apie 1897–1907 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Karl Eduard Strandmann","lt":"Karlas Eduardas Strandmanas"},
+      "facts": [
+        {"en":"Since 2018 you can climb the tower: there is a viewing platform 21 metres up.","lt":"Nuo 2018 m. galima užlipti į bokštą – apžvalgos aikštelė įrengta 21 metro aukštyje."},
+        {"en":"Count Tyszkiewicz paid a third of the cost, 30,000 gold roubles.","lt":"Trečdalį išlaidų, 30 000 aukso rublių, sumokėjo grafas Tiškevičius."},
+        {"en":"The wooden church it replaced had stood for about 140 years.","lt":"Prieš ją čia apie 140 metų stovėjo medinė bažnyčia."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Palangos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Assumption_of_the_Blessed_Virgin_Mary%2C_Palanga"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1294"}
+      ]
+    },
+    "25664fc9": {
+      "name": {"en":"Church of St. Joseph, Palūšė","lt":"Palūšės Šv. Juozapo bažnyčia"},
+      "municipality": "ignalina-r",
+      "built": {"en":"1747–1757","lt":"1747–1757 m."},
+      "styles": ["folk"],
+      "facts": [
+        {"en":"It was built without iron nails, and its eight-sided belfry is the only one of its kind in Lithuania.","lt":"Ji pastatyta be geležinių vinių, o aštuonkampė varpinė – vienintelė tokia Lietuvoje."},
+        {"en":"The words over the door say “Come in good” and, on the way out, “Leave better”.","lt":"Virš durų užrašyta: „Įženk geras“, o išeinant – „Išeik geresnis“."},
+        {"en":"The father of the singer Kipras Petrauskas was the organist here.","lt":"Čia vargonavo dainininko Kipro Petrausko tėvas."},
+        {"en":"Its bells were cast in 1752 and 1772.","lt":"Varpai nulieti 1752 ir 1772 m."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Pal%C5%AB%C5%A1%C4%97s_%C5%A1v._Juozapo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=22378"}
+      ]
+    },
+    "ee636c1d": {
+      "name": {"en":"Cathedral of Christ the King, Panevėžys","lt":"Panevėžio Kristaus Karaliaus katedra"},
+      "municipality": "panevezys-m",
+      "built": {"en":"around 1926–1930","lt":"apie 1926–1930 m."},
+      "styles": ["historicism"],
+      "facts": [
+        {"en":"It was blessed in 1930 by the poet Maironis, who wrote a hymn for the occasion.","lt":"1930 m. ją pašventino poetas Maironis – šiai progai jis parašė himną."},
+        {"en":"A church was started here in 1908, but in the war the German army took the building materials.","lt":"Bažnyčia čia pradėta statyti dar 1908 m., bet per karą vokiečiai konfiskavo statybines medžiagas."},
+        {"en":"Its paintings and frescoes are by Povilas Puzinas.","lt":"Freskas ir paveikslus čia sukūrė Povilas Puzinas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Panev%C4%97%C5%BEio_Kristaus_Karaliaus_katedra"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Panev%C4%97%C5%BEys_Cathedral"}
+      ]
+    },
+    "4b064fe4": {
+      "name": {"en":"Church of St. John the Baptist, Pasvalys","lt":"Pasvalio Šv. Jono Krikštytojo bažnyčia"},
+      "municipality": "pasvalys-r",
+      "built": {"en":"1779–1787","lt":"1779–1787 m."},
+      "styles": ["baroque","historicism"],
+      "facts": [
+        {"en":"The original church is now just the middle part. The sides and towers were added a century later.","lt":"Pirminė bažnyčia dabar yra tik vidurinė dalis. Šonai ir bokštai pristatyti po šimto metų."},
+        {"en":"Pasvalys as a town began in 1497, when the Grand Duke gave land to the church being built here.","lt":"Pasvalio miestas prasidėjo 1497 m., kai kunigaikštis Aleksandras statomai bažnyčiai dovanojo žemės."},
+        {"en":"It stands where two rivers meet, the Lėvuo and the Svalia.","lt":"Ji stovi Lėvens ir Svalios santakoje."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Pasvalio_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "a3ce60fa": {
+      "name": {"en":"Church of the Visitation of the Blessed Virgin Mary, Pažaislis","lt":"Pažaislio Švč. Mergelės Marijos Apsilankymo bažnyčia"},
+      "municipality": "kaunas-m",
+      "built": {"en":"second half of the 17th – 18th century","lt":"XVII a. antroji pusė – XVIII a."},
+      "styles": ["baroque"],
+      "architect": {"en":"Giovanni Battista Frediani, Pietro and Carlo Puttini","lt":"Džambatista Fredianis, Pjetras ir Karlas Putiniai"},
+      "facts": [
+        {"en":"Seen from above, the monastery is said to look like two doves drinking from one cup.","lt":"Sakoma, kad iš viršaus ansamblis primena du balandžius, geriančius iš vienos taurės."},
+        {"en":"It is one of the finest Baroque ensembles in Northern and Eastern Europe.","lt":"Tai vienas geriausių brandžiojo baroko pavyzdžių Šiaurės ir Rytų Europoje."},
+        {"en":"The six-sided dome rises to 53 metres.","lt":"Šešiakampio kupolo aukštis – 53 metrai."},
+        {"en":"Christopher Sigismund Pac, chancellor of the Grand Duchy, paid for it and named the place the Hill of Peace.","lt":"Jį pastatydino LDK kancleris Kristupas Zigmantas Pacas ir vietą pavadino Ramybės kalnu."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Pažaislio_vienuolynas"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Pa%C5%BEaislis_Monastery"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1352"}
+      ]
+    },
+    "5071ffe2": {
+      "name": {"en":"Church of the Holy Trinity, Pikeliai","lt":"Pikelių Švč. Trejybės bažnyčia"},
+      "municipality": "mazeikiai-r",
+      "built": {"en":"1752","lt":"1752 m."},
+      "styles": ["folk","baroque"],
+      "facts": [
+        {"en":"Inside this wooden church there are seven richly carved altars.","lt":"Šioje medinėje bažnyčioje – net septyni puošnūs drožinėti altoriai."},
+        {"en":"In 1625 a Protestant nobleman tore down the first church here and carried it off to his manor.","lt":"1625 m. protestantas bajoras pirmąją bažnyčią nugriovė ir išsivežė į savo dvarą."},
+        {"en":"General Povilas Plechavičius was baptised here.","lt":"Čia pakrikštytas generolas Povilas Plechavičius."},
+        {"en":"The tower knocked down in 1944 was rebuilt in 2021.","lt":"1944 m. nuverstas bokštas atkurtas 2021 m."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Pikeli%C5%B3_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Holy_Trinity%2C_Pikeliai"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1504"}
+      ]
+    },
+    "d4ca23a4": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary, Pivašiūnai","lt":"Pivašiūnų Švč. Mergelės Marijos Ėmimo į dangų bažnyčia"},
+      "municipality": "alytus-r",
+      "built": {"en":"around 1825","lt":"apie 1825 m."},
+      "styles": ["neoclassicism"],
+      "facts": [
+        {"en":"It is known for a painting of the Mother of God, which was crowned with a crown from Pope John Paul II.","lt":"Ji garsėja Dievo Motinos paveikslu, kurį puošia popiežiaus Jono Pauliaus II dovanotas vainikas."},
+        {"en":"A signatory of the Act of Independence, Alfonsas Petrulis, was the priest here in 1911–1918.","lt":"1911–1918 m. čia klebonavo Nepriklausomybės Akto signataras Alfonsas Petrulis."},
+        {"en":"In 2010 a storm felled many trees around it, but the church itself was not hurt.","lt":"2010 m. viesulas šventoriuje išvartė daug medžių, bet pati bažnyčia nenukentėjo."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Piva%C5%A1i%C5%ABn%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1306"}
+      ]
+    },
+    "5e7e4ad0": {
+      "name": {"en":"Church of Sts. Peter and Paul, Plateliai","lt":"Platelių Šv. apaštalų Petro ir Pauliaus bažnyčia"},
+      "municipality": "plunge-r",
+      "built": {"en":"1744","lt":"1744 m."},
+      "facts": [
+        {"en":"It stands where pagan rites were held before Samogitia became Christian.","lt":"Ji stovi ten, kur iki Žemaitijos krikšto vyko pagonių apeigos."},
+        {"en":"It is built of hewn logs and has changed little since 1744.","lt":"Ji suręsta iš tašytų rąstų ir nuo 1744 m. mažai pasikeitė."},
+        {"en":"The baptismal font has been here since the church was built.","lt":"Krikštykla čia stovi nuo pat bažnyčios pastatymo."},
+        {"en":"Two of the last owners of the Plateliai manor, a brother and sister named Choiseul-Gouffier, are buried here.","lt":"Čia palaidoti vieni paskutinių Platelių dvaro savininkų – brolis ir sesuo Choiseul-Gouffier."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Plateli%C5%B3_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Peter_and_St._Paul%2C_Plateliai"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=23666"}
+      ]
+    },
+    "54835e24": {
+      "name": {"en":"Church of St. John the Baptist, Plungė","lt":"Plungės Šv. Jono Krikštytojo bažnyčia"},
+      "municipality": "plunge-r",
+      "built": {"en":"1902–1933","lt":"1902–1933 m."},
+      "styles": ["neoromanesque"],
+      "architect": {"en":"Steponas Stulginskis","lt":"Steponas Stulginskis"},
+      "facts": [
+        {"en":"It took over 30 years to build: its patron, Duke Ogiński, died just as the work began.","lt":"Ji statyta daugiau nei 30 metų – vos pradėjus darbus mirė jos rėmėjas kunigaikštis Oginskis."},
+        {"en":"The parish ran out of money, so the tall decorated towers were left out.","lt":"Parapijai pritrūko pinigų, todėl puošnių aukštų bokštų teko atsisakyti."},
+        {"en":"A bell from 1646 has survived. It cracked in a fire in 1812 and no longer rings.","lt":"Išliko 1646 m. varpas. Jis suskilo per 1812 m. gaisrą ir nebeskamba."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Plung%C4%97s_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._John_the_Baptist%2C_Plung%C4%97"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=28060"}
+      ]
+    },
+    "0ea705a7": {
+      "name": {"en":"Church of the Epiphany of Christ, Prienai","lt":"Prienų Kristaus Apsireiškimo bažnyčia"},
+      "municipality": "prienai-r",
+      "built": {"en":"1750","lt":"1750 m."},
+      "facts": [
+        {"en":"This wooden church got back its original green colour in 2017.","lt":"2017 m. šiai medinei bažnyčiai grąžinta originali žalia spalva."},
+        {"en":"It was made wider in 1875.","lt":"1875 m. ji paplatinta."},
+        {"en":"The priest Juozas Zdebskis, who served here, was jailed for a year in 1971 for teaching children religion.","lt":"Čia tarnavęs kunigas Juozas Zdebskis 1971 m. metams įkalintas už tai, kad mokė vaikus tikybos."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Prien%C5%B3_Kristaus_Apsirei%C5%A1kimo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=989"}
+      ]
+    },
+    "ec436a3f": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary, Raseiniai","lt":"Raseinių Švč. Mergelės Marijos Ėmimo į dangų bažnyčia"},
+      "municipality": "raseiniai-r",
+      "built": {"en":"second half of the 17th – 18th century","lt":"XVII a. antroji pusė – XVIII a."},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"One of the first churches in Samogitia was built in Raseiniai, in 1416–1421.","lt":"Raseiniuose, 1416–1421 m., pastatyta viena pirmųjų Žemaitijos bažnyčių."},
+        {"en":"It belonged to Dominican monks, whose monastery was closed in 1886.","lt":"Ji priklausė vienuoliams dominikonams, kurių vienuolynas uždarytas 1886 m."},
+        {"en":"Its organ was made by the Lithuanian master Jonas Garalevičius.","lt":"Vargonus pagamino lietuvių meistras Jonas Garalevičius."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Raseini%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1576"}
+      ]
+    },
+    "2f71eb84": {
+      "name": {"en":"Church of St. Michael the Archangel, Rietavas","lt":"Rietavo Šv. arkangelo Mykolo bažnyčia"},
+      "municipality": "rietavas",
+      "built": {"en":"around 1853–1873","lt":"apie 1853–1873 m."},
+      "styles": ["neoromanesque"],
+      "facts": [
+        {"en":"The Ogiński dukes spent about half a million roubles on it.","lt":"Kunigaikščiai Oginskiai jai išleido apie pusę milijono rublių."},
+        {"en":"Irenėjus Oginskis began it, and his son Bogdanas finished it 20 years later.","lt":"Ją pradėjo statyti Irenėjus Oginskis, o po 20 metų baigė jo sūnus Bogdanas."},
+        {"en":"One tower was planned, but the poor building materials meant that two were built instead.","lt":"Planuotas vienas bokštas, bet dėl prastų statybinių medžiagų teko statyti du."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Rietavo_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=15943"}
+      ]
+    },
+    "aec53680": {
+      "name": {"en":"Church of St. Matthew the Apostle and Evangelist, Rokiškis","lt":"Rokiškio Šv. apaštalo evangelisto Mato bažnyčia"},
+      "municipality": "rokiskis-r",
+      "built": {"en":"around 1866–1877","lt":"apie 1866–1877 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Friedrich Gustav von Schacht, Georg Werner","lt":"Frydrichas Gustavas fon Šachtas, Georgas Verneris"},
+      "facts": [
+        {"en":"The 12 statues in the chapel below the altar were made in Paris and gilded in Warsaw.","lt":"Požeminės koplyčios altoriui 12 skulptūrų pagaminta Paryžiuje, o paauksuota Varšuvoje."},
+        {"en":"It was paid for by the Tyzenhaus counts, owners of the Rokiškis manor.","lt":"Ją pastatydino Rokiškio dvaro savininkai grafai Tyzenhauzai."},
+        {"en":"Two new bells, made in one of the oldest foundries in Europe, were hung in 2022.","lt":"2022 m. į bokštą įkelti du nauji varpai iš vienos seniausių Europos liejyklų."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Roki%C5%A1kio_%C5%A1v._apa%C5%A1talo_evangelisto_Mato_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Matthew_the_Apostle_and_Evangelist%2C_Roki%C5%A1kis"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=22373"}
+      ]
+    },
+    "1fefc768": {
+      "name": {"en":"Evangelical Lutheran Church, Rusnė","lt":"Rusnės evangelikų liuteronų bažnyčia"},
+      "municipality": "silute-r",
+      "built": {"en":"around 1809","lt":"apie 1809 m."},
+      "facts": [
+        {"en":"When the church burned in 1774, only the Bible was saved.","lt":"Kai 1774 m. bažnyčia degė, pavyko išgelbėti tik Bibliją."},
+        {"en":"The parish is thought to go back to 1419, the time of the Teutonic Order.","lt":"Manoma, kad parapija įkurta dar valdant kryžiuočiams, 1419 m."},
+        {"en":"The altar, the columns and the floor are all made of wood.","lt":"Altorius, kolonos ir grindys čia – mediniai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Rusn%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1644"}
+      ]
+    },
+    "769838d5": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary, Salantai","lt":"Salantų Švč. Mergelės Marijos Ėmimo į dangų bažnyčia"},
+      "municipality": "kretinga-r",
+      "built": {"en":"1906–1911","lt":"1906–1911 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Karl Eduard Strandmann","lt":"Karlas Eduardas Strandmanas"},
+      "facts": [
+        {"en":"The priest who had it built also wrote for the banned Lithuanian press.","lt":"Ją pastatydinęs klebonas rašė ir draudžiamai lietuviškai spaudai."},
+        {"en":"The wooden church before it stood from 1724 to the end of the 19th century.","lt":"Ankstesnė medinė bažnyčia stovėjo nuo 1724 m. iki XIX a. pabaigos."},
+        {"en":"It has five wooden altars.","lt":"Joje yra penki mediniai altoriai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Salant%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Assumption_of_the_Blessed_Virgin_Mary%2C_Salantai"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=30631"}
+      ]
+    },
+    "8103aec0": {
+      "name": {"en":"Church of the Cross of the Lord Jesus, Stelmužė","lt":"Stelmužės Viešpaties Jėzaus Kryžiaus bažnyčia"},
+      "municipality": "zarasai-r",
+      "built": {"en":"around 1650","lt":"apie 1650 m."},
+      "styles": ["folk"],
+      "facts": [
+        {"en":"It stands next to the Stelmužė oak and is one of the oldest wooden churches in Lithuania.","lt":"Ji stovi prie Stelmužės ąžuolo ir yra viena seniausių medinių bažnyčių Lietuvoje."},
+        {"en":"The builders shaped the logs with axes only and used no metal nails.","lt":"Meistrai rąstus tašė vien kirviais ir nenaudojo metalinių vinių."},
+        {"en":"It first belonged to Protestants. A museum opened here in 1963.","lt":"Iš pradžių ji priklausė protestantams. 1963 m. čia atidarytas muziejus."},
+        {"en":"In 2024 a bell rang here again: a collector gave one that was made in Riga in 1889.","lt":"2024 m. čia vėl suskambo varpas – kolekcininkas padovanojo 1889 m. Rygoje pagamintą varpą."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Stelmu%C5%BE%C4%97s_Vie%C5%A1paties_J%C4%97zaus_Kry%C5%BEiaus_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1032"}
+      ]
+    },
+    "07aa4243": {
+      "name": {"en":"Church of the Holy Trinity, Sudervė","lt":"Sudervės Švč. Trejybės bažnyčia"},
+      "municipality": "vilnius-r",
+      "built": {"en":"1803–1822","lt":"1803–1822 m."},
+      "styles": ["neoclassicism"],
+      "architect": {"en":"Laurynas Bortkevičius","lt":"Laurynas Bortkevičius"},
+      "facts": [
+        {"en":"It is one of the few round churches in Lithuania.","lt":"Tai viena iš nedaugelio apvalių bažnyčių Lietuvoje."},
+        {"en":"Its architect was a pupil of Laurynas Gucevičius, who designed Vilnius Cathedral.","lt":"Jos architektas buvo Vilniaus katedros autoriaus Lauryno Gucevičiaus mokinys."},
+        {"en":"Behind the six columns of the porch stand six statues of apostles.","lt":"Už šešių portiko kolonų stovi šešios apaštalų skulptūros."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Suderv%C4%97s_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=22381"}
+      ]
+    },
+    "87d0fc56": {
+      "name": {"en":"Evangelical Lutheran Church, Tauragė","lt":"Tauragės evangelikų liuteronų bažnyčia"},
+      "municipality": "taurage-r",
+      "built": {"en":"1843","lt":"1843 m."},
+      "facts": [
+        {"en":"On its front are statues of Martin Luther and Martynas Mažvydas, author of the first Lithuanian book.","lt":"Fasadą puošia Martyno Liuterio ir pirmosios lietuviškos knygos autoriaus Martyno Mažvydo skulptūros."},
+        {"en":"The first Lutheran church in Tauragė was built in the middle of the 17th century in another place.","lt":"Pirmoji Tauragės liuteronų bažnyčia pastatyta XVII a. viduryje kitoje vietoje."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Taurag%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "7a60c1c5": {
+      "name": {"en":"Cathedral of St. Anthony of Padua, Telšiai","lt":"Telšių Šv. Antano Paduviečio katedra"},
+      "municipality": "telsiai-r",
+      "built": {"en":"around 1762–1794","lt":"apie 1762–1794 m."},
+      "styles": ["baroque","neoclassicism"],
+      "facts": [
+        {"en":"A small chapel from 1650 was built into it: a piece of the oldest masonry building in Telšiai.","lt":"Į ją įmūryta 1650 m. koplytėlė – seniausio Telšių mūrinio pastato dalis."},
+        {"en":"It became a cathedral in 1926, when the diocese of Telšiai was founded.","lt":"Katedra ji tapo 1926 m., įkūrus Telšių vyskupiją."},
+        {"en":"It began as the church of a Bernardine monastery founded in 1624.","lt":"Iš pradžių tai buvo 1624 m. įkurto bernardinų vienuolyno bažnyčia."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Tel%C5%A1i%C5%B3_%C5%A1v._Antano_Paduvie%C4%8Dio_katedra"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Tel%C5%A1iai_Cathedral"}
+      ]
+    },
+    "5ca93d3a": {
+      "name": {"en":"Basilica of the Visitation of the Blessed Virgin Mary, Trakai","lt":"Trakų Švč. Mergelės Marijos Apsilankymo bazilika"},
+      "municipality": "trakai-r",
+      "built": {"en":"from 1409, rebuilt in the 18th century","lt":"nuo 1409 m., perstatyta XVIII a."},
+      "styles": ["gothic","baroque"],
+      "facts": [
+        {"en":"Grand Duke Vytautas founded it in 1409.","lt":"Ją 1409 m. įkūrė Lietuvos didysis kunigaikštis Vytautas."},
+        {"en":"Its painting of Our Lady of Trakai is honoured as the Patroness of Lithuania.","lt":"Čia saugomas Trakų Dievo Motinos paveikslas – ji vadinama Lietuvos Globėja."},
+        {"en":"By tradition, the painting was a gift to Vytautas from Byzantium.","lt":"Pasak tradicijos, paveikslą Vytautas gavo iš Bizantijos."},
+        {"en":"In 1900 lightning set the church on fire.","lt":"1900 m. bažnyčią uždegė žaibas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Trak%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Apsilankymo_bazilika"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Basilica_of_the_Visitation_of_the_Blessed_Virgin_Mary%2C_Trakai"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1022"}
+      ]
+    },
+    "e8cabca4": {
+      "name": {"en":"Church of the Blessed Virgin Mary, Queen of Angels, Tytuvėnai","lt":"Tytuvėnų Švč. Mergelės Marijos Angelų Karalienės bažnyčia"},
+      "municipality": "kelme-r",
+      "built": {"en":"around 1617–1635","lt":"apie 1617–1635 m."},
+      "styles": ["gothic","renaissance","baroque"],
+      "facts": [
+        {"en":"In the monastery courtyard next to it is a chapel with the Stairs of Christ.","lt":"Šalia, vienuolyno kieme, stovi Kristaus laiptų koplyčia."},
+        {"en":"It was built for Bernardine monks by the nobleman Andrius Valavičius and, after his death, his brother.","lt":"Ją bernardinams statydino didikas Andrius Valavičius, o jam mirus – jo brolis Jeronimas."},
+        {"en":"In 1708 the Russian army looted its treasury.","lt":"1708 m. bažnyčios lobyną apiplėšė Rusijos kariuomenė."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Tytuv%C4%97n%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Angel%C5%B3_Karalien%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_Blessed_Virgin_Mary%2C_the_Queen_of_Angels%2C_Tytuv%C4%97nai"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=21847"}
+      ]
+    },
+    "b8cb8631": {
+      "name": {"en":"Church of Sts. Peter and Paul, Ukmergė","lt":"Ukmergės Šv. apaštalų Petro ir Povilo bažnyčia"},
+      "municipality": "ukmerge-r",
+      "built": {"en":"around 1800–1820","lt":"apie 1800–1820 m."},
+      "styles": ["neoclassicism"],
+      "architect": {"en":"Vaclovas Michnevičius (1930s rebuilding)","lt":"Vaclovas Michnevičius (perstatymas XX a. 4-ajame dešimtmetyje)"},
+      "facts": [
+        {"en":"In the 1930s it was turned around: the altar and the front changed places.","lt":"XX a. 4-ajame dešimtmetyje ji „apsisuko“: altorius ir fasadas susikeitė vietomis."},
+        {"en":"One of the first churches in Lithuania was built in Ukmergė around 1387.","lt":"Apie 1387 m. Ukmergėje pastatyta viena pirmųjų Lietuvos bažnyčių."},
+        {"en":"In Soviet times it was the only Catholic church open in the town.","lt":"Sovietmečiu tai buvo vienintelė mieste veikusi katalikų bažnyčia."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Ukmerg%C4%97s_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Peter_and_St._Paul%2C_Ukmerg%C4%97"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=47256"}
+      ]
+    },
+    "d12b8f27": {
+      "name": {"en":"Church of the Ascension of Christ, Utena","lt":"Utenos Kristaus Žengimo į dangų bažnyčia"},
+      "municipality": "utena-r",
+      "built": {"en":"around 1882–1884","lt":"apie 1882–1884 m."},
+      "styles": ["neobaroque"],
+      "facts": [
+        {"en":"Its wooden predecessor burned down on 31 May 1879.","lt":"Jos medinė pirmtakė sudegė 1879 m. gegužės 31 d."},
+        {"en":"Three bells were taken to Russia in 1915. Two came back, one of them cracked.","lt":"1915 m. trys varpai išvežti į Rusiją. Grįžo du, vienas iš jų – suskilęs."},
+        {"en":"A church in Utena is first mentioned in 1500.","lt":"Utenos bažnyčia pirmą kartą minima 1500 m."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Utenos_Kristaus_%C5%BDengimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=46532"}
+      ]
+    },
+    "ee7104df": {
+      "name": {"en":"Church of Sts. Peter and Paul, Varniai","lt":"Varnių Šv. apaštalų Petro ir Pauliaus bažnyčia"},
+      "municipality": "telsiai-r",
+      "built": {"en":"around 1680–1691","lt":"apie 1680–1691 m."},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"Until 1864 it was the cathedral of the bishops of Samogitia.","lt":"Iki 1864 m. ji buvo Žemaičių vyskupų katedra."},
+        {"en":"The first cathedral in Varniai was started in 1417 and burned by rebelling peasants a year later.","lt":"Pirmoji Varnių katedra pradėta statyti 1417 m., o po metų ją sudegino sukilę valstiečiai."},
+        {"en":"A seminary for priests worked in Varniai until 1864.","lt":"Iki 1864 m. Varniuose veikė kunigų seminarija."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Varni%C5%B3_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Peter_and_St._Paul%2C_Varniai"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=26966"}
+      ]
+    },
+    "45c442ca": {
+      "name": {"en":"Church of St. Michael the Archangel, Varėna","lt":"Varėnos Šv. arkangelo Mykolo bažnyčia"},
+      "municipality": "varena-r",
+      "built": {"en":"from 1893, rebuilt in 1933","lt":"nuo 1893 m., perstatyta 1933 m."},
+      "styles": ["folk"],
+      "facts": [
+        {"en":"It was built in 1893 as an Orthodox church and became Catholic after the First World War.","lt":"1893 m. ji pastatyta kaip cerkvė, o katalikų bažnyčia tapo po Pirmojo pasaulinio karo."},
+        {"en":"The Blessed Jurgis Matulaitis, then bishop of Vilnius, blessed it in 1920.","lt":"1920 m. ją pašventino Vilniaus vyskupas, palaimintasis Jurgis Matulaitis."},
+        {"en":"In the 1920s there were riots here over the right to pray in Lithuanian.","lt":"XX a. 3-iajame dešimtmetyje čia kildavo riaušių dėl teisės melstis lietuviškai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Var%C4%97nos_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "8af328fd": {
+      "name": {"en":"Church of St. George, Veisiejai","lt":"Veisiejų Šv. Jurgio bažnyčia"},
+      "municipality": "lazdijai-r",
+      "built": {"en":"completed in 1817","lt":"baigta 1817 m."},
+      "styles": ["neobaroque","neoclassicism"],
+      "facts": [
+        {"en":"People keep bringing it statues of St. George: 13 more arrived on one day in 2010.","lt":"Žmonės čia veža šv. Jurgio skulptūras – vien per vieną 2010 m. dieną atkeliavo dar 13."},
+        {"en":"It took about half a century to finish.","lt":"Ją statė apie pusę amžiaus."},
+        {"en":"It was finished by the new owner of the Veisiejai manor, Viktorija Oginskytė-Zinevienė.","lt":"Ją baigė naujoji Veisiejų dvaro savininkė Viktorija Oginskytė-Zinevienė."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Veisiej%C5%B3_%C5%A1v._Jurgio_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1503"}
+      ]
+    },
+    "6278648a": {
+      "name": {"en":"Cathedral of the Visitation of the Blessed Virgin Mary, Vilkaviškis","lt":"Vilkaviškio Švč. Mergelės Marijos Apsilankymo katedra"},
+      "municipality": "vilkaviskis-r",
+      "built": {"en":"1870–1881, rebuilt 1991–1998","lt":"1870–1881 m., atstatyta 1991–1998 m."},
+      "styles": ["historicism"],
+      "facts": [
+        {"en":"The Soviet authorities had it taken apart for building materials. It was rebuilt in the 1990s.","lt":"Sovietų valdžia ją išardė statybinėms medžiagoms. Atstatyta ji tik 1998 m."},
+        {"en":"It became a cathedral in 1926.","lt":"Katedra ji tapo 1926 m."},
+        {"en":"A sculpture beside it remembers three priests killed in the Budavonė forest in 1941.","lt":"Šalia stovi skulptūra trims kunigams, nužudytiems 1941 m. Budavonės miške."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilkavi%C5%A1kio_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Apsilankymo_katedra"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Vilkavi%C5%A1kis_Cathedral"}
+      ]
+    },
+    "cd3bf214": {
+      "name": {"en":"Church of Divine Providence, Vilnius","lt":"Vilniaus Dievo Apvaizdos bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"completed in 1913","lt":"baigta 1913 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Antanas Vivulskis, Augustas Kleinas","lt":"Antanas Vivulskis, Augustas Kleinas"},
+      "facts": [
+        {"en":"In 1949 it was given to a theatre and used to store stage sets.","lt":"1949 m. ji atiduota teatrui ir tapo dekoracijų sandėliu."},
+        {"en":"Mass was held here again from 1961, after another church in the city was closed.","lt":"Pamaldos čia vėl prasidėjo 1961 m., kai mieste uždaryta kita bažnyčia."},
+        {"en":"From 1927 it belonged to the Salesian monks.","lt":"Nuo 1927 m. ji priklausė vienuoliams saleziečiams."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_Dievo_Apvaizdos_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Providence_of_God%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=22800"}
+      ]
+    },
+    "5ba7cfc7": {
+      "name": {"en":"Church of the Icon of the Mother of God “The Sign”, Vilnius","lt":"Vilniaus Dievo Motinos ikonos „Ženklas iš dangaus“ cerkvė"},
+      "municipality": "vilnius-m",
+      "built": {"en":"completed in 1903","lt":"baigta 1903 m."},
+      "styles": ["neobyzantine"],
+      "architect": {"en":"Mikhail Prozorov","lt":"Michailas Prozorovas"},
+      "facts": [
+        {"en":"Unlike many churches in Vilnius, it was never closed, neither in the wars nor in Soviet times.","lt":"Kitaip nei daugelis Vilniaus šventovių, ji nebuvo uždaryta nei per karus, nei sovietmečiu."},
+        {"en":"It stands on the bank of the Neris by the Žvėrynas bridge.","lt":"Ji stovi Neries pakrantėje, prie Žvėryno tilto."},
+        {"en":"During the First World War there was a home for poor children here.","lt":"Per Pirmąjį pasaulinį karą čia veikė neturtingų vaikų prieglauda."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_Dievo_Motinos_ikonos_%E2%80%9E%C5%BDenklas_i%C5%A1_dangaus%E2%80%9C_cerkv%C4%97"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Sign%2C_Vilnius"}
+      ]
+    },
+    "cc46c6cc": {
+      "name": {"en":"Cathedral of the Dormition of the Mother of God, Vilnius","lt":"Vilniaus Dievo Motinos Ėmimo į Dangų katedra"},
+      "municipality": "vilnius-m",
+      "built": {"en":"from 1346, rebuilt 1865–1868","lt":"nuo 1346 m., atstatyta 1865–1868 m."},
+      "architect": {"en":"Nikolai Chagin (rebuilding)","lt":"Nikolajus Čaginas (atstatymas)"},
+      "facts": [
+        {"en":"In the 19th century the university taught anatomy here, and later there was even a smithy.","lt":"XIX a. universitetas čia mokė anatomijos, o vėliau pastate buvo net kalvė."},
+        {"en":"It was begun in the time of Grand Duke Algirdas, for his Orthodox wife.","lt":"Ji pradėta statyti kunigaikščio Algirdo laikais, jo žmonos stačiatikės rūpesčiu."},
+        {"en":"Grand Duke Alexander married Helena of Moscow here in 1495.","lt":"1495 m. čia susituokė kunigaikštis Aleksandras ir Elena Maskvietė."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_Dievo_Motinos_%C4%96mimo_%C4%AF_Dang%C5%B3_soboras"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Cathedral_of_the_Theotokos%2C_Vilnius"}
+      ]
+    },
+    "e1a51e7c": {
+      "name": {"en":"Evangelical Lutheran Church, Vilnius","lt":"Vilniaus evangelikų liuteronų bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"founded in 1555, rebuilt around 1740","lt":"įkurta 1555 m., perstatyta apie 1740 m."},
+      "styles": ["baroque"],
+      "architect": {"en":"Johann Christoph Glaubitz (rebuilding)","lt":"Jonas Kristupas Glaubicas (perstatymas)"},
+      "facts": [
+        {"en":"In Soviet times there was a basketball court inside.","lt":"Sovietmečiu viduje buvo krepšinio salė."},
+        {"en":"It is the only Lutheran church in Vilnius.","lt":"Tai vienintelė liuteronų bažnyčia Vilniuje."},
+        {"en":"A monument to Martin Luther stands in the yard. It was unveiled for 500 years of the Reformation.","lt":"Kieme stovi paminklas Martynui Liuteriui, atidengtas minint Reformacijos 500 metų sukaktį."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Evangelical_Lutheran_Church%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1081"}
+      ]
+    },
+    "caf2e2a7": {
+      "name": {"en":"Church of St. John the Baptist and St. John the Apostle and Evangelist, Vilnius","lt":"Vilniaus Šv. Jono Krikštytojo ir Šv. Jono apaštalo ir evangelisto bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"around 1387–1426, later rebuilt","lt":"apie 1387–1426 m., vėliau perstatyta"},
+      "styles": ["gothic","baroque"],
+      "architect": {"en":"Johann Christoph Glaubitz (18th-century rebuilding)","lt":"Jonas Kristupas Glaubicas (XVIII a. perstatymas)"},
+      "facts": [
+        {"en":"Its belfry, 69 metres, is the tallest building in the Old Town of Vilnius.","lt":"Jos varpinė, 69 metrai, yra aukščiausias Vilniaus senamiesčio statinys."},
+        {"en":"A Foucault pendulum in the belfry shows that the Earth turns.","lt":"Varpinėje įrengta Fuko švytuoklė, rodanti, kad Žemė sukasi."},
+        {"en":"It stands inside the grounds of Vilnius University.","lt":"Ji stovi Vilniaus universiteto teritorijoje."},
+        {"en":"The Jesuits got it in 1571 and made it bigger for their college.","lt":"1571 m. ji atiteko jėzuitams, ir šie ją padidino savo kolegijai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Jono_Krik%C5%A1tytojo_ir_%C5%A1v._Jono_apa%C5%A1talo_ir_evangelisto_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Johns%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=26848"}
+      ]
+    },
+    "c91ad319": {
+      "name": {"en":"Church of St. Casimir, Vilnius","lt":"Vilniaus Šv. Kazimiero bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"1604–1618","lt":"1604–1618 m."},
+      "styles": ["baroque"],
+      "architect": {"en":"Tomas Žebrauskas (18th-century rebuilding)","lt":"Tomas Žebrauskas (XVIII a. perstatymas)"},
+      "facts": [
+        {"en":"It was the first Baroque church in Vilnius.","lt":"Tai pirmoji barokinė bažnyčia Vilniuje."},
+        {"en":"In the 19th century it was turned into an Orthodox cathedral with onion domes.","lt":"XIX a. ji paversta stačiatikių soboru su svogūno formos kupolais."},
+        {"en":"In 1812 Napoleon’s army destroyed its altars, paintings and pews.","lt":"1812 m. Napoleono kariuomenė sunaikino altorius, paveikslus ir suolus."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Kazimiero_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Casimir%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=27304"}
+      ]
+    },
+    "d3ecb5e2": {
+      "name": {"en":"Church of St. Constantine and St. Michael, Vilnius","lt":"Vilniaus Šv. Konstantino ir Michailo cerkvė"},
+      "municipality": "vilnius-m",
+      "built": {"en":"completed in 1913","lt":"baigta 1913 m."},
+      "styles": ["suzdal"],
+      "architect": {"en":"Vladimir Adamovich","lt":"Vladimiras Adamovičius"},
+      "facts": [
+        {"en":"It was built for the 300th anniversary of the Romanov dynasty, so people call it the Romanov church.","lt":"Ji pastatyta Romanovų dinastijos 300 metų sukakčiai, todėl vadinama Romanovų cerkve."},
+        {"en":"During the First World War the Germans held people here who broke the curfew.","lt":"Per Pirmąjį pasaulinį karą vokiečiai čia laikė žmones, pažeidusius komendanto valandą."},
+        {"en":"Thirteen bells were brought here from Moscow.","lt":"Iš Maskvos čia atvežta 13 varpų."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Konstantino_ir_Mykolo_cerkv%C4%97"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Constantine_and_St._Michael"}
+      ]
+    },
+    "b6cdb383": {
+      "name": {"en":"Church of St. Anne, Vilnius","lt":"Vilniaus Šv. Onos bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"around 1495–1500","lt":"apie 1495–1500 m."},
+      "styles": ["gothic"],
+      "facts": [
+        {"en":"They say Napoleon wished he could carry it to Paris in the palm of his hand.","lt":"Pasakojama, kad Napoleonas norėjo ją ant delno nusinešti į Paryžių."},
+        {"en":"Nobody knows for certain who designed it.","lt":"Kas ją suprojektavo, tiksliai nežinoma."},
+        {"en":"With the Bernardine church beside it, it is the most famous Gothic group of buildings in Lithuania.","lt":"Kartu su šalia stovinčia Bernardinų bažnyčia tai žymiausias gotikos ansamblis Lietuvoje."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Onos_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Anne%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=766"}
+      ]
+    },
+    "7714ba55": {
+      "name": {"en":"Church of St. Francis of Assisi and St. Bernardine, Vilnius","lt":"Vilniaus Šv. Pranciškaus Asyžiečio ir Šv. Bernardino bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"early 16th century","lt":"XVI a. pradžia"},
+      "styles": ["gothic"],
+      "facts": [
+        {"en":"An earlier attempt to build it collapsed when the Vilnia river flooded the foundations.","lt":"Ankstesnė statyba sugriuvo, kai patvinusi Vilnia užliejo pamatus."},
+        {"en":"The first church here was wooden, and burned down in 1475.","lt":"Pirmoji bažnyčia čia buvo medinė ir sudegė 1475 m."},
+        {"en":"Some of its vaults, called crystal vaults, still show eight-pointed stars.","lt":"Dalyje vadinamųjų krištolinių skliautų iki šiol matyti aštuoniakampės žvaigždės."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Pranci%C5%A1kaus_Asy%C5%BEie%C4%8Dio_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Francis_and_St._Bernardino%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=17311"}
+      ]
+    },
+    "15640f7a": {
+      "name": {"en":"Church of St. Theresa, Vilnius","lt":"Vilniaus Šv. Teresės bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"around 1633–1650","lt":"apie 1633–1650 m."},
+      "styles": ["baroque"],
+      "architect": {"en":"Jonas Ulrichas, Constante Tencalla","lt":"Jonas Ulrichas, Konstantinas Tenkala"},
+      "facts": [
+        {"en":"It stands right by the Gate of Dawn, and its front has hardly changed since it was built.","lt":"Ji stovi prie pat Aušros Vartų, o jos fasadas nuo pastatymo beveik nepakito."},
+        {"en":"The front is made of marble, granite and sandstone.","lt":"Fasadas pastatytas iš marmuro, granito ir smiltainio."},
+        {"en":"It was built for Discalced Carmelite monks, who came from Lublin.","lt":"Ji pastatyta basiesiems karmelitams, atvykusiems iš Liublino."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._Teres%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Theresa%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=27322"}
+      ]
+    },
+    "6e98306a": {
+      "name": {"en":"Church of Sts. Peter and Paul, Vilnius","lt":"Vilniaus Šv. apaštalų Petro ir Povilo bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"from 1668, the inside finished later","lt":"nuo 1668 m., vidus baigtas vėliau"},
+      "styles": ["baroque"],
+      "architect": {"en":"Jan Zaor, Giovanni Battista Frediani","lt":"Janas Zaoras, Džambatista Fredianis"},
+      "facts": [
+        {"en":"More than 2,000 stucco figures decorate its white interior.","lt":"Jos vidų puošia daugiau nei 2000 stiuko lipdinių."},
+        {"en":"Michał Kazimierz Pac had it built to mark the victory over the army of Moscow.","lt":"Ją pastatydino Mykolas Kazimieras Pacas pergalei prieš Maskvos kariuomenę įamžinti."},
+        {"en":"The pulpit is shaped like a ship.","lt":"Sakykla čia – laivo formos."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Povilo_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Peter_and_St._Paul%2C_Vilnius"}
+      ]
+    },
+    "43a1fac3": {
+      "name": {"en":"Church of Sts. Philip and James, Vilnius","lt":"Vilniaus Šv. apaštalų Pilypo ir Jokūbo bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"around 1690–1727","lt":"apie 1690–1727 m."},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"A carillon was installed in its tower in 2015.","lt":"2015 m. jos bokšte įrengtas kariljonas – varpų instrumentas, kuriuo grojamos melodijos."},
+        {"en":"In 1812 it was a French military hospital, and the pews were burned for heat.","lt":"1812 m. čia veikė prancūzų karo ligoninė, o suolais kūrentos krosnys."},
+        {"en":"At 24 metres it is the tallest church in Lithuania with a single nave.","lt":"Tai aukščiausia vienanavė Lietuvos bažnyčia – 24 metrai."},
+        {"en":"It is known for the painting of the Mother of God of Lukiškės.","lt":"Ji garsėja Lukiškių Dievo Motinos paveikslu."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._apa%C5%A1tal%C5%B3_Pilypo_ir_Jok%C5%ABbo_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_Saints_Philip_and_James%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=37604"}
+      ]
+    },
+    "8d1dec24": {
+      "name": {"en":"Church of St. Michael the Archangel, Vilnius","lt":"Vilniaus Šv. arkangelo Mykolo bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"around 1594–1627","lt":"apie 1594–1627 m."},
+      "styles": ["renaissance"],
+      "facts": [
+        {"en":"It is a museum today and shows the treasury of Vilnius Cathedral.","lt":"Dabar čia muziejus, kuriame galima pamatyti Vilniaus katedros lobyną."},
+        {"en":"Chancellor Leonas Sapiega had it built, and his family is buried here.","lt":"Ją pastatydino kancleris Leonas Sapiega – čia ilsisi jo giminė."},
+        {"en":"In Soviet times it housed a museum of architecture.","lt":"Sovietmečiu čia veikė Architektūros muziejus."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._arkangelo_Mykolo_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_St._Michael%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=17313"}
+      ]
+    },
+    "25fe1a54": {
+      "name": {"en":"Church of the Holy Spirit, Vilnius","lt":"Vilniaus Šventosios Dvasios bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"1679–1688, rebuilt around 1750–1770","lt":"1679–1688 m., perstatyta apie 1750–1770 m."},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"Scientists found 23 mummies in its cellars.","lt":"Jos rūsiuose mokslininkai aptiko 23 mumijas."},
+        {"en":"In 1993 Pope John Paul II met Polish Catholics here.","lt":"1993 m. čia su lenkų katalikais susitiko popiežius Jonas Paulius II."},
+        {"en":"After the monastery was closed, it became a prison where the rebels of 1863 were held.","lt":"Uždarius vienuolyną, jame įrengtas kalėjimas – čia kalinti 1863 m. sukilėliai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A0v._Dvasios_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Dominican_Church_of_the_Holy_Spirit"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=27302"}
+      ]
+    },
+    "e310f98d": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary, Vilnius","lt":"Vilniaus Švč. Mergelės Marijos Ėmimo į dangų bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"late 14th – early 15th century, later rebuilt","lt":"XIV a. pabaiga – XV a. pradžia, vėliau perstatyta"},
+      "styles": ["gothic","baroque"],
+      "facts": [
+        {"en":"It has been a grain store and an archive, and is now slowly being restored.","lt":"Ji yra buvusi ir grūdų sandėliu, ir archyvu, o dabar po truputį restauruojama."},
+        {"en":"It belongs to the Franciscans and is one of the oldest buildings in the city.","lt":"Ji priklauso pranciškonams ir yra vienas seniausių miesto statinių."},
+        {"en":"The faithful got it back in 1998.","lt":"Tikintiesiems ji grąžinta 1998 m."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Assumption_of_the_Blessed_Virgin_Mary%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=25024"}
+      ]
+    },
+    "42efcf38": {
+      "name": {"en":"Church of the Immaculate Conception of the Blessed Virgin Mary, Vilnius","lt":"Vilniaus Švč. Mergelės Marijos Nekaltojo Prasidėjimo bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"around 1911–1925","lt":"apie 1911–1925 m."},
+      "styles": ["historicism","neoromanesque"],
+      "architect": {"en":"Vaclovas Michnevičius","lt":"Vaclovas Michnevičius"},
+      "facts": [
+        {"en":"It was meant to have towers, but they were never built.","lt":"Ji turėjo būti su bokštais, bet jie taip ir nepastatyti."},
+        {"en":"Services began in 1925 in the unfinished church.","lt":"Pamaldos prasidėjo 1925 m., dar neužbaigtoje bažnyčioje."},
+        {"en":"It is in Žvėrynas, a district across the river from the city centre.","lt":"Ji stovi Žvėryne, kitapus upės nuo miesto centro."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Nekaltojo_Prasid%C4%97jimo_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Immaculate_Conception_of_the_Blessed_Virgin_Mary%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=2659"}
+      ]
+    },
+    "b541d29c": {
+      "name": {"en":"Church of the Holy Trinity, Vilnius","lt":"Vilniaus Švč. Trejybės bažnyčia"},
+      "municipality": "vilnius-m",
+      "built": {"en":"1715–1721","lt":"1715–1721 m."},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"The area around it, Trinapolis, is named after the Trinitarian monks who lived here.","lt":"Vietovė aplink ją vadinama Trinapoliu – pagal čia gyvenusius vienuolius trinitorius."},
+        {"en":"In 1812 there was a French military hospital in the monastery.","lt":"1812 m. vienuolyne veikė prancūzų karo ligoninė."},
+        {"en":"From 1959 the monastery was a tourist hostel. Now it is a retreat house.","lt":"Nuo 1959 m. vienuolyne buvo turizmo bazė, o dabar čia – rekolekcijų namai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A0v%C4%8D._Trejyb%C4%97s_ba%C5%BEny%C4%8Dia"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Church_of_the_Holy_Trinity_in_Trinapolis%2C_Vilnius"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1112"}
+      ]
+    },
+    "3da66ba0": {
+      "name": {"en":"Cathedral Basilica of St. Stanislaus and St. Ladislaus, Vilnius","lt":"Vilniaus Šv. Stanislovo ir Šv. Vladislovo arkikatedra bazilika"},
+      "municipality": "vilnius-m",
+      "built": {"en":"present look from 1783–1801","lt":"dabartinė išvaizda – 1783–1801 m."},
+      "styles": ["neoclassicism"],
+      "architect": {"en":"Laurynas Gucevičius","lt":"Laurynas Gucevičius"},
+      "facts": [
+        {"en":"The three statues on its roof were destroyed in 1950 and remade in 1997.","lt":"Trys skulptūros ant stogo 1950 m. sunaikintos, o 1997 m. atkurtos."},
+        {"en":"The first cathedral here was built in the 13th century, after King Mindaugas was baptised.","lt":"Pirmoji katedra čia pastatyta XIII a., karaliui Mindaugui priėmus krikštą."},
+        {"en":"The belfry, 57 metres high, stands apart from the church.","lt":"57 metrų varpinė stovi atskirai nuo bažnyčios."},
+        {"en":"It holds the tombs of rulers: Alexander Jagiellon, Elisabeth of Austria and Barbara Radziwiłł.","lt":"Čia palaidoti valdovas Aleksandras, karalienės Elžbieta Habsburgaitė ir Barbora Radvilaitė."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Vilniaus_%C5%A1v._vyskupo_Stanislovo_ir_%C5%A1v._Vladislovo_arkikatedra_bazilika"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Vilnius_Cathedral"}
+      ]
+    },
+    "9ee6d31c": {
+      "name": {"en":"Church of St. Panteleimon the Martyr, Visaginas","lt":"Visagino Šv. kankinio Panteleimono cerkvė"},
+      "municipality": "visaginas",
+      "built": {"en":"from 1996, opened in 2000","lt":"nuo 1996 m., atidaryta 2000 m."},
+      "styles": ["contemporary"],
+      "facts": [
+        {"en":"The Ignalina nuclear power plant helped to pay for its second floor.","lt":"Antrojo aukšto statybas parėmė Ignalinos atominė elektrinė."},
+        {"en":"It was blessed on 9 August 2000, and regular services began.","lt":"Ji pašventinta 2000 m. rugpjūčio 9 d. – tada prasidėjo ir nuolatinės pamaldos."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Visagino_%C5%A1v._kankinio_Panteleimono_cerkv%C4%97"}
+      ]
+    },
+    "24cffafc": {
+      "name": {"en":"Old Church of St. John the Baptist, Zapyškis","lt":"Senoji Zapyškio Šv. Jono Krikštytojo bažnyčia"},
+      "municipality": "kaunas-r",
+      "built": {"en":"16th century","lt":"XVI a."},
+      "styles": ["gothic"],
+      "facts": [
+        {"en":"The Nemunas often flooded it, and it was closed in 1901. Today concerts are held here.","lt":"Ją dažnai užliedavo Nemunas, o 1901 m. ji uždaryta. Dabar čia rengiami koncertai."},
+        {"en":"In 1812 Napoleon’s army kept horses inside.","lt":"1812 m. Napoleono kariai viduje laikė arklius."},
+        {"en":"It was on a postage stamp in 1993.","lt":"1993 m. ji pavaizduota ant pašto ženklo."},
+        {"en":"Its founder is thought to be Povilas Sapiega, who owned Zapyškis from 1555.","lt":"Manoma, kad ją įkūrė Povilas Sapiega, valdęs Zapyškį nuo 1555 m."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Senoji_Zapy%C5%A1kio_%C5%A1v._Jono_Krik%C5%A1tytojo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=972"}
+      ]
+    },
+    "eee469bb": {
+      "name": {"en":"Church of the Assumption of the Blessed Virgin Mary, Zarasai","lt":"Zarasų Švč. Mergelės Marijos Ėmimo į dangų bažnyčia"},
+      "municipality": "zarasai-r",
+      "built": {"en":"completed in 1862, repaired by 1878","lt":"baigta 1862 m., sutvarkyta iki 1878 m."},
+      "styles": ["neobaroque"],
+      "facts": [
+        {"en":"Seven years after it was built, twelve cracks appeared in it.","lt":"Praėjus septyneriems metams po statybų, joje atsirado 12 plyšių."},
+        {"en":"A priest used some of the building materials for a mill and a brewery.","lt":"Iš dalies statyboms skirtų medžiagų klebonas pasistatė malūną ir alaus daryklą."},
+        {"en":"It stands on one of the highest spots in the town.","lt":"Ji stovi vienoje aukščiausių miesto vietų."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/Zaras%C5%B3_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_%C4%96mimo_%C4%AF_dang%C5%B3_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "73cbf0eb": {
+      "name": {"en":"Church of St. Peter the Apostle, Šalčininkai","lt":"Šalčininkų Šv. apaštalo Petro bažnyčia"},
+      "municipality": "salcininkai-r",
+      "facts": [
+        {"en":"A stone in front of it recalls that the poet Adam Mickiewicz watched the All Souls’ rites here in 1821.","lt":"Priešais ją stovi akmuo poetui Adomui Mickevičiui – 1821 m. jis čia stebėjo Vėlinių apeigas."},
+        {"en":"After the church burned down in 1944, the parish prayed for decades in a small chapel.","lt":"1944 m. bažnyčiai sudegus, parapija dešimtmečius meldėsi mažoje koplyčioje."},
+        {"en":"Donations for the new church were collected from 1992. It has two bell towers.","lt":"Aukos naujai bažnyčiai pradėtos rinkti 1992 m. Ji turi du varpinės bokštus."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0al%C4%8Dinink%C5%B3_%C5%A1v._apa%C5%A1talo_Petro_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "7fdc4d92": {
+      "name": {"en":"Church of the Finding of the Holy Cross, Šeduva","lt":"Šeduvos Šv. Kryžiaus Atradimo bažnyčia"},
+      "municipality": "radviliskis-r",
+      "built": {"en":"1640s","lt":"XVII a. 5-asis dešimtmetis"},
+      "styles": ["renaissance","baroque"],
+      "facts": [
+        {"en":"Its two side aisles are much younger than the rest: they were added in 1905.","lt":"Dvi šoninės navos daug jaunesnės už visą bažnyčią – jos pristatytos 1905 m."},
+        {"en":"In 1829 lightning started a fire that damaged the tower.","lt":"1829 m. nuo žaibo kilęs gaisras apgadino bokštą."},
+        {"en":"Jeronimas Valavičius had it built.","lt":"Ją pastatydino Jeronimas Valavičius."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0eduvos_%C5%A0v._Kry%C5%BEiaus_Atradimo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1573"}
+      ]
+    },
+    "7426b88c": {
+      "name": {"en":"Church of St. George, Šiauliai","lt":"Šiaulių Šv. Jurgio bažnyčia"},
+      "municipality": "siauliai-m",
+      "built": {"en":"around 1908","lt":"apie 1908 m."},
+      "styles": ["neobyzantine"],
+      "facts": [
+        {"en":"It was built as an Orthodox church for Russian soldiers and became Catholic in 1919.","lt":"Ji pastatyta kaip cerkvė rusų kariams, o katalikų bažnyčia tapo 1919 m."},
+        {"en":"In the First World War the Germans used it as a warehouse.","lt":"Per Pirmąjį pasaulinį karą vokiečiai čia įrengė sandėlį."},
+        {"en":"It stands beside the railway station.","lt":"Ji stovi prie geležinkelio stoties."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0iauli%C5%B3_%C5%A1v._Jurgio_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "2cdd24d2": {
+      "name": {"en":"Cathedral of Sts. Peter and Paul, Šiauliai","lt":"Šiaulių Šv. apaštalų Petro ir Pauliaus katedra"},
+      "municipality": "siauliai-m",
+      "built": {"en":"first half of the 17th century","lt":"XVII a. pirmoji pusė"},
+      "styles": ["renaissance"],
+      "facts": [
+        {"en":"It looks a little like a fortress: the churchyard gate has openings for shooting.","lt":"Ji šiek tiek primena tvirtovę: šventoriaus vartų bokšteliuose yra šaudymo angos."},
+        {"en":"Its tower is 70 metres high, and there is an old sundial on the south wall.","lt":"Bokšto aukštis – 70 metrų, o pietinę sieną puošia senas saulės laikrodis."},
+        {"en":"Legend says the hill under it is a giant ox that lay down to sleep and never woke.","lt":"Legenda sako, kad kalva po ja – tai didžiulis jautis, atsigulęs pailsėti ir užmigęs amžinai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0iauli%C5%B3_%C5%A1v._apa%C5%A1tal%C5%B3_Petro_ir_Pauliaus_katedra"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/%C5%A0iauliai_Cathedral"}
+      ]
+    },
+    "3a3eb5d3": {
+      "name": {"en":"Church of St. Francis of Assisi, Šilalė","lt":"Šilalės Šv. Pranciškaus Asyžiečio bažnyčia"},
+      "municipality": "silale-r",
+      "built": {"en":"1905–1909","lt":"1905–1909 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"J. Dzekonskis","lt":"J. Dzekonskis"},
+      "facts": [
+        {"en":"It is almost 60 metres high.","lt":"Ji siekia beveik 60 metrų aukštį."},
+        {"en":"Its organ, made in Königsberg in 1912, has survived almost unchanged.","lt":"1912 m. Karaliaučiaus meistro pagaminti vargonai išliko beveik nepakitę."},
+        {"en":"A grotto of Our Lady was built at its gate in 1941 in the hope that it would protect the church from the war.","lt":"1941 m. prie vartų įrengta Lurdo grota – tikėtasi, kad ji apsaugos bažnyčią nuo karo."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0ilal%C4%97s_%C5%A1v._Pranci%C5%A1kaus_Asy%C5%BEie%C4%8Dio_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "30f48f7f": {
+      "name": {"en":"Evangelical Lutheran Church, Šilutė","lt":"Šilutės evangelikų liuteronų bažnyčia"},
+      "municipality": "silute-r",
+      "built": {"en":"1924–1926","lt":"1924–1926 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Curt Gutknecht","lt":"Kurtas Gutknechtas"},
+      "facts": [
+        {"en":"Its tower clock is said to be the largest in Lithuania: the face is 2.5 metres across.","lt":"Jos bokšto laikrodis laikomas didžiausiu Lietuvoje – ciferblato skersmuo 2,5 metro."},
+        {"en":"The cornerstone was laid in 1913, but the First World War stopped the work for years.","lt":"Kertinis akmuo padėtas dar 1913 m., bet statybas ilgam sustabdė Pirmasis pasaulinis karas."},
+        {"en":"The land was given for free by the local manor owner Hugo Scheu.","lt":"Sklypą nemokamai davė Hugo Šojus."},
+        {"en":"At the opening a German and a Lithuanian Bible were carried in first.","lt":"Per atidarymą pirmiausia įneštos dvi Biblijos – vokiška ir lietuviška."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0ilut%C4%97s_evangelik%C5%B3_liuteron%C5%B3_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=16061"}
+      ]
+    },
+    "f0e98632": {
+      "name": {"en":"Basilica of the Nativity of the Blessed Virgin Mary, Šiluva","lt":"Šiluvos Švč. Mergelės Marijos Gimimo bazilika"},
+      "municipality": "raseiniai-r",
+      "built": {"en":"1760–1775","lt":"1760–1775 m."},
+      "styles": ["baroque"],
+      "facts": [
+        {"en":"It is a famous place of pilgrimage: Mary is said to have appeared here around 1608.","lt":"Čia traukia maldininkai: pasakojama, kad apie 1608 m. Šiluvoje apsireiškė Marija."},
+        {"en":"Pope John Paul II came here in 1993.","lt":"1993 m. čia lankėsi popiežius Jonas Paulius II."},
+        {"en":"The brick church was built around the older wooden one.","lt":"Mūrinė bažnyčia pastatyta apmūrijant senąją medinę."},
+        {"en":"A fire in 1892 melted its five bells.","lt":"Per 1892 m. gaisrą išsilydė penki varpai."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0iluvos_%C5%A0v%C4%8D._Mergel%C4%97s_Marijos_Gimimo_bazilika"},
+        {"type":"wiki-en","url":"https://en.wikipedia.org/wiki/Basilica_of_the_Nativity_of_the_Blessed_Virgin_Mary%2C_%C5%A0iluva"}
+      ]
+    },
+    "12ab2a1f": {
+      "name": {"en":"Church of All Saints, Švenčionys","lt":"Švenčionių Visų Šventųjų bažnyčia"},
+      "municipality": "svencionys-r",
+      "built": {"en":"completed in 1898","lt":"baigta 1898 m."},
+      "styles": ["historicism"],
+      "facts": [
+        {"en":"The authorities rejected the first design because the church would have looked too fine.","lt":"Pirmojo projekto valdžia neleido – bažnyčia būtų buvusi per daug puošni."},
+        {"en":"It was allowed only once a design for a grand Orthodox church had been ordered too.","lt":"Statyti leista tik tada, kai buvo užsakytas ir mūrinės cerkvės projektas."},
+        {"en":"By an old document, the first church in Švenčionys was founded by Grand Duke Vytautas.","lt":"Pasak seno dokumento, pirmąją Švenčionių bažnyčią pastatė kunigaikštis Vytautas."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0ven%C4%8Dioni%C5%B3_Vis%C5%B3_%C5%A0vent%C5%B3j%C5%B3_ba%C5%BEny%C4%8Dia"}
+      ]
+    },
+    "569d20c5": {
+      "name": {"en":"Church of St. James the Apostle, Švėkšna","lt":"Švėkšnos Šv. apaštalo Jokūbo bažnyčia"},
+      "municipality": "silute-r",
+      "built": {"en":"1900–1905","lt":"1900–1905 m."},
+      "styles": ["neogothic"],
+      "architect": {"en":"Karl Eduard Strandmann","lt":"Karlas Eduardas Strandmanas"},
+      "facts": [
+        {"en":"About 15,000 people came to its blessing in 1905.","lt":"1905 m. į jos šventinimą susirinko apie 15 000 žmonių."},
+        {"en":"In 1893 the priest was fined 100 roubles for collecting money to build it.","lt":"1893 m. klebonas nubaustas 100 rublių už tai, kad rinko pinigus statybai."},
+        {"en":"The Plater counts gave 50,000 roubles, timber and bricks, and Lithuanians in America sent money too.","lt":"Grafai Pliateriai davė 50 000 rublių, medienos ir plytų, o pinigų atsiuntė ir Amerikos lietuviai."},
+        {"en":"It is the fourth church in Švėkšna.","lt":"Tai ketvirtoji Švėkšnos bažnyčia."}
+      ],
+      "sources": [
+        {"type":"wiki-lt","url":"https://lt.wikipedia.org/wiki/%C5%A0v%C4%97k%C5%A1nos_%C5%A1v._apa%C5%A1talo_Jok%C5%ABbo_ba%C5%BEny%C4%8Dia"},
+        {"type":"register","url":"https://kvr.kpd.lt/heritage/Pages/KVRDetail.aspx?lang=lt&MC=1648"}
+      ]
+    }
+  }
+}
