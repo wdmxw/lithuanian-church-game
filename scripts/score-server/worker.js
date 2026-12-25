@@ -1,0 +1,113 @@
+// The score server, a Cloudflare Worker. The game sends finished results here.
+// It keeps the sender's IP address and device in a private database, refuses banned
+// senders, and passes the rest on to the inbox (scripts/upload-inbox.gs) without them.
+// The owner looks at the list, flags and bans at /admin (admin.js).
+// Secrets: INBOX_KEY (also in the Google script) and ADMIN_KEY (the owner's password).
+// The Privacy page tells players about all this: change it too if you change what is kept.
+import churchFile from '../../data/churches.json' with { type: 'json' };
+import { CONFIG } from '../../js/config.js';
+import { buildEntry } from '../../js/scoring.js';
+import { ADMIN_PAGE } from './admin.js';
+
+const DAY = 86_400_000;
+export const KEEP_DAYS = 30;
+export const BAN_DAYS = 180;
+const MAX_LENGTH = 900;
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/' && request.method === 'POST') return json(await receive(request, env), 200, { 'Access-Control-Allow-Origin': '*' });
+    if (pathname === '/admin' && request.method === 'GET') return new Response(ADMIN_PAGE, { headers: {
+      'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'",
+    } });
+    if (pathname === '/admin/list') {
+      if (!await isOwner(request, env)) return json({ error: 'Wrong key.' }, 401);
+      if (request.method === 'GET') return json(await list(env));
+      if (request.method === 'POST') return json(await change(await request.json().catch(() => null), env));
+    }
+    return json({ error: 'Not found.' }, 404);
+  },
+  async scheduled(event, env) { await deleteOld(env); },
+};
+
+/** A result from the game. The messages are translated in js/texts.js. */
+async function receive(request, env) {
+  const text = await request.text();
+  if (text.length > MAX_LENGTH) return { error: 'Result is too large.' };
+  let raw;
+  try { raw = JSON.parse(text); } catch { return { error: 'Result is not readable.' }; }
+  if (typeof raw?.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id) || !Array.isArray(raw.rounds)) return { error: 'Result is not readable.' };
+  try {
+    const now = Date.now();
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const net = network(ip);
+    if (await env.DB.prepare('SELECT 1 FROM bans WHERE net = ? AND until > ?').bind(net, now).first()) return { error: 'Uploads from your connection are blocked.' };
+
+    // Points are only for the list. The leaderboard checks and counts for itself.
+    let entry = null;
+    try { entry = buildEntry(raw, churchFile.churches, new Date(now)); } catch { /* shown as not valid */ }
+    const cut = (value, length) => String(value ?? '').slice(0, length);
+    // Kept first, so nothing gets on the leaderboard without it.
+    await env.DB.prepare('INSERT OR IGNORE INTO scores (id, time, ip, net, device, name, level, day, points, ms, fastest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(raw.id, now, ip, net, cut(request.headers.get('User-Agent'), 300), entry?.name ?? cut(raw.name, 40), cut(raw.level, 10), entry?.day ?? null,
+        entry?.score ?? null, entry?.timeMs ?? null, entry ? Math.min(...entry.rounds.map((r) => r.ms)) : null).run();
+
+    const answer = await fetch(CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify({ ...raw, key: env.INBOX_KEY }), signal: AbortSignal.timeout(25_000) });
+    const { ok, error } = await answer.json();
+    return ok ? { ok: true } : { error: error || 'The result could not be saved. Press Upload again.' };
+  } catch (e) {
+    console.error('Not saved:', e.message);
+    return { error: 'The result could not be saved. Press Upload again.' };
+  }
+}
+
+/** What a ban covers: one IPv4 address, or for IPv6 the first half, which is one home or phone. */
+export function network(ip) {
+  if (!ip.includes(':')) return ip;
+  const [head, tail] = ip.split('::').map((part) => part.split(':').filter(Boolean));
+  const groups = tail ? [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail] : head;
+  return `${groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(':')}::/64`;
+}
+
+async function isOwner(request, env) {
+  if (!env.ADMIN_KEY) return false;
+  const hash = async (text) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+  const [a, b] = await Promise.all([hash(request.headers.get('Authorization') || ''), hash(`Bearer ${env.ADMIN_KEY}`)]);
+  return a.reduce((diff, x, i) => diff | (x ^ b[i]), 0) === 0; // always takes the same time
+}
+
+async function list(env) {
+  const now = Date.now();
+  const [scores, bans] = await env.DB.batch([
+    env.DB.prepare('SELECT * FROM scores WHERE time > ? ORDER BY time DESC LIMIT 1000').bind(now - KEEP_DAYS * DAY),
+    env.DB.prepare('SELECT * FROM bans WHERE until > ? ORDER BY since DESC').bind(now),
+  ]);
+  return { scores: scores.results, bans: bans.results };
+}
+
+async function change(what, env) {
+  const { action, id, net } = what ?? {};
+  if (action === 'flag' || action === 'unflag') await env.DB.prepare('UPDATE scores SET flagged = ? WHERE id = ?').bind(action === 'flag' ? 1 : 0, String(id)).run();
+  else if (action === 'ban') {
+    const score = await env.DB.prepare('SELECT net, name FROM scores WHERE id = ?').bind(String(id)).first();
+    if (!score || score.net === 'unknown') return { error: 'This score is no longer in the list.' };
+    const now = Date.now();
+    await env.DB.prepare('INSERT OR REPLACE INTO bans (net, name, since, until) VALUES (?, ?, ?, ?)').bind(score.net, score.name, now, now + BAN_DAYS * DAY).run();
+  } else if (action === 'unban') await env.DB.prepare('DELETE FROM bans WHERE net = ?').bind(String(net)).run();
+  else return { error: 'Unknown action.' };
+  return list(env);
+}
+
+async function deleteOld(env) {
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM scores WHERE time <= ?').bind(now - KEEP_DAYS * DAY),
+    env.DB.prepare('DELETE FROM bans WHERE until <= ?').bind(now),
+  ]);
+}
+
+function json(body, status = 200, headers = {}) {
+  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers } });
+}

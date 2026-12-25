@@ -5,6 +5,8 @@
 // results for a few days. The real checking is done by buildEntry in js/scoring.js.
 // The counter adds up games started and finished. Players who agreed to it are also
 // counted under a random number. It never stores names, IP addresses or exact times.
+// If the script property 'key' is set, results are only taken from the score server
+// (scripts/score-server), which knows that key. Games are still counted for everyone.
 // Setup: see "How the online leaderboard works" in README.md.
 
 var KEEP_DAYS = 3;
@@ -23,6 +25,10 @@ function doPost(e) {
   } catch (err) { return reply({ error: 'Result is not readable.' }); }
   if (raw && raw.count) return count(raw);
   if (!raw || typeof raw.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id) || !Array.isArray(raw.rounds)) return reply({ error: 'Result is not readable.' });
+
+  var key = PropertiesService.getScriptProperties().getProperty('key');
+  if (key && raw.key !== key) return reply({ error: 'Reload the game, then press Upload again.' });
+  delete raw.key; // results are public, the key is not
 
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return reply({ error: 'Too many uploads right now. Try again in a moment.' });

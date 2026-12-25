@@ -7,6 +7,9 @@ export const CONFIG = {
   // Address of the Google Apps Script that receives uploaded results
   // (scripts/upload-inbox.gs). Public, not a secret.
   uploadUrl: 'https://script.google.com/macros/s/AKfycbyY8Tic7bBkKsg7UMu4LJg8KRIbiV2fbYLBVGke7PJzsXsaaaacIjBGLy4l_3RK-3UW/exec',
+  // Address of the score server (scripts/score-server), which bans cheaters.
+  // Results go there first. Leave empty to send them straight to uploadUrl.
+  scoreUrl: '',
 };
 
 export function githubRepo(loc = globalThis.location) {

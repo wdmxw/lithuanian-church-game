@@ -1,0 +1,17 @@
+// Runs the Google script here, with stand-ins for Google's services.
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+export function googleScript(clock = { now: Date.now() }) {
+  const props = new Map();
+  const store = { getProperties: () => Object.fromEntries(props), getProperty: (k) => props.get(k) ?? null, setProperties: (o) => Object.entries(o).forEach(([k, v]) => props.set(k, v)), deleteProperty: (k) => props.delete(k) };
+  const context = vm.createContext({
+    Date: class extends Date { constructor(...a) { super(...(a.length ? a : [clock.now])); } static now() { return clock.now; } },
+    Utilities: { formatDate: (d, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d) },
+    PropertiesService: { getScriptProperties: () => store },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text) => ({ setMimeType: () => text }) },
+  });
+  vm.runInContext(fs.readFileSync(new URL('../scripts/upload-inbox.gs', import.meta.url), 'utf8'), context);
+  return { props, post: (contents) => JSON.parse(context.doPost({ postData: { contents } })), get: (parameter = {}) => JSON.parse(context.doGet({ parameter })) };
+}
