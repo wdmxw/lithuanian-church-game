@@ -270,6 +270,20 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 @media (max-width: 760px) { .count-me { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px; } .count-me h2 { font-size: 1.1rem; } .count-me p { font-size: .88rem; line-height: 1.35; } .count-me .btn { flex: 1; min-height: 44px; } }
 @media (max-width: 760px) { .daily { grid-template-columns: minmax(0, 1fr); } .daily .btn { width: 100%; } }
 
+/* EN / LT */
+.lang { display: flex; flex: none; padding: 3px; border-radius: 10px; background: rgb(0 0 0 / .32); }
+.lang button { min-width: 36px; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--soft); font-size: .85rem; font-weight: 800; }
+.lang button:hover { color: #fff; }
+.lang button[aria-pressed="true"] { background: var(--violet); color: #fff; }
+.top .lang { margin-left: auto; }
+.top nav + .lang { margin-left: clamp(0px, 1vw, 12px); }
+.lang.in-game { position: absolute; left: 70px; top: calc(18px + var(--safe-t)); z-index: 11; background: rgb(16 16 28 / .72); }
+@media (max-width: 760px), (max-height: 480px) {
+  .lang.in-game { left: 62px; top: calc(14px + var(--safe-t)); }
+  .lang.in-game button { min-width: 32px; padding: 0 5px; }
+}
+@media (max-width: 360px) { .lang.in-game { left: 12px; top: calc(82px + var(--safe-t)); } }
+
 /* Header */
 .top nav { margin-left: auto; }
 @media (max-width: 560px) { .top { flex-wrap: wrap; row-gap: 0; } .top nav { order: 1; flex-basis: 100%; margin: 0; justify-content: space-between; } }

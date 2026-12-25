@@ -4,6 +4,7 @@ import { TEXTS } from './texts.js';
 export const LANGS = ['en', 'lt'];
 const KEY = 'kur-baznycia:lang'; // the player's choice, kept in this browser
 let current = 'en';
+try { if (localStorage.getItem(KEY) === '"lt"') current = 'lt'; } catch { /* private mode, or not in a browser */ }
 export const lang = () => current;
 
 /** Which form a number needs: 0 = one, 1 = a few (Lithuanian only), last = many. */
