@@ -6,3 +6,5 @@ CREATE TABLE IF NOT EXISTS scores (
 );
 CREATE INDEX IF NOT EXISTS scores_time ON scores (time);
 CREATE TABLE IF NOT EXISTS bans (net TEXT PRIMARY KEY, name TEXT NOT NULL, since INTEGER NOT NULL, until INTEGER NOT NULL);
+-- What a banned player wrote. kept = read by the owner, and the ban stays.
+CREATE TABLE IF NOT EXISTS protests (net TEXT PRIMARY KEY, text TEXT NOT NULL, time INTEGER NOT NULL, kept INTEGER NOT NULL DEFAULT 0);

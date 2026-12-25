@@ -1,3 +1,4 @@
+import { showBlocked, startBlocked } from './blocked.js';
 import { DAILY, LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, addDays, dailyChurches, dayOf, hintCircle, isOnLevel, nameTaken, scoreGuess, seeded } from './scoring.js';
 import { decode, encode, newSeed, readChallenges, shortName } from './challenge.js';
 import { askName, challengeLink, drawIntro, drawProblem, drawReply, replyLink, versus } from './challenge-page.js';
@@ -650,7 +651,7 @@ async function upload(e) {
       }
       if (method === 'server') await postToServer(raw);
       else { await sendOnline(raw); rememberUpload(entry); }
-    } catch (err) { return saveError(err.message); }
+    } catch (err) { if (err.blocked) showBlocked(err.blocked); return saveError(err.message); }
     g.uploaded = true;
     if (game === g) saveGame();
     entries = null;
@@ -788,6 +789,7 @@ function bind() {
   $('choice-yes').addEventListener('click', () => choose(true));
   $('choice-no').addEventListener('click', () => choose(false));
   $('save').addEventListener('submit', upload);
+  startBlocked();
   shareButton($('share'), () => shareText({ level: game.level, day: game.day, points: finalRounds().map((r) => scoreGuess(r.guess, r.church).points), link: gameLink() }));
   $('quit').addEventListener('click', () => { location.hash = '#/'; });
   $('open-map').addEventListener('click', openMap);

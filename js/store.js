@@ -55,7 +55,17 @@ export async function sendOnline(raw) {
     const r = await fetch(CONFIG.scoreUrl || CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify(raw), signal: AbortSignal.timeout(30_000) });
     j = await r.json();
   } catch { throw new Error('The upload did not go through. Check your connection and press Upload again.'); }
-  if (!j.ok) throw new Error(j.error || 'The result could not be saved. Press Upload again.');
+  if (!j.ok) throw Object.assign(new Error(j.error || 'The result could not be saved. Press Upload again.'), { blocked: j.blocked });
+}
+
+/** A banned player's message to the owner. */
+export async function sendProtest(text) {
+  let j;
+  try {
+    const r = await fetch(new URL('protest', CONFIG.scoreUrl), { method: 'POST', body: JSON.stringify({ text }), signal: AbortSignal.timeout(30_000) });
+    j = await r.json();
+  } catch { throw new Error('The message could not be sent. Check your connection and try again.'); }
+  if (!j.ok) throw new Error(j.error || 'The message could not be sent. Check your connection and try again.');
 }
 
 /* The counter. Everyone's games are added to the totals without saying who played.

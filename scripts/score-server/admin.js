@@ -1,5 +1,5 @@
-// The owner's page at /admin: who sent which score, with buttons to flag and ban.
-// Names and devices come from strangers, so they are only ever put in as plain text.
+// The owner's page at /admin: who sent which score, with buttons to flag and ban, and what banned players wrote.
+// Names, devices and messages come from strangers, so they are only ever put in as plain text.
 export const ADMIN_PAGE = String.raw`<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
@@ -17,6 +17,7 @@ export const ADMIN_PAGE = String.raw`<!DOCTYPE html>
   small { display: block; }
   .flagged td { background: #4a3a10; }
   .bad { color: #ff8a80; }
+  .message { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 220px; max-width: 520px; }
   button, input { font: inherit; color: #fff; background: #34345a; border: 0; border-radius: 8px; padding: 8px 12px; margin: 0 6px 6px 0; }
   button { cursor: pointer; } button.sure { background: #b3261e; } button:disabled { opacity: .5; }
 </style>
@@ -24,10 +25,11 @@ export const ADMIN_PAGE = String.raw`<!DOCTYPE html>
 <form id="login" hidden><input id="key" type="password" placeholder="Admin key" aria-label="Admin key" autocomplete="current-password"> <button>Open</button></form>
 <p id="note" role="status"></p>
 <div id="lists" hidden>
+  <h2 id="bans-title">Banned</h2>
+  <div class="wide"><table><tbody id="bans"></tbody></table></div>
+  <h2>All scores</h2>
   <p>Kept for 30 days. A ban blocks uploads from that connection for 6 months. It can also block others on the same Wi-Fi.</p>
   <div class="wide"><table><thead><tr><th>Sent</th><th>Name</th><th>Board</th><th>Points</th><th>Time taken</th><th>Device</th><th>IP address</th><th></th></tr></thead><tbody id="scores"></tbody></table></div>
-  <h2>Banned</h2>
-  <div class="wide"><table><tbody id="bans"></tbody></table></div>
 </div>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -67,8 +69,14 @@ function draw({ scores, bans }) {
       el('td', {}, flag, ban));
   }));
   if (!scores.length) $('scores').append(el('tr', {}, el('td', { colSpan: 8 }, 'No scores yet.')));
-  $('bans').replaceChildren(...bans.map((b) => el('tr', {}, el('td', {}, b.name), el('td', {}, b.net), el('td', {}, 'until ' + when(b.until)),
-    el('td', {}, el('button', { type: 'button', textContent: 'Remove ban', onclick: () => send({ action: 'unban', net: b.net }) })))));
+  const waiting = (b) => b.text !== null && !b.kept;
+  const count = bans.filter(waiting).length;
+  $('bans-title').textContent = 'Banned' + (count ? ' (' + count + (count === 1 ? ' protest' : ' protests') + ' to answer)' : '');
+  $('bans').replaceChildren(...[...bans].sort((a, b) => waiting(b) - waiting(a)).map((b) => el('tr', { className: waiting(b) ? 'flagged' : '' },
+    el('td', {}, b.name, el('small', {}, b.net), el('small', {}, 'until ' + when(b.until))),
+    el('td', { className: 'message' }, ...(b.text === null ? [el('small', {}, 'No protest')] : [b.text, el('small', {}, when(b.time) + (b.kept ? ', you kept the ban' : ''))])),
+    el('td', {}, el('button', { type: 'button', textContent: 'Unban', onclick: () => send({ action: 'unban', net: b.net }) }),
+      ...(waiting(b) ? [el('button', { type: 'button', textContent: 'Keep ban', onclick: () => send({ action: 'keep', net: b.net }) })] : [])))));
   if (!bans.length) $('bans').append(el('tr', {}, el('td', {}, 'Nobody.')));
 }
 

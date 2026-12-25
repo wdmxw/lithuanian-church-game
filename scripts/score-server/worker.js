@@ -13,11 +13,13 @@ const DAY = 86_400_000;
 export const KEEP_DAYS = 30;
 export const BAN_DAYS = 180;
 const MAX_LENGTH = 900;
+const MAX_PROTEST = 500;
 
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/' && request.method === 'POST') return json(await receive(request, env), 200, { 'Access-Control-Allow-Origin': '*' });
+    if (pathname === '/protest' && request.method === 'POST') return json(await protest(request, env), 200, { 'Access-Control-Allow-Origin': '*' });
     if (pathname === '/admin' && request.method === 'GET') return new Response(ADMIN_PAGE, { headers: {
       'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
       'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'",
@@ -43,7 +45,8 @@ async function receive(request, env) {
     const now = Date.now();
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     const net = network(ip);
-    if (await env.DB.prepare('SELECT 1 FROM bans WHERE net = ? AND until > ?').bind(net, now).first()) return { error: 'Uploads from your connection are blocked.' };
+    const ban = await findBan(net, env);
+    if (ban) return { error: 'Uploads from your connection are blocked.', blocked: ban.text === null ? 'new' : ban.kept ? 'kept' : 'sent' };
 
     // Points are only for the list. The leaderboard checks and counts for itself.
     let entry = null;
@@ -62,6 +65,24 @@ async function receive(request, env) {
     return { error: 'The result could not be saved. Press Upload again.' };
   }
 }
+
+/** What a banned player has to say. One message for each ban. */
+async function protest(request, env) {
+  try {
+    const body = JSON.parse(await request.text());
+    const text = String(body?.text ?? '').replace(/\r\n?/g, '\n').replace(/(?!\n)\p{C}/gu, '').replace(/\n{3,}/g, '\n\n').trim();
+    if (!text || text.length > MAX_PROTEST) return { error: 'Write a message of up to 500 characters.' };
+    const net = network(request.headers.get('CF-Connecting-IP') || 'unknown');
+    if (!await findBan(net, env)) return { error: 'You are not blocked any more. Press Upload again.' };
+    await env.DB.prepare('INSERT OR IGNORE INTO protests (net, text, time) VALUES (?, ?, ?)').bind(net, text, Date.now()).run();
+    return { ok: true };
+  } catch (e) {
+    console.error('Protest not saved:', e.message);
+    return { error: 'The message could not be sent. Check your connection and try again.' };
+  }
+}
+
+const findBan = (net, env) => env.DB.prepare('SELECT text, kept FROM bans LEFT JOIN protests USING (net) WHERE net = ? AND until > ?').bind(net, Date.now()).first();
 
 /** What a ban covers: one IPv4 address, or for IPv6 the first half, which is one home or phone. */
 export function network(ip) {
@@ -82,7 +103,7 @@ async function list(env) {
   const now = Date.now();
   const [scores, bans] = await env.DB.batch([
     env.DB.prepare('SELECT * FROM scores WHERE time > ? ORDER BY time DESC LIMIT 1000').bind(now - KEEP_DAYS * DAY),
-    env.DB.prepare('SELECT * FROM bans WHERE until > ? ORDER BY since DESC').bind(now),
+    env.DB.prepare('SELECT bans.*, protests.text, protests.time, protests.kept FROM bans LEFT JOIN protests USING (net) WHERE until > ? ORDER BY since DESC').bind(now),
   ]);
   return { scores: scores.results, bans: bans.results };
 }
@@ -94,8 +115,10 @@ async function change(what, env) {
     const score = await env.DB.prepare('SELECT net, name FROM scores WHERE id = ?').bind(String(id)).first();
     if (!score || score.net === 'unknown') return { error: 'This score is no longer in the list.' };
     const now = Date.now();
-    await env.DB.prepare('INSERT OR REPLACE INTO bans (net, name, since, until) VALUES (?, ?, ?, ?)').bind(score.net, score.name, now, now + BAN_DAYS * DAY).run();
-  } else if (action === 'unban') await env.DB.prepare('DELETE FROM bans WHERE net = ?').bind(String(net)).run();
+    await deleteOld(env); // a ban that has run out does not stop a new one
+    await env.DB.prepare('INSERT OR IGNORE INTO bans (net, name, since, until) VALUES (?, ?, ?, ?)').bind(score.net, score.name, now, now + BAN_DAYS * DAY).run();
+  } else if (action === 'keep') await env.DB.prepare('UPDATE protests SET kept = 1 WHERE net = ?').bind(String(net)).run();
+  else if (action === 'unban') await env.DB.batch(['bans', 'protests'].map((table) => env.DB.prepare(`DELETE FROM ${table} WHERE net = ?`).bind(String(net))));
   else return { error: 'Unknown action.' };
   return list(env);
 }
@@ -105,6 +128,7 @@ async function deleteOld(env) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM scores WHERE time <= ?').bind(now - KEEP_DAYS * DAY),
     env.DB.prepare('DELETE FROM bans WHERE until <= ?').bind(now),
+    env.DB.prepare('DELETE FROM protests WHERE net NOT IN (SELECT net FROM bans)'),
   ]);
 }
 

@@ -55,7 +55,7 @@ Each level has its own leaderboard. The file keeps the best 500 results of each.
 
 The score server (`scripts/score-server`) is a small Cloudflare Worker between the game and the Google script. It keeps the IP address and device behind each uploaded result in a private database, and refuses uploads from banned addresses. The Google script and the public leaderboard never get the IP address.
 
-Open `/admin` on the server's address to see who sent what. **Flag** marks a score for yourself. **Ban** blocks uploads from that connection for 6 months; everyone on the same Wi-Fi is blocked too, and someone who changes their IP address is not. Neither removes a score from the leaderboard. Results are listed for 30 days. If you change what is kept or for how long, change the Privacy page too.
+Open `/admin` on the server's address to see who sent what. **Flag** marks a score for yourself. **Ban** blocks uploads from that connection for 6 months; everyone on the same Wi-Fi is blocked too, and someone who changes their IP address is not. Neither removes a score from the leaderboard. A banned player who tries to upload is told so and can send one message. It shows next to the ban, with **Unban** and **Keep ban**. Results are listed for 30 days. If you change what is kept or for how long, change the Privacy page too.
 
 To set it up:
 
