@@ -86,8 +86,6 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 800; }
 .page h1 { margin-bottom: 20px; }
 .page .card { margin-top: 16px; }
 #credits .card p + p, #credits details, #privacy .card p { margin-top: 12px; }
-.count-me { position: sticky; bottom: calc(12px + var(--safe-b)); z-index: 2; background: #2b2550; box-shadow: 0 6px 30px rgb(0 0 0 / .55); display: flex; align-items: center; justify-content: space-between; gap: 16px var(--gap); margin-top: var(--gap); }
-.count-me h2 { margin-bottom: 4px; }
 .count-buttons { display: flex; flex-wrap: wrap; gap: 12px; flex: none; }
 .foot { margin-top: 24px; text-align: center; font-size: .9rem; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
@@ -329,7 +327,6 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
   .logo span { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; animation-duration: 2s !important; } }
-@media (max-width: 760px) { .count-me { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px; } .count-me h2 { font-size: 1.1rem; } .count-me p { font-size: .88rem; line-height: 1.35; } .count-me .btn { flex: 1; min-height: 44px; } }
 @media (max-width: 760px) { .daily { grid-template-columns: minmax(0, 1fr); } .daily .btn { width: 100%; } }
 
 /* EN / LT */

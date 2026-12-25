@@ -35,7 +35,7 @@ The player enters a name and presses **Upload**. That is all: no account and no 
 
 There is no database. A web page cannot write to a repository by itself, and a password hidden in the page could be stolen, so this happens behind the button:
 
-1. The game sends the result to a small Google Apps Script (`scripts/upload-inbox.gs`), which keeps it for three days.
+1. The game sends the result to a small Google Apps Script (`scripts/upload-inbox.gs`), which keeps it for three days. If the score server is set up, the result goes [through that first](#banning-cheaters).
 2. Everyone who opens the leaderboard sees it straight away, because the game reads the newest results from there too.
 3. A few times a day (it is set to hourly, but GitHub skips many runs) an action checks the new results, works out the points again from the guesses, adds them to `data/leaderboard.json` and commits. That file is the permanent leaderboard.
 
@@ -51,6 +51,22 @@ Changing the total does nothing, because points are always recalculated. Someone
 
 Each level has its own leaderboard. The file keeps the best 500 results of each.
 
+## Banning cheaters
+
+The score server (`scripts/score-server`) is a small Cloudflare Worker between the game and the Google script. It keeps the IP address and device behind each uploaded result in a private database, and refuses uploads from banned addresses. The Google script and the public leaderboard never get the IP address.
+
+Open `/admin` on the server's address to see who sent what. **Flag** marks a score for yourself. **Ban** blocks uploads from that connection for 6 months; everyone on the same Wi-Fi is blocked too, and someone who changes their IP address is not. Neither removes a score from the leaderboard. Results are listed for 30 days. If you change what is kept or for how long, change the Privacy page too.
+
+To set it up:
+
+1. In `scripts/score-server`, run `npx wrangler login`, then `npx wrangler d1 create kur-baznycia-scores`, and put the id it shows into `wrangler.toml`.
+2. `npx wrangler d1 execute kur-baznycia-scores --remote --file schema.sql`
+3. `npx wrangler deploy`, then `npx wrangler secret put INBOX_KEY` and `npx wrangler secret put ADMIN_KEY`, each with a long random text. `ADMIN_KEY` opens the admin page.
+4. Put the server's address into `scoreUrl` in `js/config.js` and commit.
+5. Put the SHA-256 of `INBOX_KEY` into `KEY_HASH` in `scripts/upload-inbox.gs` and publish that script. From then on it takes results only from the score server. Without a score server, `KEY_HASH` must be `''`.
+
+Run `npx wrangler deploy` again after changing the server, the church list or the scoring.
+
 ## Game stats
 
 Open `stats.html` on the game's address. It shows games started and finished, by level and day, and how many different players there are and how much they play. The page is not linked anywhere, but anyone with the address can open it. It only shows totals.
@@ -58,8 +74,8 @@ Open `stats.html` on the game's address. It shows games started and finished, by
 The same Google script does the counting:
 
 - **Games** are counted for everyone and without anything that says who played.
-- **Players** are counted only if they say yes to the question on the home page. Their browser then keeps a random number, stored with the number of games and the first and last day played. They can stop and delete it on the Privacy page. Unused numbers are deleted after about a year.
-- **IP addresses are not used.** In the EU they can be personal data, Google's script cannot see them, and people on the same Wi-Fi share one.
+- **Players** are counted only if they say yes on the Privacy page. Their browser then keeps a random number, stored with the number of games and the first and last day played. They can stop and delete it on the Privacy page. Unused numbers are deleted after about a year.
+- **IP addresses are not used** for counting, only for [banning cheaters](#banning-cheaters).
 
 Anyone can send made-up counts, so treat the numbers as a good estimate. For your own copy, change the links and contact on the Privacy page in `index.html`.
 

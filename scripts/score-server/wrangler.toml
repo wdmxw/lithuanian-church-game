@@ -1,0 +1,13 @@
+# Settings of the score server on Cloudflare. See "Banning cheaters" in README.md.
+name = "kur-baznycia-scores"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kur-baznycia-scores"
+database_id = "36a31a38-3585-43c1-b9e0-de67c817569c"
+
+# Every night: delete what is too old.
+[triggers]
+crons = ["0 2 * * *"]

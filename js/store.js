@@ -52,7 +52,7 @@ export async function sendOnline(raw) {
   let j;
   try {
     // Sent as plain text: Google's scripts do not answer the check browsers make before sending JSON.
-    const r = await fetch(CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify(raw), signal: AbortSignal.timeout(30_000) });
+    const r = await fetch(CONFIG.scoreUrl || CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify(raw), signal: AbortSignal.timeout(30_000) });
     j = await r.json();
   } catch { throw new Error('The upload did not go through. Check your connection and press Upload again.'); }
   if (!j.ok) throw new Error(j.error || 'The result could not be saved. Press Upload again.');

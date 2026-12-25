@@ -219,7 +219,6 @@ function endGame(g) {
 
 function drawChoice() {
   const choice = playerChoice();
-  $('count-me').hidden = choice !== null || method !== 'online';
   $('choice-now').textContent = choice === null || choice === 'no' ? t('choice.not-counted') : t('choice.counted');
   $('choice-yes').hidden = !(choice === null || choice === 'no');
   $('choice-no').hidden = choice === 'no';
@@ -786,8 +785,8 @@ function bind() {
   $('guess-btn').addEventListener('click', () => current().guess && finishRound());
   $('next').addEventListener('click', nextRound);
   $('again').addEventListener('click', newGame);
-  for (const id of ['count-yes', 'choice-yes']) $(id).addEventListener('click', () => choose(true));
-  for (const id of ['count-no', 'choice-no']) $(id).addEventListener('click', () => choose(false));
+  $('choice-yes').addEventListener('click', () => choose(true));
+  $('choice-no').addEventListener('click', () => choose(false));
   $('save').addEventListener('submit', upload);
   shareButton($('share'), () => shareText({ level: game.level, day: game.day, points: finalRounds().map((r) => scoreGuess(r.guess, r.church).points), link: gameLink() }));
   $('quit').addEventListener('click', () => { location.hash = '#/'; });

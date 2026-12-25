@@ -6,7 +6,6 @@ import path from 'node:path';
 import { DAILY, HARD_MAX, HARD_MIN, HINT_KM, LEVELS, MAX_ENTRIES, MAX_POINTS, addDays, addEntry, buildEntry, chooseChurches, dailyChurches, dayOf, distanceKm, hintCircle, isOnLevel, nameTaken, newResults, points, scoreGuess, seeded } from '../js/scoring.js';
 import { panoLink, panoSrc } from '../js/pano.js';
 import { githubRepo } from '../js/config.js';
-import { parseIssue } from '../scripts/process-scores.mjs';
 import { createServer } from '../server.mjs';
 
 const { churches } = JSON.parse(fs.readFileSync(new URL('../data/churches.json', import.meta.url)));
@@ -149,12 +148,6 @@ test('leaderboard order, duplicates and size on each level', () => {
   for (let i = 10; i < MAX_ENTRIES + 50; i++) addEntry(board, mk(i, 50, i));
   assert.equal(board.entries.length, MAX_ENTRIES + 1);
   assert.equal(board.entries.at(-1).id, 'id0'); // a full easy leaderboard does not push out a hard result
-});
-
-test('GitHub issue text', () => {
-  const body = `Hello\r\n\r\n\`\`\`json\r\n${JSON.stringify(result())}\r\n\`\`\`\r\n`;
-  assert.equal(parseIssue(body, churches).score, 25000);
-  for (const b of [null, '', 'hi', '```json\n{oops\n```', 'x'.repeat(30000)]) assert.throws(() => parseIssue(b, churches));
 });
 
 test('repository is worked out from the address', () => {

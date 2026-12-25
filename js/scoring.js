@@ -27,7 +27,6 @@ export const HARD_MIN = 1;
 export const HARD_MAX = 4;
 // The daily challenge: the same five churches for everyone, one try. It has its own leaderboard for each day.
 export const DAILY = { name: 'Daily', limit: 60, from: '2026-12-23', hardChance: 1 / 3 };
-export const levelName = (level) => (level === 'daily' ? DAILY : LEVELS[level]).name;
 export const TIME_LIMITS = [0, 10, 30, 60, 120, 300]; // seconds, 0 = none
 
 export function distanceKm([lat1, lng1], [lat2, lng2]) {
