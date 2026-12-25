@@ -2,6 +2,9 @@ import { DAILY, LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, 
 import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
+import { addFound, inRound, readFound } from './collection.js';
+import { CollectionPage } from './collection-page.js';
+import { loadInfo, said } from './church-info.js';
 import { addNewest, agreeToCount, countGame, loadLeaderboard, local, newId, playerChoice, postToServer, refuseToCount, rememberUpload, sendOnline, uploadMethod } from './store.js';
 import { addGame, readStats, streaks } from './my-stats.js';
 import { drawMyStats } from './my-stats-page.js';
@@ -44,6 +47,7 @@ function route() {
   if (name === 'leaderboard') { show('leaderboard'); return drawBoard(); }
   if (name === 'stats') { show('stats'); return drawStats(); }
   if (name === 'credits') { show('credits'); return drawCredits(); }
+  if (/^collection(\/|$)/.test(name)) { show('collection'); return drawCollection(name.split('/')[1]); }
   if (name === 'privacy') { show('privacy'); return drawChoice(); }
   // No '#/' at the end, so that people copy and share the clean link.
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -71,6 +75,7 @@ function redraw() {
   if (document.body.dataset.screen === 'leaderboard') drawBoardTables();
   if (document.body.dataset.screen === 'stats') drawStats();
   if ($('credit-list').childElementCount) { $('credit-list').replaceChildren(); drawCredits(); }
+  if (document.body.dataset.screen === 'collection') drawCollection(location.hash.split('/')[2]);
   if (game && !$('result').hidden) {
     if ($('result').dataset.view === 'round') drawRoundFacts(); else drawFinalRounds();
   }
@@ -170,6 +175,39 @@ function creditNodes(p) {
 function drawCredits() {
   if ($('credit-list').childElementCount) return;
   $('credit-list').append(...churches.map((c) => el('div', {}, el('h3', { textContent: c.name }), ...c.photos.map((p) => el('p', {}, ...creditNodes(p))))));
+}
+
+/* ---------- The collection of found churches, kept only in this browser ---------- */
+
+const found = () => readFound(local.get('found', null));
+/** Adds the church of the round that was just finished, if the guess was close enough. */
+function addToCollection() {
+  const r = current();
+  const all = found();
+  if (addFound(all, r.church, scoreGuess(r.guess, byId.get(r.church)).km)) local.set('found', all);
+}
+/** A game with a round being played right now, here or in another tab. */
+const liveGame = () => [savedDaily(), savedGame(), ...otherGames()].find((g) => g && inRound(g));
+/** Challenges from a friend have their own place. */
+const otherGames = () => { const list = local.get('challenges', []); return Array.isArray(list) ? list : []; };
+let collection, busyTimer;
+function drawCollection(id) {
+  collection ??= new CollectionPage(churches, { el, fmtDistance, creditNodes, photoSrc });
+  const live = liveGame();
+  clearTimeout(busyTimer);
+  if (!live) return collection.open(found(), id);
+  // Closed in the middle of a round: it could help to find the church.
+  collection.part('c-busy');
+  $('c-end').hidden = $('c-end-about').hidden = live.level === 'daily';
+  $('c-continue').onclick = () => { const g = liveGame(); if (g?.code) location.hash = `#/c/${g.code}/play`; else if (g) resumeGame(g); else route(); };
+  $('c-end').onclick = () => { endGame(live); route(); };
+  if (live.limit) busyTimer = setTimeout(() => { if (document.body.dataset.screen === 'collection') route(); }, live.limit * 1000 - (Date.now() - live.rounds.find((r) => !r.done).startedAt) + 100);
+}
+/** Forgets an unfinished game, when the player asks for it. */
+function endGame(g) {
+  if (local.get('game', null)?.id === g.id) local.remove('game');
+  if (g.code) local.set('challenges', otherGames().filter((c) => c?.id !== g.id));
+  if (game?.id === g.id) { clearInterval(ticker); game = null; }
 }
 
 /* ---------- Counting players, only if they agree ---------- */
@@ -450,6 +488,7 @@ function finishRound() {
   saveGame();
   if (isFinished(game)) addToStats();
   if (game.counted && isFinished(game)) countGame('finish', game.level);
+  addToCollection();
   closeMap();
   showRoundResult();
 }
@@ -480,6 +519,26 @@ function drawRoundFacts() {
   $('r-facts').replaceChildren(facts, ' ', el('a', { href: church.wiki, target: '_blank', rel: 'noopener', textContent: t('result.more') }),
     ...(church.pano ? [' · ', el('a', { href: panoLink(church.pano), target: '_blank', rel: 'noopener', textContent: t('result.google') })] : []));
   $('r-credit').replaceChildren(...creditNodes(church.photos[0]));
+  const fact = info?.churches[church.id]?.facts[0];
+  $('r-fact').textContent = said(fact);
+  $('r-fact').hidden = !fact;
+}
+let info = null; // the facts, loaded after the first guess
+/** Loads the facts in the background. If that does not work, the game goes on without them. */
+function getFacts() {
+  if (info) return;
+  const g = game, index = game.index;
+  loadInfo().then((i) => {
+    info = i;
+    if (game !== g || game.index !== index || $('result').hidden || $('result').dataset.view !== 'round') return;
+    drawRoundFacts();
+    showGuess();
+  }).catch((e) => console.warn(e));
+}
+/** The church and the guess on the result map. */
+function showGuess() {
+  const r = current();
+  results.show([{ church: byId.get(r.church), guess: r.guess }], { padding: phone.matches ? 40 : 80 });
 }
 
 function showRoundResult() {
@@ -496,7 +555,8 @@ function showRoundResult() {
   say($('r-distance'), () => (km === null ? t('result.no-pin') : t('result.distance', { distance: fmtDistance(km) })));
   say($('st-score'), () => num(total()));
   say($('next'), () => t(last ? 'result.see' : 'result.next'));
-  results.show([{ church, guess: r.guess }], { padding: phone.matches ? 40 : 80 });
+  showGuess();
+  getFacts();
   $('next').focus({ preventScroll: true });
   // Load the next 360° view while the player reads the result.
   const next = !last && byId.get(game.rounds[game.index + 1].church);

@@ -42,6 +42,7 @@
 <header class="top">
   <a class="logo" href="#/" aria-label="Kur Bažnyčia? home" data-t-aria-label="logo"><img src="icon.svg" alt="" width="34" height="34"><span>Kur Bažnyčia?</span></a>
   <nav>
+    <a href="#/collection" data-t="nav.collection">Collection</a>
     <a href="#/leaderboard" data-t="nav.leaderboard">Leaderboard</a>
     <a href="#/stats" data-t="nav.stats">Your stats</a>
     <a href="#/credits" data-t="nav.credits">Credits</a>
@@ -96,6 +97,60 @@
     <div class="count-buttons"><button class="btn purple" id="count-yes" type="button" data-t="yes">Yes</button><button class="btn purple" id="count-no" type="button" data-t="no-thanks">No thanks</button></div>
   </section>
   <p class="foot"><a href="#/privacy" data-t="nav.privacy">Privacy</a></p>
+</main>
+
+<main id="collection" class="screen">
+  <div class="page" id="c-list" hidden>
+    <h1 data-t="nav.collection">Collection</h1>
+    <section class="card">
+      <h2 id="c-progress"></h2>
+      <div class="bar"><i id="c-bar"></i></div>
+      <p class="sub" id="c-left"></p>
+      <p class="hint" data-t="collection.about">Guess within 10 km of a church and it stays here, with its photos and facts. Kept only in this browser.</p>
+    </section>
+    <section class="card" id="c-empty" hidden>
+      <h2 data-t="collection.empty">No churches found yet</h2>
+      <p class="sub" data-t="collection.empty-about">Play a game. The first church you find will be here.</p>
+      <a class="btn green" href="#/" data-t="play">Play</a>
+    </section>
+    <p class="hint error" id="c-error" data-t="collection.error" hidden>The names and facts could not be loaded. Check your connection and reload.</p>
+    <section class="card c-map-card" id="c-map-card" hidden><div class="c-map" id="c-map"></div></section>
+    <form class="c-filters" id="c-filters" hidden>
+      <input id="c-search" type="search" maxlength="60" autocomplete="off" placeholder="Search by name or town" aria-label="Search by name or town" data-t-placeholder="collection.search" data-t-aria-label="collection.search">
+      <select id="c-county" aria-label="County" data-t-aria-label="church.county"></select>
+      <select id="c-style" aria-label="Style" data-t-aria-label="church.style"></select>
+    </form>
+    <p class="empty" id="c-none" data-t="collection.none" hidden>None of the churches you found fits.</p>
+    <ul class="c-cards" id="c-cards"></ul>
+  </div>
+  <div class="page" id="c-church" hidden>
+    <p><a href="#/collection" data-t="church.back">Back to the collection</a></p>
+    <h1 class="c-name" id="c-name"></h1>
+    <div class="c-church">
+      <section class="card">
+        <img class="c-photo" id="c-photo" alt="">
+        <div class="c-photos" id="c-photos"></div>
+        <p class="tiny" id="c-credit"></p>
+      </section>
+      <section class="card"><dl class="c-about" id="c-about"></dl></section>
+      <section class="card" id="c-facts-card"><h2 data-t="church.facts">Good to know</h2><ul class="c-facts" id="c-facts"></ul></section>
+      <section class="card">
+        <div class="c-map small" id="c-church-map"></div>
+        <p><a id="c-place" target="_blank" rel="noopener" data-t="result.google">Open in Google Maps</a></p>
+        <h2 data-t="church.sources">Sources</h2>
+        <ul class="c-sources" id="c-sources"></ul>
+      </section>
+    </div>
+  </div>
+  <div class="page" id="c-busy" hidden>
+    <h1 data-t="nav.collection">Collection</h1>
+    <section class="card">
+      <h2 data-t="collection.busy">Finish your round first</h2>
+      <p class="sub" data-t="collection.busy-about">The collection is closed in the middle of a round.</p>
+      <p class="sub" id="c-end-about" data-t="collection.end-about">You can also end that game. It will not count then.</p>
+      <div class="box-buttons"><button class="btn green" id="c-continue" type="button" data-t="collection.continue">Continue the round</button><button class="btn dark" id="c-end" type="button" data-t="collection.end">End that game</button></div>
+    </section>
+  </div>
 </main>
 
 <main id="leaderboard" class="screen">
@@ -217,7 +272,7 @@
     <div class="panel" id="round-panel">
       <div class="p-church">
         <img id="r-photo" alt="">
-        <div><h2 id="r-name"></h2><p id="r-facts"></p><p class="tiny" id="r-credit"></p></div>
+        <div><h2 id="r-name"></h2><p id="r-facts"></p><p class="r-fact" id="r-fact" hidden></p><p class="tiny" id="r-credit"></p></div>
       </div>
       <div class="p-score">
         <p class="points" id="r-points"></p>
