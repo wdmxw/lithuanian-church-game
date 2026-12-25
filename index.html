@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kur Bažnyčia? Guess the Lithuanian church</title>
+<title data-t="title">Kur Bažnyčia? Guess the Lithuanian church</title>
 <meta name="description" content="Look around a church in 360°, drop a pin on the map of Lithuania. Five rounds, 25,000 points.">
 <!-- The card shown when the link is shared. The addresses must be complete. -->
 <meta property="og:type" content="website">
@@ -40,64 +40,64 @@
 </svg>
 
 <header class="top">
-  <a class="logo" href="#/" aria-label="Kur Bažnyčia? home"><img src="icon.svg" alt="" width="34" height="34"><span>Kur Bažnyčia?</span></a>
+  <a class="logo" href="#/" aria-label="Kur Bažnyčia? home" data-t-aria-label="logo"><img src="icon.svg" alt="" width="34" height="34"><span>Kur Bažnyčia?</span></a>
   <nav>
-    <a href="#/leaderboard">Leaderboard</a>
-    <a href="#/credits">Credits</a>
+    <a href="#/leaderboard" data-t="nav.leaderboard">Leaderboard</a>
+    <a href="#/credits" data-t="nav.credits">Credits</a>
   </nav>
 </header>
 
 <main id="home" class="screen">
   <div class="hero">
-    <h1>Where in Lithuania is this church?</h1>
-    <p>Look around in 360°, drop your pin, score up to 25,000.</p>
+    <h1 data-t="home.title">Where in Lithuania is this church?</h1>
+    <p data-t="home.sub">Look around in 360°, drop your pin, score up to 25,000.</p>
   </div>
   <section class="card daily" id="daily" aria-labelledby="daily-title" hidden>
     <div>
-      <h2 id="daily-title">Daily challenge</h2>
+      <h2 id="daily-title" data-t="daily.title">Daily challenge</h2>
       <p class="sub" id="daily-about"></p>
       <button class="btn green big" id="daily-play" type="button">Play today's challenge</button>
     </div>
     <div>
-      <div class="card-head"><h3>Today's best</h3><a href="#/leaderboard" id="daily-all">See all</a></div>
+      <div class="card-head"><h3 data-t="daily.best">Today's best</h3><a href="#/leaderboard" id="daily-all" data-t="see-all">See all</a></div>
       <div id="daily-scores"></div>
     </div>
   </section>
   <div class="home-grid">
     <form id="setup" class="card">
-      <h2>Free play</h2>
-      <p class="sub"><span id="church-count"></span> churches, 5 rounds</p>
+      <h2 data-t="free.title">Free play</h2>
+      <p class="sub" id="church-count"></p>
       <fieldset>
-        <legend>Level</legend>
+        <legend data-t="level">Level</legend>
         <div class="segments" id="levels"></div>
         <p class="hint" id="level-about"></p>
       </fieldset>
       <fieldset>
-        <legend>Round time</legend>
+        <legend data-t="round-time">Round time</legend>
         <div class="segments" id="limits"></div>
-        <p class="hint">Stuck? Once per game, the hint draws a circle on the map with the church inside.</p>
+        <p class="hint" data-t="hint.about">Stuck? Once per game, the hint draws a circle on the map with the church inside.</p>
       </fieldset>
-      <button class="btn green big" type="submit">Play</button>
+      <button class="btn green big" type="submit" data-t="play">Play</button>
       <button class="btn purple" type="button" id="resume" hidden>Continue last game</button>
     </form>
     <section class="card">
-      <div class="card-head"><h2>Top scores: <span id="top-level"></span></h2><a href="#/leaderboard" id="top-all">See all</a></div>
+      <div class="card-head"><h2 id="top-title"></h2><a href="#/leaderboard" id="top-all" data-t="see-all">See all</a></div>
       <div id="top-scores"></div>
     </section>
   </div>
   <section class="card count-me" id="count-me" aria-labelledby="count-title" hidden>
     <div>
-      <h2 id="count-title">Can we count you as a player?</h2>
-      <p class="sub">Your browser gets a random number, so we can see how many people play and how often. No name, no IP address. You can play either way. <a href="#/privacy">Details</a></p>
+      <h2 id="count-title" data-t="count.title">Can we count you as a player?</h2>
+      <p class="sub" data-t="count.about">Your browser gets a random number, so we can see how many people play and how often. No name, no IP address. You can play either way. <a href="#/privacy">Details</a></p>
     </div>
-    <div class="count-buttons"><button class="btn purple" id="count-yes" type="button">Yes</button><button class="btn purple" id="count-no" type="button">No thanks</button></div>
+    <div class="count-buttons"><button class="btn purple" id="count-yes" type="button" data-t="yes">Yes</button><button class="btn purple" id="count-no" type="button" data-t="no-thanks">No thanks</button></div>
   </section>
-  <p class="foot"><a href="#/privacy">Privacy</a></p>
+  <p class="foot"><a href="#/privacy" data-t="nav.privacy">Privacy</a></p>
 </main>
 
 <main id="leaderboard" class="screen">
   <div class="page">
-    <h1>Leaderboard</h1>
+    <h1 data-t="board.title">Leaderboard</h1>
     <div class="segments" id="board-levels"></div>
     <section class="card" id="board"></section>
   </div>
@@ -105,94 +105,94 @@
 
 <main id="credits" class="screen">
   <div class="page">
-    <h1>Credits</h1>
+    <h1 data-t="credits.title">Credits</h1>
     <section class="card">
-      <p>360° views are Google Street View and photos people added to Google Maps, shown with Google's own map frame. © Google and the photographer named in each view.</p>
-      <p>Photos come from Wikimedia Commons and are used under the licences below. They were resized for the game.</p>
-      <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, drawn with <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a>. Church locations from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Font: Nunito Sans.</p>
-      <p>A fan-made game inspired by GeoGuessr. Not connected to GeoGuessr AB.</p>
-      <details><summary>Photo list (shows the answers)</summary><div id="credit-list"></div></details>
+      <p data-t="credits.views">360° views are Google Street View and photos people added to Google Maps, shown with Google's own map frame. © Google and the photographer named in each view.</p>
+      <p data-t="credits.photos">Photos come from Wikimedia Commons and are used under the licences below. They were resized for the game.</p>
+      <p data-t="credits.map">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, drawn with <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a>. Church locations from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Font: Nunito Sans.</p>
+      <p data-t="credits.fan">A fan-made game inspired by GeoGuessr. Not connected to GeoGuessr AB.</p>
+      <details><summary data-t="credits.list">Photo list (shows the answers)</summary><div id="credit-list"></div></details>
     </section>
   </div>
 </main>
 
 <main id="privacy" class="screen">
   <div class="page">
-    <h1>Privacy</h1>
+    <h1 data-t="privacy.title">Privacy</h1>
     <section class="card">
-      <h2>Counting players, if you agree</h2>
-      <p>If you say yes, your browser keeps a random number and sends it when you start and finish a game. Stored with it: how many games you started and finished, and the first and last day you played. It shows how many people play and how often. Your name, IP address and guesses are not stored with it.</p>
-      <p>It is deleted about a year after your last game, or straight away if you press the button below.</p>
+      <h2 data-t="privacy.players">Counting players, if you agree</h2>
+      <p data-t="privacy.players-1">If you say yes, your browser keeps a random number and sends it when you start and finish a game. Stored with it: how many games you started and finished, and the first and last day you played. It shows how many people play and how often. Your name, IP address and guesses are not stored with it.</p>
+      <p data-t="privacy.players-2">It is deleted about a year after your last game, or straight away if you press the button below.</p>
       <p><b id="choice-now"></b></p>
-      <p class="count-buttons"><button class="btn purple" id="choice-yes" type="button">Yes, count me</button><button class="btn purple" id="choice-no" type="button">No thanks</button></p>
+      <p class="count-buttons"><button class="btn purple" id="choice-yes" type="button" data-t="choice.yes">Yes, count me</button><button class="btn purple" id="choice-no" type="button">No thanks</button></p>
       <p class="hint error" id="choice-error" role="status"></p>
     </section>
     <section class="card">
-      <h2>Counting games</h2>
-      <p>Every game started and finished adds one to a total for its level and day. Nothing says who played it.</p>
+      <h2 data-t="privacy.games">Counting games</h2>
+      <p data-t="privacy.games-1">Every game started and finished adds one to a total for its level and day. Nothing says who played it.</p>
     </section>
     <section class="card">
-      <h2>Leaderboard</h2>
-      <p>If you press Upload, the name you typed, your guesses, times and the date become public in the <a href="https://github.com/wdmxw/lithuanian-church-game" target="_blank" rel="noopener">game's files on GitHub</a>. Use a nickname if you like.</p>
+      <h2 data-t="privacy.board">Leaderboard</h2>
+      <p data-t="privacy.board-1">If you press Upload, the name you typed, your guesses, times and the date become public in the <a href="https://github.com/wdmxw/lithuanian-church-game" target="_blank" rel="noopener">game's files on GitHub</a>. Use a nickname if you like.</p>
     </section>
     <section class="card">
-      <h2>In your browser</h2>
-      <p>Your current game, today's daily challenge (so that everyone gets one try), settings, recent churches and answer to the question above are kept in this browser so the game works. Clearing the site's data removes them.</p>
+      <h2 data-t="privacy.browser">In your browser</h2>
+      <p data-t="privacy.browser-1">Your current game, today's daily challenge (so that everyone gets one try), settings, recent churches and answer to the question above are kept in this browser so the game works. Clearing the site's data removes them.</p>
     </section>
     <section class="card">
-      <h2>Other companies</h2>
-      <p>The game is hosted by GitHub, the counts and new results are kept with Google, the 360° views come from Google Maps and the map from OpenFreeMap. Like any website you visit, they see your IP address. Google may also use cookies in its 360° views.</p>
+      <h2 data-t="privacy.others">Other companies</h2>
+      <p data-t="privacy.others-1">The game is hosted by GitHub, the counts and new results are kept with Google, the 360° views come from Google Maps and the map from OpenFreeMap. Like any website you visit, they see your IP address. Google may also use cookies in its 360° views.</p>
     </section>
     <section class="card">
-      <h2>Questions and requests</h2>
-      <p>The game is made by <a href="https://github.com/wdmxw" target="_blank" rel="noopener">wdmxw</a>. To see, correct or delete something about you, <a href="https://github.com/wdmxw/lithuanian-church-game/issues" target="_blank" rel="noopener">write on GitHub</a> (public, so leave out private details). You can also complain to the Lithuanian <a href="https://vdai.lrv.lt" target="_blank" rel="noopener">State Data Protection Inspectorate</a>.</p>
+      <h2 data-t="privacy.questions">Questions and requests</h2>
+      <p data-t="privacy.questions-1">The game is made by <a href="https://github.com/wdmxw" target="_blank" rel="noopener">wdmxw</a>. To see, correct or delete something about you, <a href="https://github.com/wdmxw/lithuanian-church-game/issues" target="_blank" rel="noopener">write on GitHub</a> (public, so leave out private details). You can also complain to the Lithuanian <a href="https://vdai.lrv.lt" target="_blank" rel="noopener">State Data Protection Inspectorate</a>.</p>
     </section>
   </div>
 </main>
 
-<main id="game" class="screen" aria-label="Game">
+<main id="game" class="screen" aria-label="Game" data-t-aria-label="game">
   <div id="photo" class="photo">
     <div class="photo-back"></div>
-    <img class="photo-img" alt="Church to find" draggable="false">
+    <img class="photo-img" alt="Church to find" data-t-alt="game.photo" draggable="false">
     <div class="pano"></div>
     <div class="spinner" aria-hidden="true"></div>
-    <div class="photo-error" hidden><p>The photo didn't load.</p><button class="btn purple" type="button" id="photo-retry">Try again</button></div>
+    <div class="photo-error" hidden><p data-t="game.photo-error">The photo didn't load.</p><button class="btn purple" type="button" id="photo-retry" data-t="try-again">Try again</button></div>
   </div>
 
-  <button class="round-btn quit" id="quit" type="button" aria-label="Leave game"><svg><use href="#i-close"/></svg></button>
+  <button class="round-btn quit" id="quit" type="button" aria-label="Leave game" data-t-aria-label="game.quit"><svg><use href="#i-close"/></svg></button>
   <div class="timer" id="timer" role="timer" hidden></div>
   <dl class="status">
-    <div class="status-level"><dt>Level</dt><dd id="st-level"></dd></div>
-    <div><dt>Round</dt><dd id="st-round"></dd></div>
-    <div><dt>Score</dt><dd id="st-score"></dd></div>
+    <div class="status-level"><dt data-t="level">Level</dt><dd id="st-level"></dd></div>
+    <div><dt data-t="game.round">Round</dt><dd id="st-round"></dd></div>
+    <div><dt data-t="game.score">Score</dt><dd id="st-score"></dd></div>
   </dl>
 
   <div class="photo-nav" id="photo-nav">
-    <button class="round-btn" id="photo-prev" type="button" aria-label="Previous photo"><svg><use href="#i-left"/></svg></button>
+    <button class="round-btn" id="photo-prev" type="button" aria-label="Previous photo" data-t-aria-label="game.prev-photo"><svg><use href="#i-left"/></svg></button>
     <span id="photo-count"></span>
-    <button class="round-btn" id="photo-next" type="button" aria-label="Next photo"><svg><use href="#i-right"/></svg></button>
+    <button class="round-btn" id="photo-next" type="button" aria-label="Next photo" data-t-aria-label="game.next-photo"><svg><use href="#i-right"/></svg></button>
   </div>
   <div class="tools" id="tools">
-    <button class="hint-btn" id="hint-btn" type="button" disabled title="Once per game: shows a circle on the map with the church inside"><svg><use href="#i-bulb"/></svg>Hint</button>
+    <button class="hint-btn" id="hint-btn" type="button" disabled title="Once per game: shows a circle on the map with the church inside" data-t-title="hint.title"><svg><use href="#i-bulb"/></svg><span data-t="hint">Hint</span></button>
     <button class="round-btn swap" id="swap" type="button">Photo</button>
-    <button class="round-btn" id="z-reset" type="button" aria-label="Reset view" title="Reset view"><svg><use href="#i-reset"/></svg></button>
-    <button class="round-btn" id="z-in" type="button" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
-    <button class="round-btn" id="z-out" type="button" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+    <button class="round-btn" id="z-reset" type="button" aria-label="Reset view" title="Reset view" data-t-aria-label="game.reset" data-t-title="game.reset"><svg><use href="#i-reset"/></svg></button>
+    <button class="round-btn" id="z-in" type="button" aria-label="Zoom in" title="Zoom in" data-t-aria-label="zoom-in" data-t-title="zoom-in"><svg><use href="#i-plus"/></svg></button>
+    <button class="round-btn" id="z-out" type="button" aria-label="Zoom out" title="Zoom out" data-t-aria-label="zoom-out" data-t-title="zoom-out"><svg><use href="#i-minus"/></svg></button>
   </div>
   <div class="toast" id="toast" role="status"></div>
 
   <button class="btn green big open-map" id="open-map" type="button">Open map</button>
   <div class="guess" id="guess" data-size="2">
     <div class="guess-tools">
-      <button type="button" id="map-bigger" aria-label="Bigger map"><svg><use href="#i-bigger"/></svg></button>
-      <button type="button" id="map-smaller" aria-label="Smaller map"><svg><use href="#i-smaller"/></svg></button>
-      <button type="button" id="map-close" aria-label="Close map"><svg><use href="#i-close"/></svg></button>
+      <button type="button" id="map-bigger" aria-label="Bigger map" data-t-aria-label="game.bigger"><svg><use href="#i-bigger"/></svg></button>
+      <button type="button" id="map-smaller" aria-label="Smaller map" data-t-aria-label="game.smaller"><svg><use href="#i-smaller"/></svg></button>
+      <button type="button" id="map-close" aria-label="Close map" data-t-aria-label="game.close-map"><svg><use href="#i-close"/></svg></button>
     </div>
     <div class="guess-map" id="guess-map"></div>
     <button class="btn green" id="guess-btn" type="button" disabled>Place your pin on the map</button>
   </div>
 
-  <section class="result" id="result" hidden aria-label="Result">
+  <section class="result" id="result" hidden aria-label="Result" data-t-aria-label="result">
     <div class="result-map" id="result-map"></div>
 
     <div class="panel" id="round-panel">
@@ -217,17 +217,17 @@
       <ol class="f-rounds" id="f-rounds"></ol>
       <div class="f-side">
         <form id="save">
-          <label for="player">Save to the leaderboard</label>
-          <div class="save-row"><input id="player" maxlength="20" autocomplete="nickname" placeholder="Your name" required><button class="btn purple" type="submit">Upload</button></div>
+          <label for="player" data-t="save.title">Save to the leaderboard</label>
+          <div class="save-row"><input id="player" maxlength="20" autocomplete="nickname" placeholder="Your name" data-t-placeholder="save.name" required><button class="btn purple" type="submit" data-t="save.upload">Upload</button></div>
           <p class="hint" id="save-note" role="status"></p>
         </form>
-        <div class="f-actions"><button class="btn green" id="again" type="button">Play again</button><a class="btn dark" href="#/">Home</a></div>
+        <div class="f-actions"><button class="btn green" id="again" type="button" data-t="again">Play again</button><a class="btn dark" href="#/" data-t="home">Home</a></div>
       </div>
     </div>
   </section>
 </main>
 
 <div class="fatal" id="fatal" hidden></div>
-<noscript><p class="fatal">This game needs JavaScript.</p></noscript>
+<noscript><p class="fatal">This game needs JavaScript. Šiam žaidimui reikia „JavaScript“.</p></noscript>
 </body>
 </html>

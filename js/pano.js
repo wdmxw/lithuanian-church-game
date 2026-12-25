@@ -1,3 +1,5 @@
+import { mark } from './i18n.js';
+
 // Google 360° view: the free "Embed a map" frame, turned towards the church.
 // The photos stay with Google, so this needs no key but does need a connection.
 
@@ -27,7 +29,7 @@ export class PanoViewer {
     let f = this.frames.get(pano.id);
     if (f) return f;
     const el = document.createElement('iframe');
-    el.title = '360° view of the church to find';
+    mark(el, 'title', 'game.view');
     el.allow = 'accelerometer; gyroscope';
     f = { el };
     f.ready = new Promise((resolve, reject) => {
