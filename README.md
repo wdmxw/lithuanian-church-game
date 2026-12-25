@@ -2,7 +2,7 @@
 
 **Play: <https://wdmxw.github.io/lithuanian-church-game/>**
 
-A GeoGuessr-style game with Lithuanian churches. You look around a church in 360° and drop a pin on the map of Lithuania. Three levels, five rounds, up to 25,000 points. Works on computers and phones.
+A GeoGuessr-style game with Lithuanian churches. You look around a church in 360° and drop a pin on the map of Lithuania. Three levels, five rounds, up to 25,000 points. In English and Lithuanian. Works on computers and phones.
 
 ## Play on your computer
 
@@ -74,6 +74,26 @@ The try is remembered in the player's browser from the moment they press Play, a
 
 The churches are worked out from the date and the church list, so nothing has to be set each day. Adding, removing or changing the level of a church changes the coming challenges, and also the one of that day: results from players who had already started can then not be added.
 
+## Streaks, stats and the collection
+
+All of this is kept only in the player's browser and never sent anywhere. **Delete my stats** on the page *Your stats* removes it.
+
+- **Daily streak**: days in a row with a finished daily challenge. Days change at midnight in Lithuania. A streak is lost only when a whole day is missed.
+- **Your stats**: counted once for each finished game. A round without a pin counts as 0 points but is left out of the distances. A county is shown after 3 guesses in it.
+- **Collection**: a guess within 10 km finds the church for good. The others are shown only as "?" with their number on each level. The page is closed while a round is being played, because it could help.
+
+## Sharing and challenging a friend
+
+**Share** makes a short text without any church names: 🟩 4,000 points or more, 🟨 2,000, 🟧 500, 🟥 less.
+
+**Challenge a friend** makes a link to the free play game that was just finished: the same churches in the same order, level, round time and hint circle. The friend sees the score to beat only after the last round, and can send a link with both results back. With equal points the faster player wins.
+
+There is no server for this. The link itself holds the churches (as numbers), the settings, the guesses, the times and the name, if one was typed. It is not readable at a glance, but it is not secret either. Everything in a link is checked before it is used (`js/challenge.js`). Challenge games cannot be uploaded to the leaderboard. If a church is removed from the game, old links with it stop working.
+
+## Languages
+
+All texts are in `js/texts.js`, English and Lithuanian side by side, with the plural forms. If a translation is missing, the English is shown. The English of the fixed parts is also in `index.html` and `stats.html`; `npm test` checks that both are the same. The names and facts of the churches are in `data/church-info.json`.
+
 ## Rules
 
 | | |
@@ -125,12 +145,19 @@ They come from Google's free "Share > Embed a map" frame, so there is no key and
 }
 ```
 
-`level` is `easy`, `medium` or `hard`: the easiest level the church appears on. `"famous": true` marks the super easy ones for the daily challenge. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. If the church is far away, add `z`, the zoom, up to about 2. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete. Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
+`level` is `easy`, `medium` or `hard`: the easiest level the church appears on. `"famous": true` marks the super easy ones for the daily challenge. `year` and `style` are optional. `pano` is the 360° view: `h` is the compass direction to look in and `t` how far up. If the church is far away, add `z`, the zoom, up to about 2. To get the values, open Street View in Google Maps and look at the address of the page: `@LAT,LNG,3a,75y,120h,99t/data=...!1sID!2e0`. The numbers before `h` and `t` are the direction and the tilt (take 90 off the tilt), and the ID follows `!1s`. Then run `npm test`, which checks that the data is complete.
+
+3. Add the church to `data/church-info.json` with the same id: its name, municipality and 2 to 4 facts in both languages, and its sources. `built`, `styles` and `architect` are optional: leave out what you cannot confirm. The first fact is shown after a guess, so keep it short.
+4. Put a small copy of its first photo (480 × 360, `.webp`, the same name) in `photos-small/` for the collection.
+
+Don't delete or rename an `id`, or change a `level`, while results that use it are waiting to be added.
 
 ## Files
 
 - `index.html`, `css/`, `js/`: the game
 - `data/churches.json`, `photos/`: the churches
+- `data/church-info.json`, `photos-small/`: names, places, facts and small photos for the collection
+- `js/texts.js`: all texts in both languages
 - `data/leaderboard.json`: the results
 - `stats.html`: the game counts
 - `share.jpg`: the picture shown when the link is shared; its address is in `index.html`, so change it there in your own copy
