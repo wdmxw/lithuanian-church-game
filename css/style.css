@@ -110,6 +110,19 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 .score { font-weight: 900; font-style: italic; text-align: right; }
 .empty { color: var(--soft); padding: 12px 0; }
 
+/* Your stats */
+[data-screen="stats"] #stats { display: block; }
+.streak { font-weight: 800; color: var(--yellow); }
+.daily .streak { margin-top: 8px; }
+.my-levels th:not(:first-child), .my-levels td:not(:first-child) { text-align: right; }
+.my-levels td:first-child, .my-levels td:last-child { font-weight: 800; }
+.my-counties td { white-space: normal; }
+.my-counties td:last-child { width: 100%; }
+.my-counties tr:first-child td { border-top: 0; }
+.my-counties small { display: block; color: var(--soft); }
+#my-stats .btn { margin-top: 20px; }
+.page-end { margin-top: 24px; text-align: center; }
+
 /* Game */
 #game { position: fixed; inset: 0; overflow: hidden; background: #000; user-select: none; -webkit-user-select: none; }
 .photo { position: absolute; inset: 0; isolation: isolate; overflow: hidden; touch-action: none; cursor: grab; }

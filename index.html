@@ -43,6 +43,7 @@
   <a class="logo" href="#/" aria-label="Kur Bažnyčia? home" data-t-aria-label="logo"><img src="icon.svg" alt="" width="34" height="34"><span>Kur Bažnyčia?</span></a>
   <nav>
     <a href="#/leaderboard" data-t="nav.leaderboard">Leaderboard</a>
+    <a href="#/stats" data-t="nav.stats">Your stats</a>
     <a href="#/credits" data-t="nav.credits">Credits</a>
   </nav>
   <div class="lang" role="group" aria-label="Language" data-t-aria-label="language"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="lt" lang="lt" aria-label="Lietuvių" aria-pressed="false">LT</button></div>
@@ -57,6 +58,7 @@
     <div>
       <h2 id="daily-title" data-t="daily.title">Daily challenge</h2>
       <p class="sub" id="daily-about"></p>
+      <p class="streak" id="daily-streak" hidden></p>
       <button class="btn green big" id="daily-play" type="button">Play today's challenge</button>
     </div>
     <div>
@@ -104,6 +106,20 @@
   </div>
 </main>
 
+<main id="stats" class="screen">
+  <div class="page">
+    <h1 data-t="my.title">Your stats</h1>
+    <p class="sub" data-t="my.private">Kept only in this browser and never sent anywhere. Only finished games count.</p>
+    <div id="my-stats"></div>
+    <p class="page-end"><button class="btn dark" id="my-delete" type="button" data-t="my.delete" hidden>Delete my stats</button></p>
+  </div>
+  <dialog class="card box" id="delete-box" aria-labelledby="delete-title">
+    <h2 id="delete-title" data-t="my.delete-title">Delete your stats?</h2>
+    <p data-t="my.delete-about">Your stats, streaks and collection will be gone for good. Your games, name and settings stay.</p>
+    <form method="dialog" class="box-buttons"><button class="btn purple" id="delete-yes" data-t="delete">Delete</button><button class="btn dark" data-t="cancel" autofocus>Cancel</button></form>
+  </dialog>
+</main>
+
 <main id="credits" class="screen">
   <div class="page">
     <h1 data-t="credits.title">Credits</h1>
@@ -139,6 +155,7 @@
     <section class="card">
       <h2 data-t="privacy.browser">In your browser</h2>
       <p data-t="privacy.browser-1">Your current game, today's daily challenge (so that everyone gets one try), settings, recent churches and answer to the question above are kept in this browser so the game works. Clearing the site's data removes them.</p>
+      <p data-t="privacy.browser-2">Your own stats, streaks and collection are kept only in this browser too. They are never sent anywhere. You can delete them on the page <a href="#/stats">Your stats</a>.</p>
     </section>
     <section class="card">
       <h2 data-t="privacy.others">Other companies</h2>
@@ -215,6 +232,7 @@
         <p class="points" id="f-points"></p>
         <div class="bar"><i id="f-bar"></i></div>
         <p id="f-sub"></p>
+        <p class="streak" id="f-streak" hidden></p>
       </div>
       <ol class="f-rounds" id="f-rounds"></ol>
       <div class="f-side">

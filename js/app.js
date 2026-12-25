@@ -3,6 +3,8 @@ import { PanoViewer, panoLink } from './pano.js';
 import { PhotoViewer } from './viewer.js';
 import { ResultMap, createMap, drawCircle, marker, showCircle, showLithuania } from './maps.js';
 import { addNewest, agreeToCount, countGame, loadLeaderboard, local, newId, playerChoice, postToServer, refuseToCount, rememberUpload, sendOnline, uploadMethod } from './store.js';
+import { addGame, readStats, streaks } from './my-stats.js';
+import { drawMyStats } from './my-stats-page.js';
 import { errorText, mark, num, rich, say, startLanguage, t } from './i18n.js';
 import { shareText } from './share-text.js';
 import { gameLink, shareButton } from './share.js';
@@ -40,6 +42,7 @@ function route() {
   const name = location.hash.replace(/^#\/?/, '');
   if (name === 'game') return game ? show('game') : void (location.hash = '#/');
   if (name === 'leaderboard') { show('leaderboard'); return drawBoard(); }
+  if (name === 'stats') { show('stats'); return drawStats(); }
   if (name === 'credits') { show('credits'); return drawCredits(); }
   if (name === 'privacy') { show('privacy'); return drawChoice(); }
   // No '#/' at the end, so that people copy and share the clean link.
@@ -66,6 +69,7 @@ function redraw() {
   drawResume();
   drawTopScores();
   if (document.body.dataset.screen === 'leaderboard') drawBoardTables();
+  if (document.body.dataset.screen === 'stats') drawStats();
   if ($('credit-list').childElementCount) { $('credit-list').replaceChildren(); drawCredits(); }
   if (game && !$('result').hidden) {
     if ($('result').dataset.view === 'round') drawRoundFacts(); else drawFinalRounds();
@@ -186,6 +190,27 @@ async function choose(yes) {
   drawChoice();
 }
 
+/* ---------- The player's own stats, kept only in this browser ---------- */
+
+const myStats = () => readStats(local.get('my-stats', null));
+function drawStats() {
+  const stats = myStats();
+  $('my-delete').hidden = !Object.keys(stats.levels).length && !local.get('found', null);
+  drawMyStats($('my-stats'), stats, { el, fmtDistance });
+}
+/** Adds the game that was just finished. */
+function addToStats() {
+  const stats = myStats();
+  const { id, level, day, rounds } = game;
+  if (addGame(stats, { id, level, day, rounds: rounds.map((r) => ({ church: r.church, ...scoreGuess(r.guess, byId.get(r.church)) })) })) local.set('my-stats', stats);
+}
+function deleteStats() {
+  local.remove('my-stats');
+  local.remove('found');
+  drawStats();
+}
+const streakText = (n) => `🔥 ${t('streak', { n })}`;
+
 /* ---------- Game ---------- */
 
 let game = null;
@@ -253,6 +278,9 @@ function drawDaily() {
   const left = 24 * 60 - h * 60 - m;
   const wait = left < 60 ? `${left} min` : `${Math.floor(left / 60)} h ${left % 60} min`;
   $('daily-about').textContent = done ? t('daily.done', { score: total(g), points: total(g), wait }) : t(g ? 'daily.started' : 'daily.new');
+  const streak = streaks(myStats().days, today);
+  $('daily-streak').hidden = !streak.current;
+  $('daily-streak').textContent = streakText(streak.current) + (streak.playedToday ? '' : `. ${t('streak.keep')}`);
   $('daily-play').textContent = t(!g ? 'daily.play' : !done ? 'daily.continue' : g.uploaded ? 'daily.board' : 'daily.upload');
 }
 
@@ -420,6 +448,7 @@ function finishRound() {
   if (game.limit) r.ms = Math.min(r.ms, game.limit * 1000);
   clearInterval(ticker);
   saveGame();
+  if (isFinished(game)) addToStats();
   if (game.counted && isFinished(game)) countGame('finish', game.level);
   closeMap();
   showRoundResult();
@@ -500,6 +529,9 @@ function showFinal() {
   $('result').dataset.view = 'final';
   animateNumber($('f-points'), score);
   animateBar($('f-bar'), score / MAX_TOTAL);
+  const streak = streaks(myStats().days, dayOf());
+  $('f-streak').hidden = game.level !== 'daily' || !streak.current;
+  say($('f-streak'), () => streakText(streak.current) + (streak.longest > streak.current ? ` · ${t('streak.longest', { n: streak.longest })}` : ''));
   const daily = game.level === 'daily';
   $('again').hidden = daily;
   say($('f-sub'), () => t('final.sub', {
@@ -595,6 +627,8 @@ function bind() {
   $('resume').addEventListener('click', () => { const saved = savedGame(); if (saved) resumeGame(saved); });
   $('daily-play').addEventListener('click', playDaily);
   $('daily-all').addEventListener('click', () => { boardLevel = 'daily'; });
+  $('my-delete').addEventListener('click', () => $('delete-box').showModal());
+  $('delete-yes').addEventListener('click', deleteStats);
   $('top-all').addEventListener('click', () => { boardLevel = settings.level; });
   setInterval(() => { if (document.body.dataset.screen === 'home') drawDaily(); }, 30_000);
   $('guess-btn').addEventListener('click', () => current().guess && finishRound());
