@@ -139,7 +139,7 @@ Keys: space to guess and continue, left and right arrows to change photo (when p
 - 1,000 to 2,999: the same again
 - less than 1,000: one tier easier, 4 seconds more (at most 25)
 
-The points are 5,000 up to 50 m, 4,877 at 100 m, 3,894 at 1 km and 1,433 at 5 km. If a 360° view does not load, another church of the same tier takes its place. The score server checks the tiers and times too, so deploy it again after changing `data/specialist.json` or these rules (`SPECIALIST` in `js/scoring.js`). The usage statistics do not count this level until the Google script knows it.
+The points are 5,000 up to 50 m, 4,877 at 100 m, 3,894 at 1 km and 1,433 at 5 km. If a 360° view does not load, another church of the same tier takes its place. The score server checks the tiers and times too, so deploy it again after changing `data/specialist.json` or these rules (`SPECIALIST` in `js/scoring.js`).
 
 ## The 360° views
 

@@ -109,6 +109,8 @@ test('games and players are counted, without names or player numbers in the stat
   assert.deepEqual(box.post(JSON.stringify({ id: 'player000001', name: 'A', rounds: [] })), { ok: true });
   assert.deepEqual(send('finish', 'daily'), { ok: true });
   assert.equal(stats().total.finish.daily, 1);
+  assert.deepEqual(send('start', 'specialist'), { ok: true });
+  assert.equal(stats().total.start.specialist, 1);
   clock.now += 400 * 86_400_000;
   send('start', 'easy');
   s = stats();
