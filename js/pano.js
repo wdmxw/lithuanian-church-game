@@ -30,7 +30,8 @@ export class PanoViewer {
     if (f) return f;
     const el = document.createElement('iframe');
     mark(el, 'title', 'game.view');
-    el.allow = 'accelerometer; gyroscope';
+    // Only a finger or the mouse turns the view, not moving the phone.
+    el.allow = "accelerometer 'none'; gyroscope 'none'; magnetometer 'none'";
     f = { el };
     f.ready = new Promise((resolve, reject) => {
       const start = performance.now();
