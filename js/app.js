@@ -58,11 +58,28 @@ function route() {
   // No '#/' at the end, so that people copy and share the clean link.
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   show('home');
+  drawNews();
   drawChoice();
   drawDaily();
   drawResume();
   loadTopScores();
 }
+
+/** The bar about the Specialist level. It goes away for everyone at this time, or when the player closes it. */
+const NEWS_UNTIL = Date.parse('2026-12-28T20:25:00+02:00');
+function drawNews() { $('news').hidden = Date.now() >= NEWS_UNTIL || local.get('newsSeen', false) || everything.length === churches.length; }
+function closeNews() { local.set('newsSeen', true); $('news').hidden = true; }
+function tryNews() {
+  closeNews();
+  settings.level = boardLevel = 'specialist';
+  local.set('settings', settings);
+  drawSetup();
+  drawTopScores();
+  const play = $('setup').querySelector('[type="submit"]');
+  play.scrollIntoView({ block: 'center' });
+  play.focus({ preventScroll: true });
+}
+
 function drawResume() {
   const saved = savedGame();
   $('resume').hidden = !saved;
@@ -827,6 +844,8 @@ function bind() {
   $('resume').addEventListener('click', () => { const saved = savedGame(); if (saved) resumeGame(saved); });
   $('resume-challenge').addEventListener('click', () => { const g = savedChallenges().findLast((g) => !isFinished(g)); if (g) resumeGame(g); });
   $('daily-play').addEventListener('click', playDaily);
+  $('news-try').addEventListener('click', tryNews);
+  $('news-close').addEventListener('click', closeNews);
   $('daily-all').addEventListener('click', () => { boardLevel = 'daily'; });
   $('my-delete').addEventListener('click', () => $('delete-box').showModal());
   $('delete-yes').addEventListener('click', deleteStats);
@@ -834,7 +853,7 @@ function bind() {
   $('challenge').addEventListener('click', sendChallenge);
   $('send-back').addEventListener('click', sendReply);
   for (const id of ['challenge', 'send-back']) say($(id).querySelector('span'), () => t($(id).querySelector('span').dataset.label));
-  setInterval(() => { if (document.body.dataset.screen === 'home') drawDaily(); }, 30_000);
+  setInterval(() => { if (document.body.dataset.screen === 'home') { drawDaily(); drawNews(); } }, 30_000);
   $('guess-btn').addEventListener('click', () => current().guess && finishRound());
   $('next').addEventListener('click', nextRound);
   $('again').addEventListener('click', newGame);

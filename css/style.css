@@ -66,6 +66,11 @@ body:not([data-screen="game"]) { background: radial-gradient(120% 70% at 50% 0, 
 #board h2 + table { margin-top: 12px; }
 #board .empty + h2 { margin-top: 16px; }
 .home-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap); align-items: start; }
+.news { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(20px, 4vh, 40px); padding: 10px 10px 10px 20px; border-radius: 16px; background: #563b9a; }
+.news p { flex: 1; }
+.news b { font-weight: 900; }
+.news .round-btn { flex: none; }
+@media (max-width: 560px) { .news { flex-wrap: wrap; padding: 14px; } .news p { flex: 1 1 calc(100% - 60px); } .news .round-btn { order: 1; align-self: flex-start; } .news .btn { order: 2; } }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 2.5vw, 28px); }
 .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
 .sub, .hint { color: var(--soft); }
