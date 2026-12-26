@@ -292,6 +292,8 @@ function pickChurches() {
 
 /* The Specialist level: the points of each round decide the next church and its time. */
 const emptyRound = { church: null, guess: null, startedAt: null, ms: 0, done: false };
+/** The first picture can come 2 seconds late, too much when a round has 10. */
+const viewDelay = (g) => (g.level === 'specialist' ? 2000 : 0);
 /** The seconds of the round being played, 0 = no limit. */
 const timeLimit = (g) => g.rounds.find((r) => !r.done)?.limit ?? g.limit;
 function specialistRound(step, used) {
@@ -450,7 +452,7 @@ async function showView(photos) {
   if (inPhotos) { panos.hide(); return showPhoto(0); }
   viewer.cancel();
   let shown;
-  try { shown = await panos.show(church.pano); } catch (e) {
+  try { shown = await panos.show(church.pano, viewDelay(g)); } catch (e) {
     console.warn(e);
     if (game === g && game.index === index && !current().done) { if (specialist) otherChurch(); else { showView(true); toast('game.no-view'); } }
     return;
@@ -618,7 +620,7 @@ function showRoundResult() {
   $('next').focus({ preventScroll: true });
   // Load the next 360° view while the player reads the result.
   const next = !last && byId.get(game.rounds[game.index + 1].church);
-  if (next?.pano) panos.preload(next.pano);
+  if (next?.pano) panos.preload(next.pano, viewDelay(game));
 }
 
 function nextRound() {

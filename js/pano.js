@@ -24,8 +24,8 @@ export class PanoViewer {
     this.frames = new Map();
   }
 
-  /** Starts loading a view behind the current one. */
-  preload(pano) {
+  /** Starts loading a view behind the current one. extra: ms more for the picture, where the clock is short. */
+  preload(pano, extra = 0) {
     let f = this.frames.get(pano.id);
     if (f) return f;
     const el = document.createElement('iframe');
@@ -35,7 +35,7 @@ export class PanoViewer {
     f.ready = new Promise((resolve, reject) => {
       const start = performance.now();
       const timer = setTimeout(() => reject(new Error('360° view timed out')), TIMEOUT_MS);
-      el.addEventListener('load', () => { clearTimeout(timer); setTimeout(resolve, settleTime(performance.now() - start)); }, { once: true });
+      el.addEventListener('load', () => { clearTimeout(timer); setTimeout(resolve, settleTime(performance.now() - start) + extra); }, { once: true });
     });
     f.ready.catch(() => {}); // Handled in show(); a failed preload alone is no problem.
     el.src = panoSrc(pano);
@@ -45,10 +45,10 @@ export class PanoViewer {
   }
 
   /** Resolves with true when the view is on screen. Rejects if it does not load. */
-  async show(pano) {
+  async show(pano, extra) {
     const token = (this.token = Symbol());
     this.root.classList.add('has-pano', 'loading');
-    const f = this.preload(pano);
+    const f = this.preload(pano, extra);
     this.#keepOnly(pano.id);
     f.el.classList.add('on');
     try { await f.ready; } catch (e) {
