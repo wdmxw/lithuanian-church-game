@@ -5,6 +5,7 @@
 // Secrets: INBOX_KEY (its hash is in the Google script) and ADMIN_KEY (the owner's password).
 // The Privacy page tells players about all this: change it too if you change what is kept.
 import churchFile from '../../data/churches.json' with { type: 'json' };
+import specialistFile from '../../data/specialist.json' with { type: 'json' };
 import { MAX_AWAY } from '../../js/away.js';
 import { CONFIG } from '../../js/config.js';
 import { buildEntry } from '../../js/scoring.js';
@@ -14,6 +15,7 @@ import { describeDevice } from './device.js';
 const DAY = 86_400_000;
 export const KEEP_DAYS = 30;
 export const BAN_DAYS = 30;
+const CHURCHES = [...churchFile.churches, ...specialistFile.churches];
 const MAX_LENGTH = 900;
 const MAX_PROTEST = 500;
 
@@ -54,7 +56,7 @@ async function receive(request, env) {
 
     // Points are only for the list. The leaderboard checks and counts for itself.
     let entry = null;
-    try { entry = buildEntry(raw, churchFile.churches, new Date(now)); } catch { /* shown as not valid */ }
+    try { entry = buildEntry(raw, CHURCHES, new Date(now)); } catch { /* shown as not valid */ }
     const cut = (value, length) => String(value ?? '').slice(0, length);
     // Kept first, so nothing gets on the leaderboard without it.
     await env.DB.prepare('INSERT OR IGNORE INTO scores (id, time, ip, net, device, details, name, level, day, points, ms, fastest, rounds) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')

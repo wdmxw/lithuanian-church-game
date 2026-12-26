@@ -53,5 +53,6 @@ export function filterFound(list, info, { text = '', county = '', style = '' } =
 /** Is a round of this saved game being played right now? Its time limit may have run out by itself. */
 export function inRound(game, now = Date.now()) {
   const r = Array.isArray(game?.rounds) ? game.rounds.find((r) => r && !r.done && r.startedAt) : null;
-  return !!r && !(game.limit && now - r.startedAt >= game.limit * 1000);
+  const limit = r?.limit ?? game?.limit; // on the Specialist level each round has its own
+  return !!r && !(limit && now - r.startedAt >= limit * 1000);
 }

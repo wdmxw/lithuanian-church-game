@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { compare, decode, encode, hash, readChallenges, shortName } from '../js/challenge.js';
-import { LEVELS, TIME_LIMITS, chooseChurches, scoreGuess, seeded } from '../js/scoring.js';
+import { TIME_LIMITS, chooseChurches, scoreGuess, seeded } from '../js/scoring.js';
 
 const { churches } = JSON.parse(fs.readFileSync(new URL('../data/churches.json', import.meta.url), 'utf8'));
 const info = JSON.parse(fs.readFileSync(new URL('../data/church-info.json', import.meta.url), 'utf8'));
@@ -17,7 +17,7 @@ const unlock = (all) => { const key = Buffer.from(all.slice(1, 5)).readUInt32BE(
 const lock = (bytes, version = 1) => { const key = hash([1, ...bytes]); const r = seeded(`link ${key}`); const head = Buffer.alloc(4); head.writeUInt32BE(key); return Buffer.from([version, ...head, ...bytes.map((b) => b ^ Math.floor(r() * 256))]).toString('base64url'); };
 
 test('a challenge link gives the same game back', () => {
-  for (const level of Object.keys(LEVELS)) for (const limit of TIME_LIMITS) {
+  for (const level of ['easy', 'medium', 'hard']) for (const limit of TIME_LIMITS) {
     const game = makeGame(level, limit);
     const c = decode(encode(game, 'Ąžuolas 🌳'), churches);
     assert.deepEqual([c.level, c.limit, c.seed, c.challenger.name, c.friend], [level, limit, game.seed, 'Ąžuolas 🌳', undefined]);
@@ -29,6 +29,7 @@ test('a challenge link gives the same game back', () => {
     });
   }
   assert.equal(decode(encode(makeGame()), churches).challenger.name, '');
+  assert.throws(() => encode({ ...makeGame('hard', 30), level: 'specialist' }, 'Ona'));
 });
 
 test('the reply holds both results', () => {

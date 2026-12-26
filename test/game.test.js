@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { DAILY, HARD_MAX, HARD_MIN, HINT_KM, LEVELS, MAX_ENTRIES, MAX_POINTS, addDays, addEntry, buildEntry, chooseChurches, dailyChurches, dayOf, distanceKm, hintCircle, isOnLevel, nameTaken, newResults, points, scoreGuess, seeded } from '../js/scoring.js';
+import { DAILY, HARD_MAX, HARD_MIN, HINT_KM, MAX_ENTRIES, MAX_POINTS, addDays, addEntry, buildEntry, chooseChurches, dailyChurches, dayOf, distanceKm, hintCircle, isOnLevel, nameTaken, newResults, points, scoreGuess, seeded } from '../js/scoring.js';
 import { panoLink, panoSrc } from '../js/pano.js';
 import { githubRepo } from '../js/config.js';
 import { createServer } from '../server.mjs';
@@ -45,11 +45,11 @@ test('church data is complete', () => {
       assert.ok(p.author && p.licence && /^https:\/\/commons\.wikimedia\.org\//.test(p.page), p.file);
     }
   }
-  for (const level of Object.keys(LEVELS)) {
+  for (const level of ['easy', 'medium', 'hard']) {
     const list = onLevel(level);
     assert.ok(list.length >= 25 && new Set(list.map((c) => c.town)).size >= 10, level);
   }
-  assert.ok(churches.every((c) => Object.hasOwn(LEVELS, c.level)));
+  assert.ok(churches.every((c) => ['easy', 'medium', 'hard'].includes(c.level)));
   assert.deepEqual(fs.readdirSync(new URL('../photos/', import.meta.url)).filter((f) => !files.has(f)), []);
 });
 
@@ -124,7 +124,7 @@ test('bad results are refused', () => {
   for (const level of [undefined, 'constructor', ['easy']]) bad({ level }, /Unknown level/);
   // Each level takes its own churches and the easier ones, never harder ones.
   const from = (own, level) => ({ level, rounds: onLevel(own).slice(0, 5).map((c) => ({ church: c.id, guess: null, ms: 1 })) });
-  const levels = Object.keys(LEVELS);
+  const levels = ['easy', 'medium', 'hard'];
   levels.forEach((own, i) => levels.forEach((level, j) => {
     if (i <= j) assert.equal(buildEntry(result(from(own, level)), churches).level, level); else bad(from(own, level), /this level/);
   }));

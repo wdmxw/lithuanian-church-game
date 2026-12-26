@@ -4,7 +4,7 @@
 import { LEVELS, ROUNDS, TIME_LIMITS, cleanName, isOnLevel, scoreGuess, seeded } from './scoring.js';
 
 const VERSION = 1;
-const LEVEL_KEYS = Object.keys(LEVELS);
+const LEVEL_KEYS = Object.keys(LEVELS).filter((level) => level !== 'specialist'); // its churches depend on the player
 const NO_PIN = 0x7fffffff;
 const STEP = 1e7; // guesses are kept to about a centimetre
 export const NAME_LENGTH = 20;

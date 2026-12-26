@@ -26,7 +26,7 @@ async function main() {
   const inbox = await readInbox(inboxUrl);
   if (!inbox.length) return console.log('No results waiting.');
 
-  const churches = JSON.parse(fs.readFileSync('data/churches.json', 'utf8')).churches;
+  const churches = ['churches', 'specialist'].flatMap((f) => JSON.parse(fs.readFileSync(`data/${f}.json`, 'utf8')).churches);
   for (let attempt = 1; ; attempt++) {
     const board = JSON.parse(fs.readFileSync(BOARD, 'utf8'));
     let changed = false;

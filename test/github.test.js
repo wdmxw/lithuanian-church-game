@@ -41,7 +41,7 @@ test('uploads travel from the game to the leaderboard file', async (t) => {
   const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   const seed = path.join(tmp, 'seed'), work = path.join(tmp, 'work'), remote = path.join(tmp, 'remote.git');
   for (const d of ['js', 'scripts', 'data']) fs.mkdirSync(path.join(seed, d), { recursive: true });
-  for (const f of ['package.json', 'js/scoring.js', 'js/config.js', 'scripts/process-scores.mjs', 'data/churches.json']) fs.copyFileSync(path.join(root, f), path.join(seed, f));
+  for (const f of ['package.json', 'js/scoring.js', 'js/config.js', 'scripts/process-scores.mjs', 'data/churches.json', 'data/specialist.json']) fs.copyFileSync(path.join(root, f), path.join(seed, f));
   fs.writeFileSync(path.join(seed, 'data/leaderboard.json'), '{"entries":[]}\n');
   const id = ['-c', 'user.name=t', '-c', 'user.email=t@example.com'];
   git(seed, 'init', '-b', 'main'); git(seed, 'add', '.'); git(seed, ...id, 'commit', '-m', 'seed');

@@ -1,6 +1,6 @@
 import { awayTimes, comeBack, leave } from './away.js';
 import { showBlocked, startBlocked } from './blocked.js';
-import { DAILY, LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, TIME_LIMITS, buildEntry, chooseChurches, cleanName, addDays, dailyChurches, dayOf, hintCircle, isOnLevel, nameTaken, scoreGuess, seeded } from './scoring.js';
+import { DAILY, LEVELS, MAX_POINTS, MAX_TOTAL, ROUNDS, SPECIALIST, TIME_LIMITS, buildEntry, chooseByTier, chooseChurches, cleanName, addDays, dailyChurches, dayOf, hintCircle, isOnLevel, nameTaken, nextStep, scoreGuess, seeded } from './scoring.js';
 import { decode, encode, newSeed, readChallenges, shortName } from './challenge.js';
 import { askName, challengeLink, drawIntro, drawProblem, drawReply, replyLink, versus } from './challenge-page.js';
 import { PanoViewer, panoLink } from './pano.js';
@@ -33,11 +33,12 @@ const fmtClock = (s) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s
 const fmtLimit = (s) => (!s ? t('none') : s < 60 ? `${s} s` : `${s / 60} min`);
 
 let churches = [];
+let everything = []; // with the churches of the Specialist level, which are nowhere else in the game
 let byId = new Map();
 const settings = { level: 'easy', limit: 0, ...local.get('settings', {}) };
 if (!TIME_LIMITS.includes(settings.limit)) settings.limit = 0;
 if (!Object.hasOwn(LEVELS, settings.level)) settings.level = 'easy';
-const levelNames = () => Object.keys(LEVELS).map((k) => [k, t(`level.${k}`)]);
+const levelNames = () => Object.keys(LEVELS).filter((k) => k !== 'specialist' || everything.length > churches.length).map((k) => [k, t(`level.${k}`)]);
 
 /* ---------- Screens ---------- */
 
@@ -98,7 +99,8 @@ function segments(box, name, options, value, onChange) {
 
 function drawSetup() {
   const about = () => {
-    $('church-count').textContent = t('free.churches', { n: churches.filter((c) => isOnLevel(c, settings.level)).length });
+    $('church-count').textContent = t('free.churches', { n: everything.filter((c) => isOnLevel(c, settings.level)).length });
+    $('limit-box').hidden = settings.level === 'specialist';
     $('level-about').textContent = t(`about.${settings.level}`);
   };
   about();
@@ -115,14 +117,14 @@ function drawSetup() {
 
 function boardTable(entries, compact, empty = t('board.empty')) {
   if (!entries.length) return el('p', { className: 'empty', textContent: empty });
-  const daily = entries[0].level === 'daily';
+  const daily = entries[0].level === 'daily', specialist = entries[0].level === 'specialist';
   const table = el('table', { className: compact ? 'compact' : '' });
-  if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', t('board.player'), t('board.score'), ...(daily ? [t('board.time')] : [t('round-time'), t('board.time'), t('board.date')])].map((text) => el('th', { textContent: text })))));
+  if (!compact) table.append(el('thead', {}, el('tr', {}, ...['#', t('board.player'), t('board.score'), ...(daily ? [t('board.time')] : [...(specialist ? [] : [t('round-time')]), t('board.time'), t('board.date')])].map((text) => el('th', { textContent: text })))));
   table.append(el('tbody', {}, ...entries.map((e, i) => {
     const name = el('td', { className: 'name', textContent: e.name });
     const row = el('tr', { className: `place-${i + 1}` }, el('td', { className: 'place', textContent: i + 1 }), name, el('td', { className: 'score', textContent: num(e.score) }));
     if (!compact) row.append(
-      ...(daily ? [] : [el('td', { textContent: fmtLimit(e.limit) })]),
+      ...(daily || specialist ? [] : [el('td', { textContent: fmtLimit(e.limit) })]),
       el('td', { textContent: fmtClock(e.timeMs / 1000) }),
       ...(daily ? [] : [el('td', { textContent: e.date.slice(0, 10) })]));
     return row;
@@ -144,7 +146,7 @@ async function readBoard(draw, fail) {
   try { board = await loadLeaderboard(); } catch { entries = null; boardFailed = true; return fail(); }
   entries ??= board.entries;
   draw();
-  board = await addNewest(board, churches).catch(() => board);
+  board = await addNewest(board, everything).catch(() => board);
   entries = board.entries;
   draw();
 }
@@ -190,6 +192,7 @@ const found = () => readFound(local.get('found', null));
 /** Adds the church of the round that was just finished, if the guess was close enough. */
 function addToCollection() {
   const r = current();
+  if (byId.get(r.church).level === 'specialist') return;
   const all = found();
   if (addFound(all, r.church, scoreGuess(r.guess, byId.get(r.church)).km)) local.set('found', all);
 }
@@ -208,7 +211,7 @@ function drawCollection(id) {
   $('c-end').hidden = $('c-end-about').hidden = live.level === 'daily';
   $('c-continue').onclick = () => { const g = liveGame(); if (g?.code) location.hash = `#/c/${g.code}/play`; else if (g) resumeGame(g); else route(); };
   $('c-end').onclick = () => { endGame(live); route(); };
-  if (live.limit) busyTimer = setTimeout(() => { if (document.body.dataset.screen === 'collection') route(); }, live.limit * 1000 - (Date.now() - live.rounds.find((r) => !r.done).startedAt) + 100);
+  if (live.limit) busyTimer = setTimeout(() => { if (document.body.dataset.screen === 'collection') route(); }, timeLimit(live) * 1000 - (Date.now() - live.rounds.find((r) => !r.done).startedAt) + 100);
 }
 /** Forgets an unfinished game, when the player asks for it. */
 function endGame(g) {
@@ -246,7 +249,7 @@ function drawStats() {
 function addToStats() {
   const stats = myStats();
   const { id, level, day, rounds } = game;
-  if (addGame(stats, { id, level, day, rounds: rounds.map((r) => ({ church: r.church, ...scoreGuess(r.guess, byId.get(r.church)) })) })) local.set('my-stats', stats);
+  if (addGame(stats, { id, level, day, rounds: rounds.map((r) => ({ church: r.church, ...scoreGuess(r.guess, byId.get(r.church), level) })) })) local.set('my-stats', stats);
 }
 function deleteStats() {
   local.remove('my-stats');
@@ -265,7 +268,7 @@ const isFinished = (g) => g.rounds.every((r) => r.done);
 /** The game to go back to: one that is not finished, or whose result is not uploaded yet. */
 function savedGame() {
   const g = local.get('game', null);
-  const ok = g && Object.hasOwn(LEVELS, g.level) && g.rounds?.length === ROUNDS && g.rounds.every((r) => byId.has(r.church)) && !(isFinished(g) && g.uploaded);
+  const ok = g && Object.hasOwn(LEVELS, g.level) && g.rounds?.length === ROUNDS && g.rounds.every((r, i) => byId.has(r.church) || (g.level === 'specialist' && r.church === null && i > g.index)) && !(isFinished(g) && g.uploaded);
   return ok ? g : null;
 }
 /** Today's daily challenge, if this browser has started it. It has its own place, so other games do not overwrite it. */
@@ -287,10 +290,32 @@ function pickChurches() {
   return picked;
 }
 
+/* The Specialist level: the points of each round decide the next church and its time. */
+const emptyRound = { church: null, guess: null, startedAt: null, ms: 0, done: false };
+/** The seconds of the round being played, 0 = no limit. */
+const timeLimit = (g) => g.rounds.find((r) => !r.done)?.limit ?? g.limit;
+function specialistRound(step, used) {
+  const recent = local.get('recent-specialist', []);
+  const { id } = chooseByTier(everything, step.tier, used, recent);
+  local.set('recent-specialist', [...recent.filter((c) => c !== id), id]);
+  return { ...emptyRound, ...step, church: id };
+}
+/** Another church of the same tier, for when a 360° view does not load. */
+let swaps = 0;
+function otherChurch() {
+  const r = current();
+  if (r.startedAt || swaps >= 3) { $('photo').querySelector('.photo-error').hidden = false; return; }
+  swaps++;
+  game.rounds[game.index] = specialistRound({ tier: r.tier, limit: r.limit }, game.rounds.map((x) => x.church));
+  saveGame();
+  showView(false);
+}
+
 function newGame() {
+  const specialist = settings.level === 'specialist';
   game = {
-    id: newId(), level: settings.level, limit: settings.limit, seed: newSeed(), index: 0, hint: null, counted: true,
-    rounds: pickChurches().map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
+    id: newId(), level: settings.level, limit: specialist ? SPECIALIST.limit : settings.limit, seed: newSeed(), index: 0, hint: null, counted: true,
+    rounds: specialist ? [specialistRound({ tier: SPECIALIST.tier, limit: SPECIALIST.limit }, []), ...Array.from({ length: ROUNDS - 1 }, () => ({ ...emptyRound }))] : pickChurches().map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
   };
   saveGame();
   countGame('start', game.level);
@@ -376,7 +401,8 @@ function startRound() {
   mapTouched = false;
   drawCircle(guessMap, activeHint());
   frameMap();
-  $('hint-btn').hidden = !!game.hint;
+  $('hint-btn').hidden = !!game.hint || game.level === 'specialist';
+  swaps = 0;
   $('hint-btn').disabled = !r.startedAt;
   if (r.guess) placePin(r.guess);
   showView(false);
@@ -390,7 +416,7 @@ function frameMap() {
 }
 function useHint() {
   const r = current();
-  if (game.hint || r.done || !r.startedAt) return;
+  if (game.hint || r.done || !r.startedAt || game.level === 'specialist') return;
   if (!game.day) game.seed ??= newSeed(); // a game started before there were challenges
   // The same circle for everyone in the daily challenge, and for a friend who is challenged.
   game.hint = { round: game.index, circle: hintCircle(byId.get(r.church), seeded(`hint ${game.day ?? game.seed} ${r.church}`)) };
@@ -411,11 +437,13 @@ let inPhotos = false;
 async function showView(photos) {
   const g = game, index = game.index;
   const church = byId.get(current().church);
-  inPhotos = photos || !church.pano;
+  const specialist = g.level === 'specialist';
+  inPhotos = !specialist && (photos || !church.pano);
   $('game').classList.toggle('in-photos', inPhotos);
   $('photo-nav').hidden = !inPhotos || church.photos.length < 2;
+  say($('photo').querySelector('.photo-error p'), () => t(specialist ? 'game.view-error' : 'game.photo-error'));
   $('z-in').hidden = $('z-out').hidden = !inPhotos;
-  $('swap').hidden = !church.pano;
+  $('swap').hidden = !church.pano || specialist;
   say($('swap'), () => (inPhotos ? '360°' : t('game.to-photo')));
   mark($('swap'), 'title', inPhotos ? 'game.to-view-title' : 'game.to-photo-title');
   $('photo').querySelector('.photo-error').hidden = true;
@@ -424,7 +452,7 @@ async function showView(photos) {
   let shown;
   try { shown = await panos.show(church.pano); } catch (e) {
     console.warn(e);
-    if (game === g && game.index === index && !current().done) { showView(true); toast('game.no-view'); }
+    if (game === g && game.index === index && !current().done) { if (specialist) otherChurch(); else { showView(true); toast('game.no-view'); } }
     return;
   }
   if (!shown || game !== g || game.index !== index) return;
@@ -476,7 +504,7 @@ function startClock() {
   if (!game.limit) return;
   const tick = () => {
     if (!game || current().done) return clearInterval(ticker);
-    const left = Math.max(0, game.limit * 1000 - (Date.now() - current().startedAt));
+    const left = Math.max(0, timeLimit(game) * 1000 - (Date.now() - current().startedAt));
     const s = Math.ceil(left / 1000);
     $('timer').textContent = fmtClock(s);
     $('timer').classList.toggle('low', s <= 10);
@@ -489,7 +517,8 @@ function startClock() {
 function placePin(guess) {
   const r = current();
   if (r.done) return;
-  r.guess = guess;
+  // Rounded as in the upload, so that the score server picks the same next tier.
+  r.guess = game.level === 'specialist' && guess ? guess.map((x) => +x.toFixed(5)) : guess;
   mapTouched = true;
   saveGame();
   if (pin) pin.setLngLat([guess[1], guess[0]]); else pin = marker(guessMap, 'guess', guess);
@@ -498,14 +527,19 @@ function placePin(guess) {
   say($('open-map'), () => t(current().guess ? 'game.change-pin' : 'game.open-map'));
 }
 
-const total = (g = game) => g.rounds.reduce((sum, r) => sum + (r.done ? scoreGuess(r.guess, byId.get(r.church)).points : 0), 0);
+const total = (g = game) => g.rounds.reduce((sum, r) => sum + (r.done ? scoreGuess(r.guess, byId.get(r.church), g.level).points : 0), 0);
 
 function finishRound() {
   const r = current();
   if (r.done || !r.startedAt) return;
+  const limit = timeLimit(game);
   r.done = true;
   r.ms = Date.now() - r.startedAt;
-  if (game.limit) r.ms = Math.min(r.ms, game.limit * 1000);
+  if (limit) r.ms = Math.min(r.ms, limit * 1000);
+  if (game.level === 'specialist' && game.index < ROUNDS - 1) {
+    const { points } = scoreGuess(r.guess, byId.get(r.church), game.level);
+    game.rounds[game.index + 1] = specialistRound(nextStep(r, points), game.rounds.map((x) => x.church));
+  }
   comeBack(r, r.startedAt + r.ms);
   clearInterval(ticker);
   saveGame();
@@ -541,7 +575,7 @@ function drawRoundFacts() {
   const facts = [church.town, church.style && t(`style.${church.style}`), church.year && t('result.since', { year: String(church.year) })].filter(Boolean).join(', ');
   $('r-facts').replaceChildren(facts, ' ', el('a', { href: church.wiki, target: '_blank', rel: 'noopener', textContent: t('result.more') }),
     ...(church.pano ? [' · ', el('a', { href: panoLink(church.pano), target: '_blank', rel: 'noopener', textContent: t('result.google') })] : []));
-  $('r-credit').replaceChildren(...creditNodes(church.photos[0]));
+  $('r-credit').replaceChildren(...(church.photos ? creditNodes(church.photos[0]) : []));
   const fact = info?.churches[church.id]?.facts[0];
   $('r-fact').textContent = said(fact);
   $('r-fact').hidden = !fact;
@@ -567,11 +601,12 @@ function showGuess() {
 function showRoundResult() {
   const r = current();
   const church = byId.get(r.church);
-  const { km, points } = scoreGuess(r.guess, church);
+  const { km, points } = scoreGuess(r.guess, church, game.level);
   const last = game.index === ROUNDS - 1;
   $('result').hidden = false;
   $('result').dataset.view = 'round';
-  $('r-photo').src = photoSrc(church.photos[0]);
+  $('r-photo').hidden = !church.photos;
+  if (church.photos) $('r-photo').src = photoSrc(church.photos[0]); else $('r-photo').removeAttribute('src');
   drawRoundFacts();
   animateNumber($('r-points'), points, (n) => t('result.points', { n }));
   animateBar($('r-bar'), points / MAX_POINTS);
@@ -598,7 +633,7 @@ const finalRounds = () => game.rounds.map((r) => ({ church: byId.get(r.church), 
 const finalPadding = () => (phone.matches ? 30 : 70);
 function drawFinalRounds() {
   $('f-rounds').replaceChildren(...finalRounds().map((r) => {
-    const { km, points } = scoreGuess(r.guess, r.church);
+    const { km, points } = scoreGuess(r.guess, r.church, game.level);
     const b = el('button', { type: 'button', title: t('final.show') }, el('span', { textContent: r.church.name }), el('b', { textContent: num(points) }), el('small', { textContent: km === null ? t('final.none') : fmtDistance(km) }));
     b.addEventListener('click', () => results.show([r], { padding: finalPadding() }));
     return el('li', {}, b);
@@ -621,7 +656,7 @@ function showFinal() {
   if ($('f-share')) $('f-share').hidden = !!game.code;
   $('versus').hidden = $('f-versus').hidden = !game.code;
   // An old game's hint was drawn at random, so a friend could not get the same one.
-  $('f-challenge').hidden = daily || !!game.code || (!!game.hint && game.seed === undefined);
+  $('f-challenge').hidden = daily || game.level === 'specialist' || !!game.code || (!!game.hint && game.seed === undefined);
   say($('f-sub'), () => t('final.sub', {
     what: daily ? t('daily.title') : t('final.level', { level: t(`level.${game.level}`) }), max: MAX_TOTAL, time: fmtTime(rounds.reduce((s, r) => s + r.ms, 0)),
   }));
@@ -654,14 +689,14 @@ async function upload(e) {
     rounds: game.rounds.map((r) => ({ church: r.church, guess: r.guess && r.guess.map((x) => +x.toFixed(5)), ms: r.ms })),
   };
   let entry;
-  try { entry = buildEntry(raw, churches); } catch (err) { return saveError(err.message); }
+  try { entry = buildEntry(raw, everything); } catch (err) { return saveError(err.message); }
   local.set('name', name);
 
   if (method !== 'none') {
     setSaved(true, () => t('save.uploading'));
     try {
       if (entry.level === 'daily') {
-        const board = await loadLeaderboard().then((b) => addNewest(b, churches)).catch(() => ({ entries: [] }));
+        const board = await loadLeaderboard().then((b) => addNewest(b, everything)).catch(() => ({ entries: [] }));
         if (nameTaken(board.entries, entry)) throw new Error('This name has already played today. Use another name.');
       }
       if (method === 'server') await postToServer(raw);
@@ -806,7 +841,7 @@ function bind() {
   $('save').addEventListener('submit', upload);
   startBlocked();
   document.addEventListener('visibilitychange', noteAway);
-  shareButton($('share'), () => shareText({ level: game.level, day: game.day, points: finalRounds().map((r) => scoreGuess(r.guess, r.church).points), link: gameLink() }));
+  shareButton($('share'), () => shareText({ level: game.level, day: game.day, points: finalRounds().map((r) => scoreGuess(r.guess, r.church, game.level).points), link: gameLink() }));
   $('quit').addEventListener('click', () => { location.hash = '#/'; });
   $('open-map').addEventListener('click', openMap);
   $('map-close').addEventListener('click', closeMap);
@@ -814,7 +849,7 @@ function bind() {
   $('map-smaller').addEventListener('click', () => setMapSize(-1));
   $('photo-prev').addEventListener('click', () => showPhoto(photoIndex - 1));
   $('photo-next').addEventListener('click', () => showPhoto(photoIndex + 1));
-  $('photo-retry').addEventListener('click', () => showPhoto(photoIndex));
+  $('photo-retry').addEventListener('click', () => { if (inPhotos) return showPhoto(photoIndex); swaps = 0; showView(false); });
   $('z-in').addEventListener('click', () => viewer.zoom(1.5, undefined, undefined, true));
   $('z-out').addEventListener('click', () => viewer.zoom(1 / 1.5, undefined, undefined, true));
   $('z-reset').addEventListener('click', () => {
@@ -847,15 +882,22 @@ function bind() {
 
 async function start() {
   startLanguage(() => { if (byId.size) redraw(); });
-  try {
-    const r = await fetch('data/churches.json', { cache: 'no-cache' });
+  const read = async (file) => {
+    const r = await fetch(file, { cache: 'no-cache' });
     if (!r.ok) throw new Error(String(r.status));
-    churches = (await r.json()).churches;
+    return (await r.json()).churches;
+  };
+  try {
+    // Without its own churches the Specialist level is left out, and the rest of the game goes on.
+    const more = read('data/specialist.json').catch((e) => { console.warn(e); return []; });
+    churches = await read('data/churches.json');
+    everything = [...churches, ...await more];
+    if (everything.length === churches.length && settings.level === 'specialist') settings.level = boardLevel = 'hard';
   } catch (e) {
     console.error(e);
     return fatal(location.protocol === 'file:' ? 'fatal.file' : 'fatal.churches');
   }
-  byId = new Map(churches.map((c) => [c.id, c]));
+  byId = new Map(everything.map((c) => [c.id, c]));
   bind();
   drawSetup();
   route();

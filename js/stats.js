@@ -20,7 +20,7 @@ function draw({ total, days, players: p }) {
   tiles('players', [[p.count, t('counts.different', { n: p.count })], [p.today, t('counts.today')], [p.cameBack, t('counts.back')],
     [p.count ? p.started / p.count : '–', t('counts.per-player')], [p.most, t('counts.most')],
     ...Object.entries(p.groups).map(([range, n]) => [n, t(range === '1' ? 'counts.played-one' : 'counts.played', { range: range.replace('-', '–') })])]);
-  table('levels', t('level'), ['daily', ...Object.keys(LEVELS)].map((k) => [t(`level.${k}`), total.start[k] ?? 0, total.finish[k] ?? 0]));
+  table('levels', t('level'), ['daily', ...Object.keys(LEVELS)].filter((k) => k !== 'specialist' || total.start[k]).map((k) => [t(`level.${k}`), total.start[k] ?? 0, total.finish[k] ?? 0]));
   table('days', t('counts.day'), Object.entries(days).reverse().map(([d, c]) => [d, sum(c.start), sum(c.finish)]));
 }
 

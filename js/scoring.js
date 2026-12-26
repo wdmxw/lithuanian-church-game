@@ -19,14 +19,31 @@ export const LEVELS = {
   easy: { name: 'Easy', about: 'Famous churches, big cities and resorts' },
   medium: { name: 'Medium', about: 'Everything in Easy, plus less famous city churches and mid-size towns' },
   hard: { name: 'Hard', about: 'All churches, down to small towns and villages' },
+  specialist: { name: 'Specialist', about: 'Tiny villages and unknown churches. The better you guess, the harder and faster it gets' },
 };
 const ORDER = Object.keys(LEVELS);
-export const isOnLevel = (church, level) => ORDER.indexOf(church.level) <= ORDER.indexOf(level);
+// The Specialist level has the hard churches and its own (data/specialist.json), and nothing easier.
+export const isOnLevel = (church, level) => (level === 'specialist' ? ['hard', level].includes(church.level) : ORDER.indexOf(church.level) <= ORDER.indexOf(level));
 // How many of the five churches in a hard game are hard ones.
 export const HARD_MIN = 1;
 export const HARD_MAX = 4;
 // The daily challenge: the same five churches for everyone, one try. It has its own leaderboard for each day.
 export const DAILY = { name: 'Daily', limit: 60, from: '2026-12-23', hardChance: 1 / 3 };
+// The Specialist level. Each church has a tier from 1 to 5; the hard ones are tier 1. The points of
+// a round decide the tier and the seconds of the next: `good` or more is harder and faster, less than `fair` the opposite.
+export const SPECIALIST = { tier: 2, hardest: 5, limit: 25, shortest: 10, change: 4, good: 3000, fair: 1000 };
+export const tierOf = (church) => church.tier ?? 1;
+export function nextStep({ tier, limit }, points) {
+  if (points >= SPECIALIST.good) return { tier: Math.min(SPECIALIST.hardest, tier + 1), limit: Math.max(SPECIALIST.shortest, limit - SPECIALIST.change) };
+  if (points >= SPECIALIST.fair) return { tier, limit };
+  return { tier: Math.max(1, tier - 1), limit: Math.min(SPECIALIST.limit, limit + SPECIALIST.change) };
+}
+/** A church of this tier that is not in the game yet: one not seen before, or else the one seen longest ago. recent is oldest first. */
+export function chooseByTier(churches, tier, used, recent = [], random = Math.random) {
+  return churches.filter((c) => isOnLevel(c, 'specialist') && tierOf(c) === tier && !used.includes(c.id))
+    .map((c) => ({ c, n: recent.includes(c.id) ? 1 + recent.indexOf(c.id) : random() }))
+    .sort((a, b) => a.n - b.n)[0]?.c;
+}
 export const TIME_LIMITS = [0, 10, 30, 60, 120, 300]; // seconds, 0 = none
 
 export function distanceKm([lat1, lng1], [lat2, lng2]) {
@@ -37,7 +54,14 @@ export function distanceKm([lat1, lng1], [lat2, lng2]) {
   return 2 * 6371.0088 * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
-export function points(km) {
+/** Specialist: full points up to 50 m, a little less up to 100 m, then a steep fall. */
+function specialistPoints(km) {
+  const steep = (d) => MAX_POINTS * Math.exp(-d / 4);
+  if (km <= 0.05) return MAX_POINTS;
+  return Math.round(km < 0.1 ? MAX_POINTS - (MAX_POINTS - steep(0.1)) * ((km - 0.05) / 0.05) : steep(km));
+}
+export function points(km, level) {
+  if (level === 'specialist') return specialistPoints(km);
   if (km <= PERFECT_KM) return MAX_POINTS;
   return Math.round(MAX_POINTS * Math.exp((-10 * km) / MAP_SIZE_KM));
 }
@@ -128,10 +152,10 @@ export function dailyChurches(churches, day) {
   return done.games.get(day);
 }
 
-export function scoreGuess(guess, church) {
+export function scoreGuess(guess, church, level) {
   if (!guess) return { km: null, points: 0 };
   const km = distanceKm(guess, [church.lat, church.lng]);
-  return { km, points: points(km) };
+  return { km, points: points(km, level) };
 }
 
 /** A circle around the church, moved off centre so its middle is not the answer. */
@@ -165,8 +189,9 @@ export function buildEntry(raw, churches, date = new Date()) {
   const name = cleanName(raw.name);
   if (!name || [...name].length > 20) fail('Name must be 1 to 20 characters.');
   const daily = raw.level === 'daily';
+  const specialist = raw.level === 'specialist';
   if (!daily && (typeof raw.level !== 'string' || !Object.hasOwn(LEVELS, raw.level))) fail('Unknown level. Reload the game to get the newest version.');
-  if (!TIME_LIMITS.includes(raw.limit)) fail('Unknown time limit.');
+  if (specialist ? raw.limit !== SPECIALIST.limit : !TIME_LIMITS.includes(raw.limit)) fail('Unknown time limit.');
   if (!Array.isArray(raw.rounds) || raw.rounds.length !== ROUNDS) fail(`A game has ${ROUNDS} rounds.`);
   if (daily) {
     if (raw.limit !== DAILY.limit) fail('Unknown time limit.');
@@ -181,12 +206,14 @@ export function buildEntry(raw, churches, date = new Date()) {
   const seen = new Set();
   let score = 0;
   let timeMs = 0;
+  let step = { tier: SPECIALIST.tier, limit: SPECIALIST.limit };
   const rounds = raw.rounds.map((r) => {
     const church = byId.get(r?.church);
     if (!church) fail('Unknown church in result.');
     if (!daily && !isOnLevel(church, raw.level)) fail('A church does not belong to this level.');
     if (seen.has(church.id)) fail('The same church appears twice.');
     seen.add(church.id);
+    if (specialist && tierOf(church) !== step.tier) fail('These are not the right churches for this game.');
     let guess = null;
     if (r.guess !== null) {
       if (!Array.isArray(r.guess) || r.guess.length !== 2 || !r.guess.every(Number.isFinite)) fail('Invalid guess.');
@@ -194,9 +221,10 @@ export function buildEntry(raw, churches, date = new Date()) {
       if (Math.abs(lat) > 90 || Math.abs(lng) > 180) fail('Invalid guess.');
       guess = [+lat.toFixed(5), +lng.toFixed(5)];
     }
-    const maxMs = raw.limit ? raw.limit * 1000 : 86_400_000;
+    const maxMs = specialist ? step.limit * 1000 : raw.limit ? raw.limit * 1000 : 86_400_000;
     if (!Number.isInteger(r.ms) || r.ms < 0 || r.ms > maxMs) fail('Invalid round time.');
-    const pts = scoreGuess(guess, church).points;
+    const pts = scoreGuess(guess, church, raw.level).points;
+    step = nextStep(step, pts);
     score += pts;
     timeMs += r.ms;
     return { church: church.id, guess, points: pts, ms: r.ms };

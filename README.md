@@ -2,7 +2,7 @@
 
 **Play: <https://wdmxw.github.io/lithuanian-church-game/>**
 
-A GeoGuessr-style game with Lithuanian churches. You look around a church in 360° and drop a pin on the map of Lithuania. Three levels, five rounds, up to 25,000 points. In English and Lithuanian. Works on computers and phones.
+A GeoGuessr-style game with Lithuanian churches. You look around a church in 360° and drop a pin on the map of Lithuania. Four levels, five rounds, up to 25,000 points. In English and Lithuanian. Works on computers and phones.
 
 ## Play on your computer
 
@@ -117,6 +117,7 @@ All texts are in `js/texts.js`, English and Lithuanian side by side, with the pl
 | Easy | famous churches, big cities and resorts |
 | Medium | everything in Easy, plus less famous churches in the cities, and mid-size towns |
 | Hard | all churches, down to small towns and villages; 1 to 4 of the 5 in a game are hard ones |
+| Specialist | 150 churches found nowhere else in the game (`data/specialist.json`) and the hard ones |
 | Points | `5000 × e^(-10 × distance / 466 km)`, where 466 km is the diagonal of Lithuania |
 | Full points | within 100 m |
 | View | turn 360° and zoom; some places also have arrows to walk along |
@@ -129,6 +130,16 @@ If the 360° view does not work, the **Photo** button shows ordinary photos inst
 The curve is the one players have worked out for GeoGuessr, which does not publish its formula. It is in `js/scoring.js`. A 10 km miss gives about 4,030 points, 50 km about 1,710, 100 km about 585.
 
 Keys: space to guess and continue, left and right arrows to change photo (when photos are shown).
+
+## Specialist level
+
+360° views only, no hint and no challenge links. Each church has a tier from 1 (the hard churches) to 5 (tiny villages that look alike). A game starts on tier 2 with 25 seconds, and the points of each round decide the next one:
+
+- 3,000 or more: one tier harder, 4 seconds less (at least 10)
+- 1,000 to 2,999: the same again
+- less than 1,000: one tier easier, 4 seconds more (at most 25)
+
+The points are 5,000 up to 50 m, 4,877 at 100 m, 3,894 at 1 km and 1,433 at 5 km. If a 360° view does not load, another church of the same tier takes its place. The score server checks the tiers and times too, so deploy it again after changing `data/specialist.json` or these rules (`SPECIALIST` in `js/scoring.js`). The usage statistics do not count this level until the Google script knows it.
 
 ## The 360° views
 

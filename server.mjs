@@ -19,7 +19,7 @@ export function createServer({ root = ROOT, boardFile = path.join(root, 'data/le
   let queue = Promise.resolve(); // one write at a time
 
   async function save(raw) {
-    const churches = JSON.parse(await fs.readFile(path.join(root, 'data/churches.json'), 'utf8')).churches;
+    const churches = (await Promise.all(['churches', 'specialist'].map(async (f) => JSON.parse(await fs.readFile(path.join(root, `data/${f}.json`), 'utf8')).churches))).flat();
     const entry = buildEntry(raw, churches);
     const board = JSON.parse(await fs.readFile(boardFile, 'utf8'));
     if (nameTaken(board.entries, entry)) throw new Error('This name has already played today. Use another name.');
