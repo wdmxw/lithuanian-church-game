@@ -1,6 +1,287 @@
 {
   "entries": [
     {
+      "id": "c14147c8cfd77c2c06dc48e6",
+      "name": "BeatThis",
+      "score": 25000,
+      "timeMs": 25,
+      "level": "hard",
+      "limit": 10,
+      "date": "2026-12-26T19:04:59.292Z",
+      "rounds": [
+        {
+          "church": "1fefc768",
+          "guess": [
+            55.29764,
+            21.37583
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "bb7630dc",
+          "guess": [
+            55.60028,
+            22.69472
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "1ef3b1d0",
+          "guess": [
+            54.23578,
+            23.51361
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "6e98306a",
+          "guess": [
+            54.69417,
+            25.30639
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "44a0b7b1",
+          "guess": [
+            55.71075,
+            21.40206
+          ],
+          "points": 5000,
+          "ms": 5
+        }
+      ]
+    },
+    {
+      "id": "db50155eec72ec888071880e",
+      "name": "BeatThis",
+      "score": 25000,
+      "timeMs": 25,
+      "level": "medium",
+      "limit": 10,
+      "date": "2026-12-26T19:05:28.027Z",
+      "rounds": [
+        {
+          "church": "43a1fac3",
+          "guess": [
+            54.69074,
+            25.27227
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "b8cb8631",
+          "guess": [
+            55.25333,
+            24.76667
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "e1a51e7c",
+          "guess": [
+            54.67917,
+            25.28278
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "0ea705a7",
+          "guess": [
+            54.63472,
+            23.94889
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "0bc8ab01",
+          "guess": [
+            55.66876,
+            21.18171
+          ],
+          "points": 5000,
+          "ms": 5
+        }
+      ]
+    },
+    {
+      "id": "76fc55fc949420034f4d5179",
+      "name": "BeatThis",
+      "score": 25000,
+      "timeMs": 25,
+      "level": "easy",
+      "limit": 10,
+      "date": "2026-12-26T19:05:40.280Z",
+      "rounds": [
+        {
+          "church": "d15641d1",
+          "guess": [
+            55.52444,
+            25.09944
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "a3ce60fa",
+          "guess": [
+            54.8762,
+            24.0217
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "7714ba55",
+          "guess": [
+            54.68306,
+            25.29389
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "15640f7a",
+          "guess": [
+            54.67495,
+            25.28964
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "b51119f7",
+          "guess": [
+            54.02111,
+            23.97111
+          ],
+          "points": 5000,
+          "ms": 5
+        }
+      ]
+    },
+    {
+      "id": "b81c59ef1deaecc96c1d5f96",
+      "name": "BeatThis",
+      "score": 25000,
+      "timeMs": 25,
+      "level": "daily",
+      "day": "2026-12-26",
+      "limit": 60,
+      "date": "2026-12-26T19:06:53.980Z",
+      "rounds": [
+        {
+          "church": "c17e85dc",
+          "guess": [
+            55.28693,
+            23.98613
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "15640f7a",
+          "guess": [
+            54.67495,
+            25.28964
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "bae8becb",
+          "guess": [
+            56.30384,
+            22.33948
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "6b54e618",
+          "guess": [
+            54.89722,
+            23.90139
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "44a0b7b1",
+          "guess": [
+            55.71075,
+            21.40206
+          ],
+          "points": 5000,
+          "ms": 5
+        }
+      ]
+    },
+    {
+      "id": "0ee82a362b66294ae5a5aef3",
+      "name": "BeatThis",
+      "score": 25000,
+      "timeMs": 25,
+      "level": "specialist",
+      "limit": 25,
+      "date": "2026-12-26T19:27:51.980Z",
+      "rounds": [
+        {
+          "church": "0d81a286",
+          "guess": [
+            54.18112,
+            25.00466
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "40b0d2ca",
+          "guess": [
+            54.35747,
+            23.44349
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "ffb14845",
+          "guess": [
+            55.15941,
+            25.56297
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "749222b8",
+          "guess": [
+            54.71761,
+            23.11519
+          ],
+          "points": 5000,
+          "ms": 5
+        },
+        {
+          "church": "0b111e37",
+          "guess": [
+            55.15088,
+            25.18757
+          ],
+          "points": 5000,
+          "ms": 5
+        }
+      ]
+    },
+    {
       "id": "47b5eec845750dba7eac17c8",
       "name": "AJ",
       "score": 25000,
@@ -2018,5 +2299,5 @@
       ]
     }
   ],
-  "lastUpload": 1798273814025
+  "lastUpload": 1798313271980
 }
