@@ -386,3 +386,7 @@ td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap;
 #name-input::placeholder { color: #a7a1c9; }
 @media (max-height: 760px) and (min-width: 761px) { #final-panel:has(#versus:not([hidden])) { max-height: 74dvh; overflow-y: auto; } }
 #name-input { user-select: text; -webkit-user-select: text; }
+
+/* The robot check during a game never shows anything. */
+.robot-play { position: absolute; width: 0; height: 0; overflow: hidden; }
+#robot-upload:not(:empty) { margin-top: 8px; }

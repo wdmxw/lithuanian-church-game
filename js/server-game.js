@@ -1,13 +1,16 @@
 // Plays a game together with the score server (scripts/score-server/game.js), which picks the
-// churches and times the rounds. Without the server the game goes on by itself, and its score
-// waits for the owner's OK.
+// churches and times the rounds. Without the server the game goes on by itself, but its score
+// can't go on the leaderboard.
 // In a saved game: server = 'new' (not told yet), true, or false (goes on without it).
 // In a round: told = what the server knows, 'start' or 'guess'.
 import { CONFIG, githubRepo } from './config.js';
+import { passCheck } from './robot.js';
 
 const TIMEOUT_MS = 6000;
 const PAUSES_MS = [400, 1200]; // before trying again
 const MAX_WAIT_MS = 8000; // for a church
+const AGAIN_MS = 3000; // after all tries failed
+const MAX_AGAIN = 6;
 
 export const hasServer = () => Boolean(githubRepo() && CONFIG.scoreUrl);
 
@@ -44,13 +47,14 @@ async function send(g, { recent, save, given }) {
   }
   for (const [i, r] of g.rounds.entries()) {
     if (g.server !== true) return;
+    if (r.done && !r.told) { g.server = false; save(g); return; } // the server could not time this round
     if (r.startedAt && !r.told) {
       await ask('start', { id: g.id, round: i });
       r.told = 'start';
       save(g);
     }
     if (r.done && r.told === 'start') {
-      const a = await ask('guess', { id: g.id, round: i, guess: r.guess });
+      const a = await ask('guess', { id: g.id, round: i, guess: r.guess, zoom: r.zoom });
       r.told = 'guess';
       if (g.server === true) { r.ms = a.ms; if (i + 1 < g.rounds.length) next(i + 1, a.next); }
       save(g);
@@ -59,14 +63,30 @@ async function send(g, { recent, save, given }) {
 }
 
 let queue = Promise.resolve(); // one thing at a time, in order
+let again = 0;
 /** Tells the server what has happened since the last time. What does not get through is told the next time. */
 export function tell(g, hooks) {
   if (!g.server) return Promise.resolve();
-  queue = queue.then(() => send(g, hooks)).catch((e) => {
+  queue = queue.then(() => send(g, hooks)).then(() => { again = 0; }, (e) => {
     console.warn(e);
-    if (e instanceof Refused) { g.server = false; hooks.save(g); }
+    if (e instanceof Refused) { g.server = false; hooks.save(g); } else if (again++ < MAX_AGAIN) setTimeout(() => tell(g, hooks), AGAIN_MS);
   });
   return queue;
+}
+/** Has the server followed the whole game? */
+export const allTold = (g) => g.server === true && g.rounds.every((r) => r.told === 'guess');
+
+/** The robot check during the game. Tried again after the next round if it does not work. */
+let checking = false;
+export async function checkPlayer(g, box, hooks) {
+  if (g.server !== true || g.checked || checking) return;
+  checking = true;
+  try {
+    const robot = await passCheck(box, g.id, 'play', { quiet: true, wait: 30_000 });
+    await ask('check', { id: g.id, robot });
+    g.checked = true;
+    hooks.save(g);
+  } catch (e) { console.warn(e); } finally { checking = false; }
 }
 
 /** Another church for this round, or undefined if the server gives none. */

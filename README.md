@@ -47,15 +47,19 @@ To set up the script for your own copy of the game:
 
 After changing the script, use **Deploy > Manage deployments > Edit > New version**, so that the address stays the same.
 
-Changing the total does nothing, because points are always recalculated. Someone who looks up the answers in the code can still play a perfect game, but not in no time: see below. To remove a score, wait until it is in `data/leaderboard.json`, delete it there and commit. Names and results are public.
+Changing the total does nothing, because points are always recalculated. Someone who looks up the answers in the code can still play a perfect game: see [Fake scores](#fake-scores). To remove a score, wait until it is in `data/leaderboard.json`, delete it there and commit. Names and results are public.
 
 Each level has its own leaderboard. The file keeps the best 500 results of each.
 
 ## Games run by the score server
 
-The score server picks each church, times each round itself (from the moment the church can be seen until the guess), and gives the next church only after a guess. At the end only the name is taken from what the browser sends. The game talks to it through `js/server-game.js`; the other side is `scripts/score-server/game.js`. If the server can't be reached, the game goes on by itself. Challenges from a friend never use it, as they are not uploaded.
+The score server picks each church, times each round itself (from the moment the church can be seen until the guess), and gives the next church only after a guess. At the end only the name is taken from what the browser sends. The game talks to it through `js/server-game.js`; the other side is `scripts/score-server/game.js`. If the server can't be reached, the game goes on by itself, but its score can't be uploaded. Challenges from a friend never use it, as they are not uploaded.
 
-A score waits for the owner's OK (`scripts/score-server/check.js`) if the server did not run the whole game, a guess took under 3 seconds, a round took longer than its limit, it came from a rented server or a VPN, or it was not sent by a normal browser. The player sees that it will appear after a check. On the `/admin` page these are at the top, with **Approve** and **Reject**. After Approve a score is on the leaderboard within about an hour, and in the game straight away. A script that opens the game's addresses, waits like a person and misses a little can still get through.
+## Fake scores
+
+Fake scores are refused by the score server, and nobody has to approve anything. Before an upload the browser has to pass a robot check (Cloudflare Turnstile, `js/robot.js`), and VPNs are not accepted. The other rules and their limits are **not published**, and must not be written in this repository: not in the code, the tests, this file or a commit message. The player only sees that the score could not be confirmed. The owner sees the reason on `/admin`.
+
+The rules are in a private folder next to this one, `Church game - private`. Its `main.js` is what goes to Cloudflare: `export default scoreServer(createRules())`. `createRules()` gives an object with `blocksNetwork(request)` and `check(upload)`, called in `scripts/score-server/worker.js`. Without that folder the server can't be published. Run `node test.mjs` there after changing the rules or the scoring: every real game must pass.
 
 ## Banning cheaters
 
@@ -67,7 +71,7 @@ To set it up:
 
 1. In `scripts/score-server`, run `npx wrangler login`, then `npx wrangler d1 create kur-baznycia-scores`, and put the id it shows into `wrangler.toml`.
 2. `npx wrangler d1 execute kur-baznycia-scores --remote --file schema.sql`
-3. `npx wrangler deploy`, then `npx wrangler secret put INBOX_KEY` and `npx wrangler secret put ADMIN_KEY`, each with a long random text. `ADMIN_KEY` opens the admin page.
+3. `npx wrangler deploy`, then `npx wrangler secret put INBOX_KEY` and `npx wrangler secret put ADMIN_KEY`, each with a long random text. `ADMIN_KEY` opens the admin page. Make a Turnstile widget for the game's address, put its site key into `robotKey` in `js/config.js` and its secret into `npx wrangler secret put ROBOT_KEY`.
 4. Put the server's address into `scoreUrl` in `js/config.js` and commit.
 5. Put the SHA-256 of `INBOX_KEY` into `KEY_HASH` in `scripts/upload-inbox.gs` and publish that script. From then on it takes results only from the score server. Without a score server, `KEY_HASH` must be `''`.
 

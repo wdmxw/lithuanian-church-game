@@ -1,6 +1,7 @@
 # Settings of the score server on Cloudflare. See "Banning cheaters" in README.md.
 name = "kur-baznycia-scores"
-main = "worker.js"
+# Not in the repository: export default scoreServer(rules), with the secret rules. See "Fake scores" in README.md.
+main = "../../../Church game - private/main.js"
 compatibility_date = "2026-10-01"
 
 [[d1_databases]]

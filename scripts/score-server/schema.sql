@@ -11,5 +11,5 @@ CREATE TABLE IF NOT EXISTS protests (net TEXT PRIMARY KEY, text TEXT NOT NULL, t
 -- Games run by the server, without a name or an IP address. data: see game.js. step goes up with every change.
 CREATE TABLE IF NOT EXISTS games (id TEXT PRIMARY KEY, time INTEGER NOT NULL, data TEXT NOT NULL, step INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS games_time ON games (time);
--- Scores that wait for the owner. state: waiting, approved or rejected. why: the reasons, a list. raw: the result to pass on.
+-- Refused scores. why: the reasons, a list. state is always 'rejected' (raw and the other states are from an older version).
 CREATE TABLE IF NOT EXISTS held (id TEXT PRIMARY KEY, time INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'waiting', why TEXT NOT NULL, raw TEXT NOT NULL);

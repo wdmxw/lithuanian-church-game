@@ -240,9 +240,7 @@ export function rank(a, b) {
 export function newResults(results, board, churches) {
   return (Array.isArray(results) ? results : []).flatMap((r) => {
     if (!Number.isSafeInteger(r?.time) || r.time <= (board.lastUpload ?? 0)) return [];
-    // at: when it was sent, if it had to wait for the owner's OK. Only the score server can add it.
-    const at = Number.isSafeInteger(r.raw?.at) && r.raw.at < r.time ? r.raw.at : r.time;
-    try { return [buildEntry(r.raw, churches, new Date(at))]; } catch { return []; }
+    try { return [buildEntry(r.raw, churches, new Date(r.time))]; } catch { return []; }
   });
 }
 

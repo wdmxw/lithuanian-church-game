@@ -10,6 +10,8 @@ export const CONFIG = {
   // Address of the score server (scripts/score-server), which bans cheaters.
   // Results go there first. Leave empty to send them straight to uploadUrl.
   scoreUrl: 'https://kur-baznycia-scores.kur-baznycia.workers.dev/',
+  // Site key of the robot check (Cloudflare Turnstile). Public, not a secret.
+  robotKey: '0x4AAAAAAHEsBLP7wmYV2Xbu',
 };
 
 export function githubRepo(loc = globalThis.location) {

@@ -31,8 +31,8 @@ export const ADMIN_PAGE = String.raw`<!DOCTYPE html>
 <div id="lists" hidden>
   <h2 id="bans-title">Banned</h2>
   <div class="wide"><table><tbody id="bans"></tbody></table></div>
-  <h2 id="scores-title">All scores</h2>
-  <p>Kept for 30 days. A ban blocks uploads from that connection for 1 month. It can also block others on the same Wi-Fi. Press a player to see each round. An odd score waits until you press Approve, and then appears on the leaderboard. Reject keeps it off.</p>
+  <h2>All scores</h2>
+  <p>Kept for 30 days. A ban blocks uploads from that connection for 1 month. It can also block others on the same Wi-Fi. Press a player to see each round. Fake scores are refused by themselves, and you don't have to do anything. Uploads through a VPN or without a passed robot check are not listed.</p>
   <div class="wide"><table><thead><tr><th>Sent</th><th>Name</th><th>Board</th><th>Points</th><th>Time taken</th><th>Device</th><th>IP address</th><th></th></tr></thead><tbody id="scores"></tbody></table></div>
 </div>
 <script>
@@ -63,9 +63,7 @@ function rounds(s) {
   return el('tr', { className: 'rounds', hidden: !open.has(s.id) }, el('td', { colSpan: 8 }, body));
 }
 
-const STATES = { waiting: 'Waiting for your OK, not on the leaderboard', approved: 'Approved by you', rejected: 'Rejected, not on the leaderboard' };
 function draw({ scores, bans }) {
-  scores.sort((a, b) => (b.state === 'waiting') - (a.state === 'waiting')); // the ones to decide first
   const banned = new Set(bans.map((b) => b.net));
   const names = (net) => [...new Set(scores.filter((s) => s.net === net).map((s) => s.name))];
   $('scores').replaceChildren(...scores.flatMap((s) => {
@@ -79,17 +77,15 @@ function draw({ scores, bans }) {
       if (ban.className) return send({ action: 'ban', id: s.id });
       ban.className = 'sure'; ban.textContent = 'Sure? Blocks ' + names(s.net).join(', ');
     };
-    const approve = el('button', { type: 'button', textContent: 'Approve', onclick: () => { approve.disabled = true; send({ action: 'approve', id: s.id }); } });
-    const reject = el('button', { type: 'button', textContent: 'Reject', onclick: () => send({ action: 'reject', id: s.id }) });
-    const player = el('tr', { className: 'player' + (s.flagged || s.state === 'waiting' ? ' flagged' : '') },
+    const player = el('tr', { className: 'player' + (s.flagged ? ' flagged' : '') },
       el('td', {}, arrow, when(s.time)),
       el('td', {}, s.name, ...(others.length ? [el('small', {}, 'also ' + others.join(', '))] : [])),
       el('td', {}, s.level, ...(s.day ? [el('small', {}, s.day)] : [])),
-      el('td', {}, s.points === null ? 'Not valid' : s.points.toLocaleString('en-US'), ...(s.state ? [el('small', { className: s.state === 'approved' ? '' : 'bad' }, STATES[s.state]), ...(s.why ?? []).map((w) => el('small', { className: 'why' }, w))] : [])),
+      el('td', {}, s.points === null ? 'Not valid' : s.points.toLocaleString('en-US'), ...(s.state ? [el('small', { className: 'bad' }, 'Refused, not on the leaderboard'), ...(s.why ?? []).map((w) => el('small', { className: 'why' }, w))] : [])),
       el('td', {}, s.ms === null ? '' : seconds(s.ms), ...(s.fastest === null ? [] : [el('small', { className: s.fastest < 1000 ? 'bad' : '' }, 'fastest round ' + seconds(s.fastest))]), el('small', {}, 'left the game: ' + awaySum(s).toLowerCase())),
       el('td', { title: s.device }, s.about.model, el('small', {}, s.about.system), el('small', { className: s.about.odd ? 'bad' : '' }, s.about.browser)),
       el('td', {}, s.ip),
-      el('td', {}, ...(s.state === 'waiting' ? [approve, reject] : s.state === 'rejected' ? [approve] : []), flag, ban));
+      el('td', {}, flag, ban));
     player.onclick = (e) => {
       if (e.target.closest('button:not(.open)') || getSelection().toString()) return; // Flag, Ban, or copying an IP
       details.hidden = !details.hidden;
@@ -98,8 +94,6 @@ function draw({ scores, bans }) {
     };
     return [player, details];
   }));
-  const held = scores.filter((s) => s.state === 'waiting').length;
-  $('scores-title').textContent = 'All scores' + (held ? ' (' + held + ' waiting for your OK)' : '');
   if (!scores.length) $('scores').append(el('tr', {}, el('td', { colSpan: 8 }, 'No scores yet.')));
   const waiting = (b) => b.text !== null && !b.kept;
   const count = bans.filter(waiting).length;

@@ -12,7 +12,8 @@ import { loadInfo, said } from './church-info.js';
 import { addNewest, agreeToCount, countGame, loadLeaderboard, local, newId, playerChoice, postToServer, refuseToCount, rememberUpload, sendOnline, uploadMethod } from './store.js';
 import { addGame, readStats, streaks } from './my-stats.js';
 import { drawMyStats } from './my-stats-page.js';
-import { hasServer, swapChurch, tell, waitForChurch } from './server-game.js';
+import { passCheck } from './robot.js';
+import { allTold, checkPlayer, hasServer, swapChurch, tell, waitForChurch } from './server-game.js';
 import { errorText, mark, num, rich, say, startLanguage, t } from './i18n.js';
 import { shareText } from './share-text.js';
 import { gameLink, shareButton } from './share.js';
@@ -442,7 +443,7 @@ async function openGame() {
     if (!guessMap) {
       guessMap = await createMap($('guess-map'));
       clickThroughCredits(guessMap);
-      guessMap.on('click', (e) => placePin([e.lngLat.lat, e.lngLat.lng]));
+      guessMap.on('click', (e) => { current().zoom = +guessMap.getZoom().toFixed(2); placePin([e.lngLat.lat, e.lngLat.lng]); });
       guessMap.on('movestart', (e) => { if (e.originalEvent) mapTouched = true; });
       // Until the player moves the map, keep all of Lithuania (or the hint) in view as it grows.
       new ResizeObserver(() => { guessMap.resize(); if (!mapTouched) frameMap(); }).observe($('guess-map'));
@@ -624,7 +625,7 @@ function finishRound() {
   closeMap();
   showRoundResult();
   const g = game;
-  if (g.server) tell(g, serverHooks).then(() => { if (game === g && current() === r) loadNext(); });
+  if (g.server) tell(g, serverHooks).then(() => { if (game === g && current() === r) loadNext(); checkPlayer(g, $('robot-play'), serverHooks); });
 }
 
 function animateNumber(node, to, write = num) {
@@ -751,7 +752,14 @@ function showFinal() {
   results.show(rounds, { padding: finalPadding(), numbered: true });
   boardLevel = game.level;
   $('player').value = local.get('name', '');
+  if (hasServer() && !game.server) return setOffline(game);
   setSaved(false);
+}
+/** The server did not follow the whole game, so its score can't be uploaded. */
+function setOffline(g) {
+  g.uploaded = true; // nothing left to do with it
+  if (game === g) saveGame();
+  setSaved(true, () => t('save.offline'));
 }
 
 function setSaved(done, note = () => '') {
@@ -773,6 +781,8 @@ async function upload(e) {
     setSaved(true, () => t('save.uploading'));
     await tell(g, serverHooks); // the last guess
     if (game !== g) return;
+    if (!g.server) return setOffline(g);
+    if (!allTold(g)) return saveError('The upload did not go through. Check your connection and press Upload again.');
   }
   const name = cleanName($('player').value);
   const raw = {
@@ -784,7 +794,6 @@ async function upload(e) {
   local.set('name', name);
 
   if (method !== 'none') {
-    let waiting = false;
     setSaved(true, () => t('save.uploading'));
     try {
       if (entry.level === 'daily') {
@@ -793,14 +802,21 @@ async function upload(e) {
       }
       if (method === 'server') await postToServer(raw);
       else {
-        waiting = (await sendOnline(raw, awayTimes(g.rounds)))?.waiting;
-        if (!waiting) rememberUpload(entry);
+        const robot = await passCheck($('robot-upload'), g.id, 'upload').catch((e) => { console.warn(e); throw new Error('The robot check did not work. Turn off your ad blocker, or open the game in another browser.'); });
+        await sendOnline(raw, awayTimes(g.rounds), robot);
+        rememberUpload(entry);
       }
-    } catch (err) { if (err.blocked) showBlocked(err.blocked); return saveError(err.message); }
+    } catch (err) {
+      if (err.blocked) showBlocked(err.blocked);
+      if (!err.refused) return saveError(err.message);
+      g.uploaded = true;
+      if (game === g) { saveGame(); setSaved(true, () => errorText(err.message)); }
+      return;
+    }
     g.uploaded = true;
     if (game === g) saveGame();
     entries = null;
-    return setSaved(true, () => (waiting ? t('save.waiting') : rich(t('save.done'))));
+    return setSaved(true, () => rich(t('save.done')));
   }
   saveError('Uploading is not set up on this site. See the README.');
 }

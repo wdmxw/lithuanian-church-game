@@ -5,17 +5,22 @@ import fs from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { CONFIG } from '../js/config.js';
 import { errorText, setLang } from '../js/i18n.js';
-import worker, { BAN_DAYS, KEEP_DAYS, network } from '../scripts/score-server/worker.js';
+import { BAN_DAYS, KEEP_DAYS, network, scoreServer } from '../scripts/score-server/worker.js';
 import { describeDevice } from '../scripts/score-server/device.js';
 import { deviceDetails } from '../js/device.js';
-import { hostingNetwork } from '../scripts/score-server/check.js';
-import { buildEntry, newResults, tierOf } from '../js/scoring.js';
+import { buildEntry, tierOf } from '../js/scoring.js';
 import { googleScript } from './google-script.js';
 
 const { churches } = JSON.parse(fs.readFileSync(new URL('../data/churches.json', import.meta.url)));
 const everything = [...churches, ...JSON.parse(fs.readFileSync(new URL('../data/specialist.json', import.meta.url))).churches];
 const schema = fs.readFileSync(new URL('../scripts/score-server/schema.sql', import.meta.url), 'utf8');
 const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile/15E148 Safari/604.1';
+// Stand-ins for the secret rules: the real ones are not in the repository.
+const rules = {
+  blocksNetwork: (request) => request.headers.get('x-network') === 'vpn',
+  check: ({ game, entry, recent, net }) => ({ why: [!game && 'not run', entry.name === 'Robot' && 'robot'].filter(Boolean), block: entry.name === 'Robot' && recent.filter((s) => s.net === net && s.state === 'rejected').length >= 2 ? DAY : 0 }),
+};
+const worker = scoreServer(rules);
 const BROWSER = { Origin: 'https://game.example', 'Accept-Language': 'lt' };
 const DAY = 86_400_000;
 
@@ -35,15 +40,23 @@ function database() {
 function setup(t) {
   const google = googleScript(undefined, 'inbox-secret');
   const sent = [];
+  const used = new Set();
   t.mock.method(globalThis, 'fetch', async (url, { body }) => {
+    if (url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') { // an answer "use:game:number" works once
+      const { secret, response } = JSON.parse(body); assert.equal(secret, 'robot-secret');
+      const [action, cdata] = response.split(':'), success = !used.has(response) && action !== 'fake'; used.add(response);
+      return new Response(JSON.stringify(success ? { success, action, cdata } : { success }));
+    }
     assert.equal(url, CONFIG.uploadUrl);
     sent.push(body);
     return new Response(JSON.stringify(google.post(body)));
   });
-  const env = { DB: database(), INBOX_KEY: 'inbox-secret', ADMIN_KEY: 'owner-secret' };
+  const env = { DB: database(), INBOX_KEY: 'inbox-secret', ADMIN_KEY: 'owner-secret', ROBOT_KEY: 'robot-secret' };
+  let answers = 0;
+  const passed = (use, id) => `${use}:${id}:${answers++}`;
   const { prepare } = env.DB;
   const call = async (path, options) => { const r = await worker.fetch(new Request(`https://scores.example${path}`, options), env); return { status: r.status, headers: r.headers, body: await r.json() }; };
-  const send = async (raw, ip = '203.0.113.7', device = PHONE, more = BROWSER) => (await call('/', { method: 'POST', body: typeof raw === 'string' ? raw : JSON.stringify(raw), headers: { 'CF-Connecting-IP': ip, 'User-Agent': device, ...more } })).body;
+  const send = async (raw, ip = '203.0.113.7', device = PHONE, more = BROWSER) => (await call('/', { method: 'POST', body: typeof raw === 'string' ? raw : JSON.stringify({ robot: passed('upload', raw.id), ...raw }), headers: { 'CF-Connecting-IP': ip, 'User-Agent': device, ...more } })).body;
   /** Uploads a result as if the server had run that game. */
   const upload = async (raw, ...from) => {
     if (raw.id && env.DB.prepare === prepare) prepare('INSERT OR IGNORE INTO games (id, time, data) VALUES (?, ?, ?)').bind(raw.id, Date.now(), JSON.stringify({ level: raw.level, limit: raw.limit, rounds: raw.rounds.map((r) => ({ ...r, start: 1 })) })).run();
@@ -52,7 +65,7 @@ function setup(t) {
   const admin = async (body, key = 'owner-secret') => call('/admin/list', { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined, headers: { Authorization: `Bearer ${key}` } });
   const protest = async (text, ip = '203.0.113.7') => (await call('/protest', { method: 'POST', body: JSON.stringify({ text }), headers: { 'CF-Connecting-IP': ip } })).body;
   const move = async (what, body) => (await call(`/game/${what}`, { method: 'POST', body: JSON.stringify(body) })).body;
-  return { google, sent, env, call, send, upload, admin, protest, move };
+  return { google, sent, env, call, send, upload, admin, protest, move, passed };
 }
 const game = (id, name, ms = 9000) => ({ id: id.padEnd(12, '0'), name, level: 'easy', limit: 0, rounds: churches.filter((c) => c.level === 'easy').slice(0, 5).map((c) => ({ church: c.id, guess: [c.lat, c.lng], ms })) });
 
@@ -220,43 +233,49 @@ test('bad and broken uploads', async (t) => {
   assert.equal(google.get().results.length, 0);
 });
 
-test('odd scores wait for the owner', async (t) => {
+const REFUSED = { error: 'This score could not be confirmed, so it is not on the leaderboard.', refused: true };
+
+test('fake scores are refused by themselves', async (t) => {
   const { google, env, send, upload, admin } = setup(t);
-  const waits = { ok: true, waiting: true };
-  // The cheater of December 2026: a script, 5 ms for each guess, from a rented server.
-  assert.deepEqual(await send(game('cheat1', 'BeatThis', 5), undefined, 'curl/7.74.0', {}), waits);
-  assert.deepEqual(await send(game('old1', 'Old')), waits); // not run by the server
-  assert.deepEqual(await upload(game('fast1', 'Fast', 2999)), waits);
-  assert.deepEqual(await upload(game('script1', 'Script'), undefined, PHONE, {}), waits);
-  assert.deepEqual(await upload(game('ona1', 'Ona', 3000)), { ok: true });
+  assert.deepEqual(await send(game('old1', 'Old')), REFUSED); // not run by the server
+  assert.deepEqual(await upload(game('robot1', 'Robot')), REFUSED);
+  assert.deepEqual(await upload(game('robot1', 'Ona')), REFUSED); // again, with another name
+  assert.deepEqual(await upload(game('ona1', 'Ona')), { ok: true });
   assert.deepEqual(google.get().results.map((r) => r.raw.name), ['Ona']);
-  const row = async (name) => (await admin()).body.scores.find((s) => s.name === name);
-  assert.equal((await row('BeatThis')).why.length, 3);
-  assert.match((await row('Fast')).why.join(), /^A guess took 3\.00 s$|^A guess took 2\.99 s$/);
-  assert.match((await row('Old')).why.join(), /did not run/);
-  assert.deepEqual([(await row('Ona')).state, (await row('Ona')).why], [null, null]);
-  // Rejected: it stays off, also when it is sent again.
-  await admin({ action: 'reject', id: 'cheat1000000' });
-  assert.equal((await row('BeatThis')).state, 'rejected');
-  assert.deepEqual(await send(game('cheat1', 'BeatThis')), waits);
-  // Approved a day and a half later: it gets the time it was sent, and only once.
-  env.DB.db.prepare("UPDATE held SET time = time - ? WHERE id = 'old100000000'").run(1.5 * DAY);
-  await admin({ action: 'approve', id: 'old100000000' }); await admin({ action: 'approve', id: 'old100000000' });
-  assert.equal((await row('Old')).state, 'approved');
-  assert.deepEqual(await send(game('old1', 'Old')), { ok: true });
-  assert.deepEqual(google.get().results.map((r) => r.raw.name), ['Ona', 'Old']);
-  const [, old] = newResults(google.get().results, {}, churches);
-  assert.ok(Math.abs(Date.now() - 1.5 * DAY - Date.parse(old.date)) < 5000);
-  assert.ok((await admin({ action: 'approve', id: 'nothing' })).body.error);
-  // A player cannot choose the date.
-  await upload({ ...game('at1', 'At'), at: 5 });
-  assert.equal(google.get().results.at(-1).raw.at, undefined);
+  // The owner sees why, the player does not.
+  const { scores, bans } = (await admin()).body;
+  assert.deepEqual(Object.fromEntries(scores.map((s) => [s.name, [s.state, s.why]])), { Old: ['rejected', ['not run']], Robot: ['rejected', ['robot']], Ona: [null, null] });
+  assert.deepEqual(bans, []);
+  // More of them: that connection is blocked for a day.
+  assert.deepEqual(await upload(game('robot2', 'Robot')), REFUSED);
+  assert.equal((await upload(game('ona2', 'Ona'))).blocked, 'new');
+  assert.deepEqual(await upload(game('jonas1', 'Jonas'), '198.51.100.9'), { ok: true });
+  const [ban] = (await admin()).body.bans;
+  assert.ok(Math.abs(ban.until - Date.now() - DAY) < 5000);
+  // A score that was deleted from the leaderboard can't be sent again.
+  assert.equal(JSON.parse(env.DB.db.prepare("SELECT data FROM games WHERE id = 'jonas1000000'").get().data).sent, true);
+  google.clear?.();
+  const before = google.get().results.length;
+  assert.deepEqual(await send(game('jonas1', 'Other'), '198.51.100.9'), { ok: true });
+  assert.equal(google.get().results.length, before);
 });
 
-test('rented servers and VPNs', () => {
-  const from = (asOrganization) => Boolean(hostingNetwork({ cf: { asOrganization } }));
-  for (const name of ['H2NEXUS LTD', 'DigitalOcean, LLC', 'Hetzner Online GmbH', 'Amazon.com', 'M247 Europe SRL', 'Hostinger International Limited', 'Google Cloud']) assert.ok(from(name), name);
-  for (const name of ['Telia Lietuva, AB', 'UAB Bite Lietuva', 'Tele2 Sverige AB', 'UAB Cgates', 'Kaunas University of Technology', 'Cloudflare, Inc.', 'Akamai Technologies', undefined]) assert.ok(!from(name), name);
+test('no VPN, and only browsers that passed the robot check', async (t) => {
+  const { google, env, send, upload, admin, move, passed } = setup(t);
+  const raw = game('ona1', 'Ona');
+  assert.deepEqual(await upload(raw, undefined, PHONE, { 'x-network': 'vpn' }), { error: 'Turn off your VPN and press Upload again.' });
+  assert.match((await upload({ ...raw, robot: undefined })).error, /Reload/); // a page from before
+  const other = passed('upload', 'other0000000'), once = passed('upload', raw.id);
+  for (const robot of ['', null, 5, 'x'.repeat(2049), 'fake:x', passed('play', raw.id), other]) assert.match((await upload({ ...raw, robot })).error, /robot check did not work/, String(robot));
+  assert.equal(google.get().results.length, 0); assert.equal((await admin()).body.scores.length, 0);
+  assert.deepEqual(await upload({ ...raw, robot: once }), { ok: true });
+  assert.match((await upload({ ...game('ona2', 'Ona'), robot: once })).error, /robot check/);
+  // The one during the game.
+  const id = 'checked00000'; await move('new', { id, level: 'easy', limit: 0 });
+  const kept = () => JSON.parse(env.DB.db.prepare('SELECT data FROM games WHERE id = ?').get(id).data).robot;
+  assert.ok((await move('check', { id, robot: passed('upload', id) })).error); assert.equal(kept(), undefined);
+  assert.deepEqual(await move('check', { id, robot: passed('play', id) }), { ok: true }); assert.equal(kept(), true);
+  assert.ok((await move('check', { id: 'unknown00000', robot: passed('play', 'unknown00000') })).error);
 });
 
 test('the server runs a game', async (t) => {
@@ -275,7 +294,7 @@ test('the server runs a game', async (t) => {
       assert.match((await move('start', { id: gid, round: round + 1 })).error, /round/); // no looking ahead
       await move('start', { id: gid, round });
       t.mock.timers.tick(4000); await move('start', { id: gid, round }); t.mock.timers.tick(3000 + round);
-      const answers = await Promise.all([1, 2, 3].map(() => move('guess', { id: gid, round, guess: [c.lat, c.lng] })));
+      const answers = await Promise.all([1, 2, 3].map(() => move('guess', { id: gid, round, guess: [c.lat, c.lng], zoom: 12.5 })));
       assert.deepEqual(answers[1], answers[0]); assert.deepEqual(answers[2], answers[0]); // sent more than once
       assert.equal(answers[0].ms, 7000 + round);
       t.mock.timers.tick(60_000);
@@ -293,12 +312,12 @@ test('the server runs a game', async (t) => {
   }
   // An unfinished game does not count as run by the server.
   await move('new', { id, level: 'easy', limit: 0 }); await move('start', { id, round: 0 });
-  assert.deepEqual(await send({ ...game('x', 'Half'), id }), { ok: true, waiting: true });
+  assert.deepEqual(await send({ ...game('x', 'Half'), id }), REFUSED);
   // Much longer than the limit.
   await move('new', { id: 'late00000000', level: 'easy', limit: 10 });
   for (let round = 0; round < 5; round++) { await move('start', { id: 'late00000000', round }); t.mock.timers.tick(round ? 10_200 : 16_000); assert.equal((await move('guess', { id: 'late00000000', round, guess: null })).ms, 10_000); }
-  assert.deepEqual(await send({ ...game('x', 'Late'), id: 'late00000000' }), { ok: true, waiting: true });
-  assert.equal(env.DB.db.prepare("SELECT why FROM held WHERE id = 'late00000000'").get().why, '["A round took longer than its limit"]');
+  const late = JSON.parse(env.DB.db.prepare("SELECT data FROM games WHERE id = 'late00000000'").get().data);
+  assert.deepEqual(late.rounds.map((r) => r.took), [16_000, 10_200, 10_200, 10_200, 10_200]); // for the rules
   // Nonsense.
   for (const bad of [null, {}, { id }, { id: 'n00000000000', level: 'extreme', limit: 0 }, { id: 'n00000000000', level: 'easy', limit: 7 }, { id: 'n00000000000', level: 'daily', limit: 60, day: '2026-12-20' }, { id: 'n00000000000', level: 'toString', limit: 0 }]) assert.ok((await move('new', bad)).error, JSON.stringify(bad));
   for (const guess of [undefined, 'x', [1], [NaN, 2], [91, 0], {}]) assert.ok((await move('guess', { id, round: 0, guess })).error);
@@ -345,8 +364,14 @@ test('old scores and bans are deleted, as the Privacy page says', async (t) => {
 test('the answers of the score server are translated', () => {
   const code = fs.readFileSync(new URL('../scripts/score-server/worker.js', import.meta.url), 'utf8').split('const findBan')[0].split('async function receive')[1];
   const answers = [...code.matchAll(/(?:error: |\|\| )'([A-Z][^']+)'/g)].map((m) => m[1]);
-  assert.ok(answers.length >= 8);
+  assert.ok(answers.length >= 11);
   setLang('lt');
   for (const message of answers) assert.notEqual(errorText(message), message, message);
   setLang('en');
+});
+
+test('the secret rules are not in the repository', () => {
+  const folder = new URL('../scripts/score-server/', import.meta.url);
+  assert.deepEqual(fs.readdirSync(folder).filter((f) => /rule|main/.test(f)), []);
+  assert.match(fs.readFileSync(new URL('wrangler.toml', folder), 'utf8'), /^main = "\.\.\/\.\.\/\.\.\//m);
 });

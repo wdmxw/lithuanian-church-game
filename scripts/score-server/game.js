@@ -4,25 +4,24 @@
 import churchFile from '../../data/churches.json' with { type: 'json' };
 import specialistFile from '../../data/specialist.json' with { type: 'json' };
 import { DAILY, LEVELS, ROUNDS, SPECIALIST, TIME_LIMITS, addDays, chooseByTier, chooseChurches, dailyChurches, dayOf, isOnLevel, nextStep, scoreGuess, tierOf } from '../../js/scoring.js';
-import { hostingNetwork } from './check.js';
+import { isPerson } from './robot-check.js';
 
 export const CHURCHES = [...churchFile.churches, ...specialistFile.churches];
 const byId = new Map(CHURCHES.map((c) => [c.id, c]));
 const MAX_LENGTH = 12_000; // the longest list of churches seen before
 const MAX_SWAPS = 15; // for a whole game
 const MAX_MS = 86_400_000;
-const LATE_MS = 5000; // a slow connection can bring the last guess this late
 
 export const isId = (id) => typeof id === 'string' && /^[a-z0-9]{12,32}$/.test(id);
 export const findGame = async (id, env) => {
-  const row = await env.DB.prepare('SELECT data, step FROM games WHERE id = ?').bind(id).first();
+  const row = await env.DB.prepare('SELECT time, data, step FROM games WHERE id = ?').bind(id).first();
   return row && { ...row, game: JSON.parse(row.data) };
 };
 export const isOver = (game) => game.rounds.length === ROUNDS && game.rounds.every((r) => r.ms !== undefined);
 /** The finished game in the form of an upload. */
 export const toResult = (id, name, { level, day, limit, rounds }) => ({ id, name, level, ...(day && { day }), limit, rounds: rounds.map(({ church, guess, ms }) => ({ church, guess, ms })) });
 
-/** What the game asks: 'new', 'start', 'swap' or 'guess'. Asking again gives the same answer. */
+/** What the game asks: 'new', 'start', 'swap', 'guess' or 'check'. Asking again gives the same answer. */
 export async function playGame(what, request, env) {
   let body;
   const text = await request.text();
@@ -33,12 +32,11 @@ export async function playGame(what, request, env) {
   if (what === 'new') {
     const game = begin(body, now);
     if (!game) return { error: 'Not a game.' };
-    if (hostingNetwork(request)) game.hosting = hostingNetwork(request);
     await env.DB.prepare('INSERT OR IGNORE INTO games (id, time, data) VALUES (?, ?, ?)').bind(body.id, now, JSON.stringify(game)).run();
     const { game: kept } = await findGame(body.id, env);
     return { ok: true, next: given(kept, 0) };
   }
-  if (!Number.isInteger(body.round) || body.round < 0 || body.round >= ROUNDS) return { error: 'Not this round.' };
+  if (what === 'check') { if (!await isPerson(body.robot, body.id, 'play', env)) return { error: 'Not checked.' }; } else if (!Number.isInteger(body.round) || body.round < 0 || body.round >= ROUNDS) return { error: 'Not this round.' };
   for (let attempt = 0; attempt < 5; attempt++) {
     const row = await findGame(body.id, env);
     if (!row) return { error: 'No such game.' };
@@ -84,6 +82,8 @@ function addByTier(game, { tier, limit }) {
 }
 
 const MOVES = {
+  /** The robot check during the game was passed (js/robot-check.js). */
+  check(game) { game.robot = true; return { ok: true }; },
   /** The player sees the church: the clock starts. */
   start(game, { round }, now) {
     const r = game.rounds[round];
@@ -104,7 +104,7 @@ const MOVES = {
     return { ok: true, next: given(game, round) };
   },
   /** The guess ends the round, and the next church is given. */
-  guess(game, { round, guess }, now) {
+  guess(game, { round, guess, zoom }, now) {
     const r = game.rounds[round];
     if (!r?.start) return { error: 'Not this round.' };
     if (r.ms === undefined) {
@@ -113,7 +113,8 @@ const MOVES = {
       const took = Math.max(0, now - r.start);
       r.guess = guess && guess.map((x) => +x.toFixed(5));
       r.ms = Math.min(max, took);
-      if (max < MAX_MS && took > max + LATE_MS) r.late = true;
+      r.took = took;
+      if (Number.isFinite(zoom)) r.zoom = zoom; // how far the map was zoomed in
       if (game.rounds.length < ROUNDS) {
         const church = byId.get(r.church);
         if (r.tier) addByTier(game, nextStep({ tier: tierOf(church), limit: r.limit }, scoreGuess(r.guess, church, game.level).points));
