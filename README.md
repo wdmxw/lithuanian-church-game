@@ -47,15 +47,21 @@ To set up the script for your own copy of the game:
 
 After changing the script, use **Deploy > Manage deployments > Edit > New version**, so that the address stays the same.
 
-Changing the total does nothing, because points are always recalculated. Someone who looks up the answers in the code can still submit a perfect game. To remove a score, wait until it is in `data/leaderboard.json`, delete it there and commit. Names and results are public.
+Changing the total does nothing, because points are always recalculated. Someone who looks up the answers in the code can still play a perfect game, but not in no time: see below. To remove a score, wait until it is in `data/leaderboard.json`, delete it there and commit. Names and results are public.
 
 Each level has its own leaderboard. The file keeps the best 500 results of each.
+
+## Games run by the score server
+
+The score server picks each church, times each round itself (from the moment the church can be seen until the guess), and gives the next church only after a guess. At the end only the name is taken from what the browser sends. The game talks to it through `js/server-game.js`; the other side is `scripts/score-server/game.js`. If the server can't be reached, the game goes on by itself. Challenges from a friend never use it, as they are not uploaded.
+
+A score waits for the owner's OK (`scripts/score-server/check.js`) if the server did not run the whole game, a guess took under 3 seconds, a round took longer than its limit, it came from a rented server or a VPN, or it was not sent by a normal browser. The player sees that it will appear after a check. On the `/admin` page these are at the top, with **Approve** and **Reject**. After Approve a score is on the leaderboard within about an hour, and in the game straight away. A script that opens the game's addresses, waits like a person and misses a little can still get through.
 
 ## Banning cheaters
 
 The score server (`scripts/score-server`) is a small Cloudflare Worker between the game and the Google script. It keeps the IP address and device behind each uploaded result in a private database, and refuses uploads from banned addresses. The Google script and the public leaderboard never get the IP address.
 
-Open `/admin` on the server's address to see who sent what. Press a player to see how long each guess took, and each time they left the game during a round (another tab or app, or a locked phone, for 3 seconds or more). That is a clue and not proof. **Flag** marks a score for yourself. **Ban** blocks uploads from that connection for 1 month; everyone on the same Wi-Fi is blocked too, and someone who changes their IP address is not. Neither removes a score from the leaderboard. A banned player who tries to upload is told so and can send one message. It shows next to the ban, with **Unban** and **Keep ban**. Results are listed for 30 days. If you change what is kept or for how long, change the Privacy page too.
+Open `/admin` on the server's address to see who sent what. Press a player to see how long each guess took, and each time they left the game during a round (another tab or app, or a locked phone, for 3 seconds or more). That is a clue and not proof. **Flag** marks a score for yourself. **Ban** blocks uploads from that connection for 1 month; everyone on the same Wi-Fi is blocked too, and someone who changes their IP address is not. Neither removes a score from the leaderboard. A banned player who tries to upload is told so and can send one message. It shows next to the ban, with **Unban** and **Keep ban**. Results and games are kept for 30 days. If you change what is kept or for how long, change the Privacy page too.
 
 To set it up:
 
@@ -65,7 +71,7 @@ To set it up:
 4. Put the server's address into `scoreUrl` in `js/config.js` and commit.
 5. Put the SHA-256 of `INBOX_KEY` into `KEY_HASH` in `scripts/upload-inbox.gs` and publish that script. From then on it takes results only from the score server. Without a score server, `KEY_HASH` must be `''`.
 
-Run `npx wrangler deploy` again after changing the server, the church list or the scoring.
+Run `npx wrangler deploy` again after changing the server, the church list or the scoring. After changing `schema.sql`, run step 2 first.
 
 ## Game stats
 

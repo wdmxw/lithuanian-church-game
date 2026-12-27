@@ -59,6 +59,7 @@ export async function sendOnline(raw, away) {
     j = await r.json();
   } catch { throw new Error('The upload did not go through. Check your connection and press Upload again.'); }
   if (!j.ok) throw Object.assign(new Error(j.error || 'The result could not be saved. Press Upload again.'), { blocked: j.blocked });
+  return j; // waiting: it needs the owner's OK first
 }
 
 /** A banned player's message to the owner. */

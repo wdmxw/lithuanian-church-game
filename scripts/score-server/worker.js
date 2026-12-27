@@ -1,21 +1,21 @@
 // The score server, a Cloudflare Worker. The game sends finished results here.
 // It keeps the sender's IP address and device in a private database, refuses banned
 // senders, and passes the rest on to the inbox (scripts/upload-inbox.gs) without them.
-// The owner looks at the list, flags and bans at /admin (admin.js).
+// It also runs the games (game.js). Results of other games, and odd ones (check.js), wait for the owner's OK.
+// The owner looks at the list, approves, flags and bans at /admin (admin.js).
 // Secrets: INBOX_KEY (its hash is in the Google script) and ADMIN_KEY (the owner's password).
 // The Privacy page tells players about all this: change it too if you change what is kept.
-import churchFile from '../../data/churches.json' with { type: 'json' };
-import specialistFile from '../../data/specialist.json' with { type: 'json' };
 import { MAX_AWAY } from '../../js/away.js';
 import { CONFIG } from '../../js/config.js';
 import { buildEntry } from '../../js/scoring.js';
 import { ADMIN_PAGE } from './admin.js';
+import { reasonsToWait } from './check.js';
 import { describeDevice } from './device.js';
+import { CHURCHES, findGame, isId, isOver, playGame, toResult } from './game.js';
 
 const DAY = 86_400_000;
 export const KEEP_DAYS = 30;
 export const BAN_DAYS = 30;
-const CHURCHES = [...churchFile.churches, ...specialistFile.churches];
 const MAX_LENGTH = 900;
 const MAX_PROTEST = 500;
 
@@ -23,6 +23,13 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/' && request.method === 'POST') return json(await receive(request, env), 200, { 'Access-Control-Allow-Origin': '*' });
+    const move = pathname.match(/^\/game\/(new|start|swap|guess)$/)?.[1];
+    if (move && request.method === 'POST') {
+      try { return json(await playGame(move, request, env), 200, { 'Access-Control-Allow-Origin': '*' }); } catch (e) {
+        console.error('Game not saved:', e.message);
+        return json({ error: 'Try again.' }, 500, { 'Access-Control-Allow-Origin': '*' });
+      }
+    }
     if (pathname === '/protest' && request.method === 'POST') return json(await protest(request, env), 200, { 'Access-Control-Allow-Origin': '*' });
     if (pathname === '/admin' && request.method === 'GET') return new Response(ADMIN_PAGE, { headers: {
       'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
@@ -45,7 +52,7 @@ async function receive(request, env) {
   let raw, details, away;
   // The device and the absences are for the owner only, so they are taken out before anything is passed on.
   try { ({ device: details, away, ...raw } = JSON.parse(text)); } catch { return { error: 'Result is not readable.' }; }
-  if (typeof raw?.id !== 'string' || !/^[a-z0-9]{12,32}$/.test(raw.id) || !Array.isArray(raw.rounds)) return { error: 'Result is not readable.' };
+  if (!isId(raw?.id) || !Array.isArray(raw.rounds)) return { error: 'Result is not readable.' };
   if (JSON.stringify(raw).length > MAX_LENGTH) return { error: 'Result is too large.' };
   try {
     const now = Date.now();
@@ -54,9 +61,11 @@ async function receive(request, env) {
     const ban = await findBan(net, env);
     if (ban) return { error: 'Uploads from your connection are blocked.', blocked: ban.text === null ? 'new' : ban.kept ? 'kept' : 'sent' };
 
-    // Points are only for the list. The leaderboard checks and counts for itself.
-    let entry = null;
-    try { entry = buildEntry(raw, CHURCHES, new Date(now)); } catch { /* shown as not valid */ }
+    // If the server ran the game, only the name is taken from what was sent.
+    let game = (await findGame(raw.id, env))?.game;
+    if (!game || !isOver(game)) game = null;
+    let entry = null, problem;
+    try { entry = buildEntry(game ? toResult(raw.id, raw.name, game) : raw, CHURCHES, new Date(now)); } catch (e) { problem = e.message; /* shown as not valid */ }
     const cut = (value, length) => String(value ?? '').slice(0, length);
     // Kept first, so nothing gets on the leaderboard without it.
     await env.DB.prepare('INSERT OR IGNORE INTO scores (id, time, ip, net, device, details, name, level, day, points, ms, fastest, rounds) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
@@ -65,13 +74,26 @@ async function receive(request, env) {
         entry?.score ?? null, entry?.timeMs ?? null, entry ? Math.min(...entry.rounds.map((r) => r.ms)) : null,
         entry && JSON.stringify({ ms: entry.rounds.map((r) => r.ms), ...readAway(away, entry.rounds.length) })).run();
 
-    const answer = await fetch(CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify({ ...raw, key: env.INBOX_KEY }), signal: AbortSignal.timeout(25_000) });
-    const { ok, error } = await answer.json();
-    return ok ? { ok: true } : { error: error || 'The result could not be saved. Press Upload again.' };
+    if (!entry) return { error: problem };
+
+    const result = toResult(entry.id, entry.name, entry);
+    const why = reasonsToWait({ request, entry, game, sent: raw.rounds });
+    // Once a score waits, sending it again changes nothing.
+    if (why.length) await env.DB.prepare('INSERT OR IGNORE INTO held (id, time, why, raw) VALUES (?, ?, ?, ?)').bind(entry.id, now, JSON.stringify(why), JSON.stringify(result)).run();
+    const held = await env.DB.prepare('SELECT state FROM held WHERE id = ?').bind(entry.id).first();
+    if (held) return held.state === 'approved' ? { ok: true } : { ok: true, waiting: true };
+    return await passOn(result, env);
   } catch (e) {
     console.error('Not saved:', e.message);
     return { error: 'The result could not be saved. Press Upload again.' };
   }
+}
+
+/** Sends a result to the inbox, from where it goes on the leaderboard. */
+async function passOn(result, env) {
+  const answer = await fetch(CONFIG.uploadUrl, { method: 'POST', body: JSON.stringify({ ...result, key: env.INBOX_KEY }), signal: AbortSignal.timeout(25_000) });
+  const { ok, error } = await answer.json();
+  return ok ? { ok: true } : { error: error || 'The result could not be saved. Press Upload again.' };
 }
 
 /** The absences as the game sent them, or null for what is not known. */
@@ -123,10 +145,10 @@ async function isOwner(request, env) {
 async function list(env) {
   const now = Date.now();
   const [scores, bans] = await env.DB.batch([
-    env.DB.prepare('SELECT * FROM scores WHERE time > ? ORDER BY time DESC LIMIT 1000').bind(now - KEEP_DAYS * DAY),
+    env.DB.prepare('SELECT scores.*, held.state, held.why FROM scores LEFT JOIN held USING (id) WHERE scores.time > ? ORDER BY scores.time DESC LIMIT 1000').bind(now - KEEP_DAYS * DAY),
     env.DB.prepare('SELECT bans.*, protests.text, protests.time, protests.kept FROM bans LEFT JOIN protests USING (net) WHERE until > ? ORDER BY since DESC').bind(now),
   ]);
-  return { scores: scores.results.map((s) => ({ ...s, rounds: s.rounds && JSON.parse(s.rounds), about: describeDevice(s.device, JSON.parse(s.details || '{}')) })), bans: bans.results };
+  return { scores: scores.results.map((s) => ({ ...s, why: s.why && JSON.parse(s.why), rounds: s.rounds && JSON.parse(s.rounds), about: describeDevice(s.device, JSON.parse(s.details || '{}')) })), bans: bans.results };
 }
 
 async function change(what, env) {
@@ -138,7 +160,15 @@ async function change(what, env) {
     const now = Date.now();
     await deleteOld(env); // a ban that has run out does not stop a new one
     await env.DB.prepare('INSERT OR IGNORE INTO bans (net, name, since, until) VALUES (?, ?, ?, ?)').bind(score.net, score.name, now, now + BAN_DAYS * DAY).run();
-  } else if (action === 'keep') await env.DB.prepare('UPDATE protests SET kept = 1 WHERE net = ?').bind(String(net)).run();
+  } else if (action === 'approve') {
+    const held = await env.DB.prepare('SELECT time, raw FROM held WHERE id = ?').bind(String(id)).first();
+    if (!held) return { error: 'This score is no longer in the list.' };
+    // With the time it was sent, so that yesterday's daily challenge can still be approved.
+    const { error } = await passOn({ ...JSON.parse(held.raw), at: held.time }, env).catch((e) => ({ error: e.message }));
+    if (error) return { error };
+    await env.DB.prepare("UPDATE held SET state = 'approved' WHERE id = ?").bind(String(id)).run();
+  } else if (action === 'reject') await env.DB.prepare("UPDATE held SET state = 'rejected' WHERE id = ? AND state = 'waiting'").bind(String(id)).run();
+  else if (action === 'keep') await env.DB.prepare('UPDATE protests SET kept = 1 WHERE net = ?').bind(String(net)).run();
   else if (action === 'unban') await env.DB.batch(['bans', 'protests'].map((table) => env.DB.prepare(`DELETE FROM ${table} WHERE net = ?`).bind(String(net))));
   else return { error: 'Unknown action.' };
   return list(env);
@@ -147,7 +177,7 @@ async function change(what, env) {
 async function deleteOld(env) {
   const now = Date.now();
   await env.DB.batch([
-    env.DB.prepare('DELETE FROM scores WHERE time <= ?').bind(now - KEEP_DAYS * DAY),
+    ...['scores', 'games', 'held'].map((table) => env.DB.prepare(`DELETE FROM ${table} WHERE time <= ?`).bind(now - KEEP_DAYS * DAY)),
     env.DB.prepare('DELETE FROM bans WHERE until <= ?').bind(now),
     env.DB.prepare('DELETE FROM protests WHERE net NOT IN (SELECT net FROM bans)'),
   ]);

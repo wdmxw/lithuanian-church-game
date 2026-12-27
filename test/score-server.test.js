@@ -8,11 +8,15 @@ import { errorText, setLang } from '../js/i18n.js';
 import worker, { BAN_DAYS, KEEP_DAYS, network } from '../scripts/score-server/worker.js';
 import { describeDevice } from '../scripts/score-server/device.js';
 import { deviceDetails } from '../js/device.js';
+import { hostingNetwork } from '../scripts/score-server/check.js';
+import { buildEntry, newResults, tierOf } from '../js/scoring.js';
 import { googleScript } from './google-script.js';
 
 const { churches } = JSON.parse(fs.readFileSync(new URL('../data/churches.json', import.meta.url)));
+const everything = [...churches, ...JSON.parse(fs.readFileSync(new URL('../data/specialist.json', import.meta.url))).churches];
 const schema = fs.readFileSync(new URL('../scripts/score-server/schema.sql', import.meta.url), 'utf8');
 const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile/15E148 Safari/604.1';
+const BROWSER = { Origin: 'https://game.example', 'Accept-Language': 'lt' };
 const DAY = 86_400_000;
 
 /** Cloudflare's database, on Node's own SQLite. */
@@ -37,11 +41,18 @@ function setup(t) {
     return new Response(JSON.stringify(google.post(body)));
   });
   const env = { DB: database(), INBOX_KEY: 'inbox-secret', ADMIN_KEY: 'owner-secret' };
+  const { prepare } = env.DB;
   const call = async (path, options) => { const r = await worker.fetch(new Request(`https://scores.example${path}`, options), env); return { status: r.status, headers: r.headers, body: await r.json() }; };
-  const upload = async (raw, ip = '203.0.113.7', device = PHONE) => (await call('/', { method: 'POST', body: typeof raw === 'string' ? raw : JSON.stringify(raw), headers: { 'CF-Connecting-IP': ip, 'User-Agent': device } })).body;
+  const send = async (raw, ip = '203.0.113.7', device = PHONE, more = BROWSER) => (await call('/', { method: 'POST', body: typeof raw === 'string' ? raw : JSON.stringify(raw), headers: { 'CF-Connecting-IP': ip, 'User-Agent': device, ...more } })).body;
+  /** Uploads a result as if the server had run that game. */
+  const upload = async (raw, ...from) => {
+    if (raw.id && env.DB.prepare === prepare) prepare('INSERT OR IGNORE INTO games (id, time, data) VALUES (?, ?, ?)').bind(raw.id, Date.now(), JSON.stringify({ level: raw.level, limit: raw.limit, rounds: raw.rounds.map((r) => ({ ...r, start: 1 })) })).run();
+    return send(raw, ...from);
+  };
   const admin = async (body, key = 'owner-secret') => call('/admin/list', { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined, headers: { Authorization: `Bearer ${key}` } });
   const protest = async (text, ip = '203.0.113.7') => (await call('/protest', { method: 'POST', body: JSON.stringify({ text }), headers: { 'CF-Connecting-IP': ip } })).body;
-  return { google, sent, env, call, upload, admin, protest };
+  const move = async (what, body) => (await call(`/game/${what}`, { method: 'POST', body: JSON.stringify(body) })).body;
+  return { google, sent, env, call, send, upload, admin, protest, move };
 }
 const game = (id, name, ms = 9000) => ({ id: id.padEnd(12, '0'), name, level: 'easy', limit: 0, rounds: churches.filter((c) => c.level === 'easy').slice(0, 5).map((c) => ({ church: c.id, guess: [c.lat, c.lng], ms })) });
 
@@ -128,7 +139,7 @@ test('without its key the list stays closed', async (t) => {
 
 test('flags and bans', async (t) => {
   const { google, upload, admin } = setup(t);
-  await upload(game('cheat1', 'BeatThis', 5), '198.51.100.9', 'curl/8.0');
+  await upload(game('cheat1', 'BeatThis'), '198.51.100.9');
   await upload(game('ona1', 'Ona'));
   const id = 'cheat1000000';
   let { body } = await admin({ action: 'flag', id });
@@ -200,13 +211,116 @@ test('bad and broken uploads', async (t) => {
   for (const bad of ['', 'x', 'null', '[]', '{"id":"../../etc","rounds":[]}', JSON.stringify({ id: 'a'.repeat(12), rounds: ['x'.repeat(2000)] })]) assert.ok((await upload(bad)).error, bad);
   assert.equal((await admin()).body.scores.length, 0);
   // One that the leaderboard will refuse is still listed.
-  await upload({ ...game('odd', '<b>x</b>'), level: 'extreme' });
+  assert.match((await upload({ ...game('odd', '<b>x</b>'), level: 'extreme' })).error, /Unknown level/);
   assert.deepEqual((await admin()).body.scores.map((s) => [s.name, s.points]), [['<b>x</b>', null]]);
   // Nothing is passed on that could not be written down.
   env.DB.prepare = () => { throw new Error('down'); };
   t.mock.method(console, 'error', () => {});
   assert.deepEqual(await upload(game('ona1', 'Ona')), { error: 'The result could not be saved. Press Upload again.' });
-  assert.equal(google.get().results.length, 1);
+  assert.equal(google.get().results.length, 0);
+});
+
+test('odd scores wait for the owner', async (t) => {
+  const { google, env, send, upload, admin } = setup(t);
+  const waits = { ok: true, waiting: true };
+  // The cheater of December 2026: a script, 5 ms for each guess, from a rented server.
+  assert.deepEqual(await send(game('cheat1', 'BeatThis', 5), undefined, 'curl/7.74.0', {}), waits);
+  assert.deepEqual(await send(game('old1', 'Old')), waits); // not run by the server
+  assert.deepEqual(await upload(game('fast1', 'Fast', 2999)), waits);
+  assert.deepEqual(await upload(game('script1', 'Script'), undefined, PHONE, {}), waits);
+  assert.deepEqual(await upload(game('ona1', 'Ona', 3000)), { ok: true });
+  assert.deepEqual(google.get().results.map((r) => r.raw.name), ['Ona']);
+  const row = async (name) => (await admin()).body.scores.find((s) => s.name === name);
+  assert.equal((await row('BeatThis')).why.length, 3);
+  assert.match((await row('Fast')).why.join(), /^A guess took 3\.00 s$|^A guess took 2\.99 s$/);
+  assert.match((await row('Old')).why.join(), /did not run/);
+  assert.deepEqual([(await row('Ona')).state, (await row('Ona')).why], [null, null]);
+  // Rejected: it stays off, also when it is sent again.
+  await admin({ action: 'reject', id: 'cheat1000000' });
+  assert.equal((await row('BeatThis')).state, 'rejected');
+  assert.deepEqual(await send(game('cheat1', 'BeatThis')), waits);
+  // Approved a day and a half later: it gets the time it was sent, and only once.
+  env.DB.db.prepare("UPDATE held SET time = time - ? WHERE id = 'old100000000'").run(1.5 * DAY);
+  await admin({ action: 'approve', id: 'old100000000' }); await admin({ action: 'approve', id: 'old100000000' });
+  assert.equal((await row('Old')).state, 'approved');
+  assert.deepEqual(await send(game('old1', 'Old')), { ok: true });
+  assert.deepEqual(google.get().results.map((r) => r.raw.name), ['Ona', 'Old']);
+  const [, old] = newResults(google.get().results, {}, churches);
+  assert.ok(Math.abs(Date.now() - 1.5 * DAY - Date.parse(old.date)) < 5000);
+  assert.ok((await admin({ action: 'approve', id: 'nothing' })).body.error);
+  // A player cannot choose the date.
+  await upload({ ...game('at1', 'At'), at: 5 });
+  assert.equal(google.get().results.at(-1).raw.at, undefined);
+});
+
+test('rented servers and VPNs', () => {
+  const from = (asOrganization) => Boolean(hostingNetwork({ cf: { asOrganization } }));
+  for (const name of ['H2NEXUS LTD', 'DigitalOcean, LLC', 'Hetzner Online GmbH', 'Amazon.com', 'M247 Europe SRL', 'Hostinger International Limited', 'Google Cloud']) assert.ok(from(name), name);
+  for (const name of ['Telia Lietuva, AB', 'UAB Bite Lietuva', 'Tele2 Sverige AB', 'UAB Cgates', 'Kaunas University of Technology', 'Cloudflare, Inc.', 'Akamai Technologies', undefined]) assert.ok(!from(name), name);
+});
+
+test('the server runs a game', async (t) => {
+  const { google, env, call, send, move } = setup(t);
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-27T10:00:00Z') });
+  const id = 'abcdef012345';
+  const byId = new Map(everything.map((c) => [c.id, c]));
+  for (const [level, limit] of [['easy', 0], ['medium', 60], ['hard', 0], ['specialist', 25], ['daily', 60]]) {
+    const gid = level.padEnd(12, 'x'), day = level === 'daily' ? '2026-12-27' : undefined;
+    let { next } = await move('new', { id: gid, level, limit, day, recent: [] });
+    assert.deepEqual((await move('new', { id: gid, level, limit, day, recent: [] })).next, next); // asked again
+    assert.match((await move('guess', { id: gid, round: 0, guess: null })).error, /round/); // not started
+    let sum = 0;
+    for (let round = 0; round < 5; round++) {
+      const c = byId.get(next.church);
+      assert.match((await move('start', { id: gid, round: round + 1 })).error, /round/); // no looking ahead
+      await move('start', { id: gid, round });
+      t.mock.timers.tick(4000); await move('start', { id: gid, round }); t.mock.timers.tick(3000 + round);
+      const answers = await Promise.all([1, 2, 3].map(() => move('guess', { id: gid, round, guess: [c.lat, c.lng] })));
+      assert.deepEqual(answers[1], answers[0]); assert.deepEqual(answers[2], answers[0]); // sent more than once
+      assert.equal(answers[0].ms, 7000 + round);
+      t.mock.timers.tick(60_000);
+      assert.deepEqual(await move('guess', { id: gid, round, guess: [55, 24] }), answers[0]); // no second try
+      sum += 7000 + round; next = answers[0].next;
+    }
+    assert.equal(next, undefined);
+    // Only the name counts of what is sent at the end.
+    const wrong = game('x', 'x').rounds;
+    assert.deepEqual(await send({ id: gid, name: 'Ona', level: 'easy', limit: 0, rounds: wrong }), { ok: true }, level);
+    const { raw } = google.get().results.at(-1);
+    assert.deepEqual([raw.level, raw.day, raw.rounds.reduce((s, r) => s + r.ms, 0)], [level, day, sum]);
+    assert.equal(buildEntry(raw, everything, new Date()).score, 25000);
+    if (level === 'specialist') assert.deepEqual(raw.rounds.map((r) => tierOf(byId.get(r.church))), [2, 3, 4, 5, 5]);
+  }
+  // An unfinished game does not count as run by the server.
+  await move('new', { id, level: 'easy', limit: 0 }); await move('start', { id, round: 0 });
+  assert.deepEqual(await send({ ...game('x', 'Half'), id }), { ok: true, waiting: true });
+  // Much longer than the limit.
+  await move('new', { id: 'late00000000', level: 'easy', limit: 10 });
+  for (let round = 0; round < 5; round++) { await move('start', { id: 'late00000000', round }); t.mock.timers.tick(round ? 10_200 : 16_000); assert.equal((await move('guess', { id: 'late00000000', round, guess: null })).ms, 10_000); }
+  assert.deepEqual(await send({ ...game('x', 'Late'), id: 'late00000000' }), { ok: true, waiting: true });
+  assert.equal(env.DB.db.prepare("SELECT why FROM held WHERE id = 'late00000000'").get().why, '["A round took longer than its limit"]');
+  // Nonsense.
+  for (const bad of [null, {}, { id }, { id: 'n00000000000', level: 'extreme', limit: 0 }, { id: 'n00000000000', level: 'easy', limit: 7 }, { id: 'n00000000000', level: 'daily', limit: 60, day: '2026-12-20' }, { id: 'n00000000000', level: 'toString', limit: 0 }]) assert.ok((await move('new', bad)).error, JSON.stringify(bad));
+  for (const guess of [undefined, 'x', [1], [NaN, 2], [91, 0], {}]) assert.ok((await move('guess', { id, round: 0, guess })).error);
+  assert.ok((await move('start', { id: 'unknown00000', round: 0 })).error);
+  for (const round of [undefined, -1, 'length', '__proto__', 9]) assert.ok((await move('start', { id, round })).error, String(round));
+  assert.equal((await call('/game/other', { method: 'POST', body: '{}' })).status, 404);
+  // Nothing about the person is kept with a game.
+  assert.ok(!/203\.0\.113|iPhone|Ona/.test(JSON.stringify(env.DB.db.prepare('SELECT * FROM games').all())));
+});
+
+test('a Specialist view that does not load is replaced by the server', async (t) => {
+  const { move } = setup(t);
+  const id = 'swap00000000';
+  const { next } = await move('new', { id, level: 'specialist', limit: 25, recent: [] });
+  const other = (await move('swap', { id, round: 0, church: next.church })).next;
+  assert.notEqual(other.church, next.church); assert.deepEqual([other.tier, other.limit], [2, 25]);
+  assert.deepEqual((await move('swap', { id, round: 0, church: next.church })).next, other); // asked again
+  await move('start', { id, round: 0 });
+  assert.ok((await move('swap', { id, round: 0, church: other.church })).error); // seen already
+  // Churches seen lately do not come back.
+  const tier2 = everything.filter((c) => c.tier === 2).map((c) => c.id);
+  assert.equal((await move('new', { id: 'seen00000000', level: 'specialist', limit: 25, recent: tier2.slice(1) })).next.church, tier2[0]);
 });
 
 test('old scores and bans are deleted, as the Privacy page says', async (t) => {
@@ -218,6 +332,8 @@ test('old scores and bans are deleted, as the Privacy page says', async (t) => {
   assert.deepEqual((await admin()).body.scores.map((s) => s.name), ['New']);
   await worker.scheduled({}, env);
   assert.equal(db.prepare('SELECT count(*) AS n FROM scores').get().n, 1);
+  db.prepare('UPDATE games SET time = time - ?').run(KEEP_DAYS * DAY); await worker.scheduled({}, env);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM games').get().n, 0);
   assert.equal(db.prepare('SELECT count(*) AS n FROM bans').get().n, 1);
   db.prepare('UPDATE bans SET until = until - ?').run(BAN_DAYS * DAY);
   assert.deepEqual(await upload(game('back', 'Back')), { ok: true });

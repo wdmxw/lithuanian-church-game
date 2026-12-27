@@ -12,6 +12,7 @@ import { loadInfo, said } from './church-info.js';
 import { addNewest, agreeToCount, countGame, loadLeaderboard, local, newId, playerChoice, postToServer, refuseToCount, rememberUpload, sendOnline, uploadMethod } from './store.js';
 import { addGame, readStats, streaks } from './my-stats.js';
 import { drawMyStats } from './my-stats-page.js';
+import { hasServer, swapChurch, tell, waitForChurch } from './server-game.js';
 import { errorText, mark, num, rich, say, startLanguage, t } from './i18n.js';
 import { shareText } from './share-text.js';
 import { gameLink, shareButton } from './share.js';
@@ -285,7 +286,7 @@ const isFinished = (g) => g.rounds.every((r) => r.done);
 /** The game to go back to: one that is not finished, or whose result is not uploaded yet. */
 function savedGame() {
   const g = local.get('game', null);
-  const ok = g && Object.hasOwn(LEVELS, g.level) && g.rounds?.length === ROUNDS && g.rounds.every((r, i) => byId.has(r.church) || (g.level === 'specialist' && r.church === null && i > g.index)) && !(isFinished(g) && g.uploaded);
+  const ok = g && Object.hasOwn(LEVELS, g.level) && g.rounds?.length === ROUNDS && g.rounds.every((r, i) => byId.has(r.church) || (r.church === null && i > g.index)) && !(isFinished(g) && g.uploaded);
   return ok ? g : null;
 }
 /** Today's daily challenge, if this browser has started it. It has its own place, so other games do not overwrite it. */
@@ -296,15 +297,44 @@ function savedDaily() {
 const saveGame = () => (game.code ? saveChallenge(game) : local.set(game.level === 'daily' ? 'daily' : 'game', game));
 const current = () => game.rounds[game.index];
 
-function pickChurches() {
-  const pool = churches.filter((c) => isOnLevel(c, settings.level));
-  // Avoid up to about two thirds of the level's churches. The list is oldest first.
-  const most = (list, all) => list.slice(-Math.floor(all.length * 0.65));
-  const recent = local.get('recent', []);
-  const picked = chooseChurches(churches, settings.level, most(recent.filter((id) => pool.some((c) => c.id === id)), pool));
-  const ids = picked.map((c) => c.id);
-  local.set('recent', most([...recent.filter((id) => !ids.includes(id)), ...ids], churches));
+// Avoid up to about two thirds of the level's churches. The list is oldest first.
+const most = (list, all) => list.slice(-Math.floor(all.length * 0.65));
+function recentOn(level) {
+  if (level === 'specialist') return local.get('recent-specialist', []);
+  const pool = churches.filter((c) => isOnLevel(c, level));
+  return most(local.get('recent', []).filter((id) => pool.some((c) => c.id === id)), pool);
+}
+function noteRecent(ids) { local.set('recent', most([...local.get('recent', []).filter((id) => !ids.includes(id)), ...ids], churches)); }
+function pickChurches(level) {
+  const picked = chooseChurches(churches, level, recentOn(level));
+  noteRecent(picked.map((c) => c.id));
   return picked;
+}
+
+/* The score server picks the churches one by one and times the rounds (server-game.js). */
+const serverHooks = {
+  recent: recentOn,
+  /** The answers can come late, so a newer game, or another tab that is further on, is left alone. */
+  save(g) {
+    const slot = g.level === 'daily' ? 'daily' : 'game';
+    const saved = local.get(slot, null);
+    if (saved?.id === g.id && saved.index <= g.index) local.set(slot, g);
+  },
+  given(g, id) { if (g.level === 'specialist') noteSpecialist(id); else if (g.level !== 'daily') noteRecent([id]); },
+};
+/** Makes sure that the church of a round is known. Without the server, the rest are picked here. */
+async function needChurch(g, i) {
+  if (await waitForChurch(g, i, serverHooks)) return;
+  const used = g.rounds.map((r) => r.church);
+  if (g.level === 'specialist') {
+    const before = g.rounds[i - 1];
+    const step = before ? nextStep(before, scoreGuess(before.guess, byId.get(before.church), g.level).points) : { tier: SPECIALIST.tier, limit: SPECIALIST.limit };
+    g.rounds[i] = specialistRound(step, used);
+  } else {
+    const more = pickChurches(g.level).filter((c) => !used.includes(c.id));
+    for (const r of g.rounds.slice(i)) r.church = more.shift().id;
+  }
+  serverHooks.save(g);
 }
 
 /* The Specialist level: the points of each round decide the next church and its time. */
@@ -313,29 +343,44 @@ const emptyRound = { church: null, guess: null, startedAt: null, ms: 0, done: fa
 const viewDelay = (g) => (g.level === 'specialist' ? 2000 : 0);
 /** The seconds of the round being played, 0 = no limit. */
 const timeLimit = (g) => g.rounds.find((r) => !r.done)?.limit ?? g.limit;
+function noteSpecialist(id) { local.set('recent-specialist', [...recentOn('specialist').filter((c) => c !== id), id]); }
 function specialistRound(step, used) {
-  const recent = local.get('recent-specialist', []);
-  const { id } = chooseByTier(everything, step.tier, used, recent);
-  local.set('recent-specialist', [...recent.filter((c) => c !== id), id]);
+  const { id } = chooseByTier(everything, step.tier, used, recentOn('specialist'));
+  noteSpecialist(id);
   return { ...emptyRound, ...step, church: id };
 }
 /** Another church of the same tier, for when a 360° view does not load. */
 let swaps = 0;
-function otherChurch() {
+async function otherChurch() {
+  const g = game, index = game.index;
   const r = current();
   if (r.startedAt || swaps >= 3) { $('photo').querySelector('.photo-error').hidden = false; return; }
   swaps++;
-  game.rounds[game.index] = specialistRound({ tier: r.tier, limit: r.limit }, game.rounds.map((x) => x.church));
+  if (g.server) {
+    const next = await swapChurch(g, index, serverHooks);
+    if (game !== g || game.index !== index || current() !== r || r.startedAt) return;
+    if (next) { game.rounds[index] = { ...emptyRound, ...next }; noteSpecialist(next.church); } else g.server = false;
+  }
+  if (!g.server) game.rounds[index] = specialistRound({ tier: r.tier, limit: r.limit }, game.rounds.map((x) => x.church));
   saveGame();
   showView(false);
 }
 
-function newGame() {
+let starting = false;
+function setStarting(on) { starting = on; for (const b of [$('setup').querySelector('[type="submit"]'), $('again')]) b.disabled = on; }
+async function newGame() {
+  if (starting) return;
   const specialist = settings.level === 'specialist';
-  game = {
+  const g = {
     id: newId(), level: settings.level, limit: specialist ? SPECIALIST.limit : settings.limit, seed: newSeed(), index: 0, hint: null, counted: true,
-    rounds: specialist ? [specialistRound({ tier: SPECIALIST.tier, limit: SPECIALIST.limit }, []), ...Array.from({ length: ROUNDS - 1 }, () => ({ ...emptyRound }))] : pickChurches().map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
+    server: hasServer() ? 'new' : false,
+    rounds: Array.from({ length: ROUNDS }, () => ({ ...emptyRound })),
   };
+  setStarting(true);
+  const screen = document.body.dataset.screen;
+  try { await needChurch(g, 0); } finally { setStarting(false); }
+  if (document.body.dataset.screen !== screen) return; // gone somewhere else in the meantime
+  game = g;
   saveGame();
   countGame('start', game.level);
   openGame();
@@ -347,7 +392,7 @@ function playDaily() {
   const saved = savedDaily();
   if (saved) return isFinished(saved) && saved.uploaded ? showDailyBoard() : resumeGame(saved);
   game = {
-    id: newId(), level: 'daily', day: today, limit: DAILY.limit, index: 0, hint: null, counted: true,
+    id: newId(), level: 'daily', day: today, limit: DAILY.limit, index: 0, hint: null, counted: true, server: hasServer() ? 'new' : false,
     rounds: dailyChurches(churches, today).map((c) => ({ church: c.id, guess: null, startedAt: null, ms: 0, done: false })),
   };
   saveGame();
@@ -372,7 +417,16 @@ function drawDaily() {
   $('daily-play').textContent = t(!g ? 'daily.play' : !done ? 'daily.continue' : g.uploaded ? 'daily.board' : 'daily.upload');
 }
 
-function resumeGame(saved) {
+async function resumeGame(saved) {
+  // Closed before the server gave the next church.
+  const next = saved.rounds.findIndex((r) => !r.done);
+  if (next >= 0 && !saved.rounds[next].church) {
+    if (starting) return;
+    setStarting(true);
+    const screen = document.body.dataset.screen;
+    try { await needChurch(saved, next); } finally { setStarting(false); }
+    if (document.body.dataset.screen !== screen) return;
+  }
   game = saved;
   // If the page was closed on a result, carry on with the next round.
   if (current().done && !isFinished(game)) { game.index = game.rounds.findIndex((r) => !r.done); saveGame(); }
@@ -400,6 +454,7 @@ async function openGame() {
     return fatal('fatal.map');
   }
   if (isFinished(game)) showFinal(); else startRound();
+  tell(game, serverHooks);
 }
 
 function startRound() {
@@ -497,6 +552,7 @@ function roundVisible() {
   if (r.done) return;
   if (!r.startedAt) { r.startedAt = Date.now(); if (!game.code) r.away = []; saveGame(); }
   noteAway(); // it may be hidden already, or was closed or reloaded
+  tell(game, serverHooks);
   $('hint-btn').disabled = false;
   startClock();
 }
@@ -555,7 +611,7 @@ function finishRound() {
   r.done = true;
   r.ms = Date.now() - r.startedAt;
   if (limit) r.ms = Math.min(r.ms, limit * 1000);
-  if (game.level === 'specialist' && game.index < ROUNDS - 1) {
+  if (game.level === 'specialist' && game.index < ROUNDS - 1 && !game.server) {
     const { points } = scoreGuess(r.guess, byId.get(r.church), game.level);
     game.rounds[game.index + 1] = specialistRound(nextStep(r, points), game.rounds.map((x) => x.church));
   }
@@ -567,6 +623,8 @@ function finishRound() {
   addToCollection();
   closeMap();
   showRoundResult();
+  const g = game;
+  if (g.server) tell(g, serverHooks).then(() => { if (game === g && current() === r) loadNext(); });
 }
 
 function animateNumber(node, to, write = num) {
@@ -635,14 +693,23 @@ function showRoundResult() {
   showGuess();
   getFacts();
   $('next').focus({ preventScroll: true });
-  // Load the next 360° view while the player reads the result.
-  const next = !last && byId.get(game.rounds[game.index + 1].church);
+  loadNext();
+}
+/** Loads the next 360° view while the player reads the result. */
+function loadNext() {
+  const next = byId.get(game.rounds[game.index + 1]?.church);
   if (next?.pano) panos.preload(next.pano, viewDelay(game));
 }
 
-function nextRound() {
-  if (!current().done) return;
+async function nextRound() {
+  if (!current().done || $('next').disabled) return;
   if (game.index === ROUNDS - 1) return showFinal();
+  if (!game.rounds[game.index + 1].church) {
+    const g = game, index = game.index;
+    $('next').disabled = true;
+    try { await needChurch(g, index + 1); } finally { $('next').disabled = false; }
+    if (game !== g || game.index !== index) return;
+  }
   game.index++;
   saveGame();
   startRound();
@@ -702,6 +769,11 @@ async function upload(e) {
   e.preventDefault();
   if (game.code) return; // the friend might know the answers already
   const g = game;
+  if (g.server) {
+    setSaved(true, () => t('save.uploading'));
+    await tell(g, serverHooks); // the last guess
+    if (game !== g) return;
+  }
   const name = cleanName($('player').value);
   const raw = {
     id: game.id, name, level: game.level, day: game.day, limit: game.limit,
@@ -712,6 +784,7 @@ async function upload(e) {
   local.set('name', name);
 
   if (method !== 'none') {
+    let waiting = false;
     setSaved(true, () => t('save.uploading'));
     try {
       if (entry.level === 'daily') {
@@ -719,12 +792,15 @@ async function upload(e) {
         if (nameTaken(board.entries, entry)) throw new Error('This name has already played today. Use another name.');
       }
       if (method === 'server') await postToServer(raw);
-      else { await sendOnline(raw, awayTimes(g.rounds)); rememberUpload(entry); }
+      else {
+        waiting = (await sendOnline(raw, awayTimes(g.rounds)))?.waiting;
+        if (!waiting) rememberUpload(entry);
+      }
     } catch (err) { if (err.blocked) showBlocked(err.blocked); return saveError(err.message); }
     g.uploaded = true;
     if (game === g) saveGame();
     entries = null;
-    return setSaved(true, () => rich(t('save.done')));
+    return setSaved(true, () => (waiting ? t('save.waiting') : rich(t('save.done'))));
   }
   saveError('Uploading is not set up on this site. See the README.');
 }
