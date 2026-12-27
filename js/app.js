@@ -754,6 +754,20 @@ function showFinal() {
   $('player').value = local.get('name', '');
   if (hasServer() && !game.server) return setOffline(game);
   setSaved(false);
+  if (hasServer() && !game.uploaded) startCheck(game);
+}
+/* The robot check for the upload. It can take 10 seconds, so it starts while the player types the name. */
+const CHECK_LASTS_MS = 240_000; // Cloudflare accepts an answer for 5 minutes
+let check = null;
+function startCheck(g) {
+  const c = check = { id: g.id, answer: passCheck($('robot-upload'), g.id, 'upload').then((robot) => { c.at = Date.now(); return robot; }) };
+  c.answer.catch((e) => { console.warn(e); if (check === c) check = null; });
+  return c;
+}
+/** An answer works once, so the next upload makes a new one. */
+async function robotAnswer(g) {
+  const c = check?.id === g.id && !(Date.now() - check.at > CHECK_LASTS_MS) ? check : startCheck(g);
+  try { return await c.answer; } finally { if (check === c) check = null; }
 }
 /** The server did not follow the whole game, so its score can't be uploaded. */
 function setOffline(g) {
@@ -802,7 +816,7 @@ async function upload(e) {
       }
       if (method === 'server') await postToServer(raw);
       else {
-        const robot = await passCheck($('robot-upload'), g.id, 'upload').catch((e) => { console.warn(e); throw new Error('The robot check did not work. Turn off your ad blocker, or open the game in another browser.'); });
+        const robot = await robotAnswer(g).catch(() => { throw new Error('The robot check did not work. Turn off your ad blocker, or open the game in another browser.'); });
         await sendOnline(raw, awayTimes(g.rounds), robot);
         rememberUpload(entry);
       }
